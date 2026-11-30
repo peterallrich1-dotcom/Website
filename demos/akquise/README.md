@@ -306,4 +306,5 @@ Preise ab jetzt (Live-Seite, im Repo noch alt): Start 990 €, Premium 1.390 €
 - **Tischlerei Lüders (Peter Walther):** nicht rangegangen, nochmal versuchen.
 - **myAirplane (Sebastian Kortwich):** baut selbst, findet die Seite aber super schön. Empfiehlt Peter weiter. Abgeschlossen.
 - **Malermeister Jörn Michaelis:** baut selbst, 500–1.000 € lohnen sich für ihn nicht, genug Kunden. Empfiehlt Peter weiter. Abgeschlossen.
-- Nicht nachhaken: YK Architektur (Kaya), MB-Malermeister (Börsch). K-S Elektro: will Fotos per WhatsApp schicken (Stand 26.11.).
+- **K-S Elektro (Bielefeld):** 30.11. angerufen, geht nicht ran. WhatsApp vom Freitag ungelesen, keine Fotos (am 26.11. noch sehr interessiert). Mi 02.12. einmal vormittags anrufen, sonst bis nächste Woche ruhen lassen.
+- Nicht nachhaken: YK Architektur (Kaya), MB-Malermeister (Börsch).
