@@ -307,4 +307,5 @@ Preise ab jetzt (Live-Seite, im Repo noch alt): Start 990 €, Premium 1.390 €
 - **myAirplane (Sebastian Kortwich):** baut selbst, findet die Seite aber super schön. Empfiehlt Peter weiter. Abgeschlossen.
 - **Malermeister Jörn Michaelis:** baut selbst, 500–1.000 € lohnen sich für ihn nicht, genug Kunden. Empfiehlt Peter weiter. Abgeschlossen.
 - **K-S Elektro (Bielefeld):** 30.11. angerufen, geht nicht ran. WhatsApp vom Freitag ungelesen, keine Fotos (am 26.11. noch sehr interessiert). Mi 02.12. einmal vormittags anrufen, sonst bis nächste Woche ruhen lassen.
+- **nobleunique (Markus Stempfer, Starnberg):** 26.11. und 30.11. angerufen, nie rangegangen; Instagram-DM ungelesen. Eigener Entwurf /nobleunique/ (Platzhalter-Filme). 30.11. Mail an go@nobleunique.group als Gmail-Entwurf vorbereitet (Peter schickt selbst). Danach nicht weiter drängen.
 - Nicht nachhaken: YK Architektur (Kaya), MB-Malermeister (Börsch).
