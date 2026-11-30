@@ -195,6 +195,139 @@ footer summary{cursor:pointer;color:var(--white)}
 footer .note{margin-top:30px;padding-top:20px;border-top:1px solid rgba(251,250,247,.12);font-size:12.5px}
 .badge{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;background:rgba(21,21,20,.9);color:#fff;border:1px solid rgba(255,255,255,.18);padding:9px 16px;border-radius:99px;font-size:12.5px;text-decoration:none;white-space:nowrap;backdrop-filter:blur(8px)}
 .badge b{color:var(--gold2);font-weight:600}
+
+/* ===== aus Ardena übernommen: Film-Punkte, Zeitlinie, Erkunden, Grundriss ===== */
+:root{--ld:rgba(251,250,247,.14);--ll:rgba(21,21,20,.14)}
+button{font:inherit;color:inherit}
+@keyframes ping{0%{transform:scale(.7);opacity:1}80%,100%{transform:scale(1.6);opacity:0}}
+@keyframes rec{0%{box-shadow:0 0 0 0 rgba(201,166,117,.7)}70%{box-shadow:0 0 0 8px rgba(201,166,117,0)}100%{box-shadow:0 0 0 0 rgba(201,166,117,0)}}
+#fhsWrap{position:absolute;inset:0;pointer-events:none}
+.fhs{position:absolute;z-index:5;transform:translate(-50%,-50%);opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s;pointer-events:auto}
+.fhs.show{opacity:1;visibility:visible}.fhs.open{z-index:8}
+.fhs>button{position:relative;width:30px;height:30px;border-radius:50%;border:0;background:rgba(251,250,247,.95);color:var(--ink);font:500 17px/1 var(--f-b);display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.4);cursor:pointer;transition:transform .3s,background .3s,color .3s}
+.fhs>button::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:1.5px solid rgba(251,250,247,.8);animation:ping 2.4s cubic-bezier(.2,.7,.2,1) infinite}
+.fhs.open>button{background:var(--gold);color:#fff;transform:rotate(45deg)}.fhs.open>button::before{opacity:0}
+.fhs .pop{position:absolute;left:50%;bottom:calc(100% + 12px);transform:translate(-50%,8px);width:230px;background:rgba(251,250,247,.97);color:var(--ink);border-radius:10px;padding:14px 16px;box-shadow:0 20px 50px -10px rgba(0,0,0,.5);opacity:0;visibility:hidden;transition:opacity .3s,transform .3s,visibility .3s;pointer-events:none}
+.fhs .pop.below{bottom:auto;top:calc(100% + 12px)}
+.fhs .pop.l{left:0;transform:translate(-14px,8px)}.fhs .pop.r{left:auto;right:0;transform:translate(14px,8px)}
+.fhs.open .pop{opacity:1;visibility:visible;transform:translate(-50%,0);pointer-events:auto}
+.fhs.open .pop.l{transform:translate(-14px,0)}.fhs.open .pop.r{transform:translate(14px,0)}
+.fhs .pop b{display:block;font:400 22px/1.1 var(--f-s)}
+.fhs .pop span{display:block;font:400 9.5px var(--f-m);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.fhs .pop p{font-size:13.5px;line-height:1.45;color:#4a4943;margin:6px 0 0}
+.tapnote{position:absolute;right:var(--gut);bottom:64px;color:var(--gold2);opacity:0;transition:opacity .5s;pointer-events:none;display:flex;align-items:center;gap:10px;margin:0}
+.tapnote.show{opacity:1}
+.tapnote i{width:8px;height:8px;border-radius:50%;background:var(--gold2);animation:rec 1.6s infinite}
+
+.bau{background:var(--ink2);color:var(--white)}
+.bau .eyebrow{color:var(--gold2)}.bau h2 em{color:var(--gold2)}
+.bhead{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:44px}
+.bhead p{max-width:44ch;color:rgba(251,250,247,.7);margin:0}
+.scrub{display:grid;grid-template-columns:1.55fr 1fr;gap:clamp(24px,3vw,44px);align-items:start}
+.screen{position:relative;border-radius:6px;overflow:hidden;background:#11110f;aspect-ratio:16/9;box-shadow:0 50px 100px -50px rgba(0,0,0,.8)}
+.screen canvas{position:absolute;inset:0;width:100%;height:100%}
+.screen .stamp,.screen .date{position:absolute;top:16px;display:flex;gap:10px;align-items:center;background:rgba(20,20,18,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--ld);border-radius:99px;padding:8px 14px;color:var(--white)}
+.screen .stamp{left:18px}.screen .date{right:18px}
+.screen .stamp i{width:8px;height:8px;border-radius:50%;background:var(--gold2);animation:rec 1.6s infinite}
+.ctrl{display:flex;align-items:center;gap:16px;margin-top:20px}
+.play{flex:none;width:52px;height:52px;border-radius:50%;border:0;background:var(--gold);color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .3s,transform .3s}
+.play:hover{background:var(--gold2);transform:scale(1.05)}.play svg{width:18px;height:18px}
+.track{position:relative;flex:1;height:52px;display:flex;align-items:center}
+.track input{width:100%;-webkit-appearance:none;appearance:none;background:transparent;height:52px;margin:0;position:relative;z-index:2;cursor:pointer;border:0;padding:0}
+.track input:focus{outline:none}
+.track input::-webkit-slider-runnable-track{height:2px;background:transparent}
+.track input::-moz-range-track{height:2px;background:transparent}
+.track input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--white);border:6px solid var(--gold);margin-top:-12px;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.track input::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--white);border:6px solid var(--gold)}
+.track .rail{position:absolute;left:0;right:0;top:50%;height:2px;background:var(--ld)}
+.track .rail i{position:absolute;left:0;top:0;bottom:0;background:var(--gold2);width:0}
+.track .ticks{position:absolute;left:13px;right:13px;top:calc(50% + 12px);height:20px}
+.track .ticks b{position:absolute;transform:translateX(-50%);font:400 10px var(--f-m);letter-spacing:.1em;color:rgba(251,250,247,.5);white-space:nowrap;font-weight:400}
+.phases{list-style:none;margin:0;padding:0;border-top:1px solid var(--ld)}
+.phases>li{border-bottom:1px solid var(--ld)}
+.phases button{display:grid;grid-template-columns:52px 1fr auto;gap:14px;align-items:baseline;width:100%;text-align:left;padding:17px 0;color:rgba(251,250,247,.55);background:none;border:0;cursor:pointer;transition:color .3s}
+.phases button b{font:400 26px/1 var(--f-s);color:inherit}
+.phases button .m{font:400 10.5px var(--f-m);letter-spacing:.14em;text-transform:uppercase}
+.phases button .pc{font:400 11px var(--f-m);color:rgba(251,250,247,.5)}
+.phases>li.on button{color:var(--white)}.phases>li.on button .m{color:var(--gold2)}
+.phases .body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.2,.7,.2,1)}
+.phases>li.on .body{grid-template-rows:1fr}
+.phases .body>div{overflow:hidden}
+.phases .body p{color:rgba(251,250,247,.78);font-size:15px;margin:0;padding:0 0 10px 66px}
+.phases .body ul{list-style:none;margin:0;padding:0 0 20px 66px;display:flex;flex-wrap:wrap;gap:8px}
+.phases .body ul li{border:1px solid var(--ld);border-radius:99px;padding:5px 11px;font-size:12.5px;color:var(--gold2)}
+.lp{margin-top:26px;padding:20px;border:1px solid var(--ld);border-radius:6px}
+.lp .row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.lp .row b{font:400 30px/1 var(--f-s)}
+.lp .bars{display:flex;gap:3px;height:8px}
+.lp .bars i{flex:1;background:rgba(251,250,247,.12);border-radius:2px;transition:background .4s}
+.lp .bars i.on{background:var(--gold2)}
+.lp .nums{display:flex;gap:3px;margin-top:6px}.lp .nums span{flex:1;text-align:center;font:400 9.5px var(--f-m);color:rgba(251,250,247,.45)}
+.lp small{display:block;margin-top:10px;color:rgba(251,250,247,.6);font-size:12.5px}
+@media (max-width:980px){.scrub{grid-template-columns:1fr}.phases .body p,.phases .body ul{padding-left:0}}
+
+.tabs{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--ll);border-radius:99px;margin:34px 0 26px;background:var(--white)}
+.tabs button{padding:11px 20px;border-radius:99px;border:0;background:none;font-weight:500;font-size:14px;color:#4a4943;cursor:pointer;transition:background .3s,color .3s}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--white)}
+.xp{display:grid;grid-template-columns:1fr 340px;gap:clamp(20px,3vw,40px);align-items:start}
+.view{position:relative;border-radius:6px;overflow:hidden;aspect-ratio:16/9;background:var(--paper2);box-shadow:0 50px 90px -50px rgba(21,21,20,.55)}
+.view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.view img.out{opacity:0;transform:scale(1.04)}
+.hs{position:absolute;transform:translate(-50%,-50%);z-index:2}
+.hs button{position:relative;width:34px;height:34px;border-radius:50%;border:0;background:rgba(251,250,247,.95);color:var(--ink);display:grid;place-items:center;font:500 18px/1 var(--f-b);box-shadow:0 8px 24px rgba(0,0,0,.35);cursor:pointer;transition:transform .3s,background .3s,color .3s}
+.hs button::before{content:"";position:absolute;inset:-7px;border-radius:50%;border:1.5px solid rgba(251,250,247,.85);animation:ping 2.4s cubic-bezier(.2,.7,.2,1) infinite}
+.hs:nth-child(2n) button::before{animation-delay:.8s}.hs:nth-child(3n) button::before{animation-delay:1.5s}
+.hs button:hover{transform:scale(1.12)}
+.hs.on button{background:var(--gold);color:#fff;transform:rotate(45deg)}.hs.on button::before{animation:none;opacity:0}
+.hs .n{position:absolute;left:50%;top:calc(100% + 6px);transform:translateX(-50%);font:400 9.5px var(--f-m);letter-spacing:.12em;text-transform:uppercase;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.8);white-space:nowrap;pointer-events:none}
+.side{position:sticky;top:100px}
+.card{background:var(--ink);color:var(--white);border-radius:6px;padding:26px;min-height:260px}
+.card .mono{color:var(--gold2)}
+.card h3{font-size:38px;margin:12px 0}
+.card p{color:rgba(251,250,247,.78);font-size:15px;margin:0}
+.card dl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0 0;padding-top:16px;border-top:1px solid var(--ld)}
+.card dt{font:400 9.5px var(--f-m);letter-spacing:.14em;text-transform:uppercase;color:rgba(251,250,247,.5)}
+.card dd{margin:3px 0 0;font:400 22px/1.1 var(--f-s)}
+.card .nav2{display:flex;justify-content:space-between;align-items:center;margin-top:22px}
+.card .nav2 button{width:42px;height:42px;border-radius:50%;border:1px solid var(--ld);background:none;color:var(--white);cursor:pointer;display:grid;place-items:center}
+.card .nav2 span{font:400 12px var(--f-m);color:rgba(251,250,247,.5)}
+.list{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.list button,.rooms button{border:1px solid var(--ll);border-radius:99px;padding:7px 12px;font-size:13px;color:#4a4943;background:none;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.list button.on,.list button:hover,.rooms button.on,.rooms button:hover{background:var(--ink);color:var(--white);border-color:var(--ink)}
+@media (max-width:900px){.xp{grid-template-columns:1fr}.side{position:static}.hs .n{display:none}.hs button{width:28px;height:28px;font-size:15px}}
+
+.plan{background:var(--paper2)}
+.pgrid{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(24px,4vw,60px);align-items:start;margin-top:40px}
+.levels{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--ll);border-radius:99px;margin-bottom:18px;background:var(--white)}
+.levels button{padding:10px 18px;border-radius:99px;border:0;background:none;font-size:14px;font-weight:500;color:#4a4943;cursor:pointer;transition:background .3s,color .3s}
+.levels button[aria-pressed="true"]{background:var(--ink);color:var(--white)}
+.board{position:relative;background:#1b1b19;border-radius:6px;padding:clamp(14px,2vw,26px);overflow:hidden}
+.board::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(251,250,247,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(251,250,247,.04) 1px,transparent 1px);background-size:24px 24px;pointer-events:none}
+.board svg{position:relative;width:100%;height:auto;display:block}
+.board .rm{fill:rgba(251,250,247,.04);stroke:rgba(251,250,247,.55);stroke-width:1.4;cursor:pointer;transition:fill .35s}
+.board .rm:hover{fill:rgba(201,166,117,.16)}
+.board .rm.on{fill:rgba(176,138,87,.42);stroke:var(--gold2)}
+.board .rm.out{fill:rgba(140,170,180,.08);stroke-dasharray:4 4}
+.board .rm.pool{fill:rgba(110,170,190,.28)}
+.board text{fill:var(--white);font:400 15px var(--f-b);pointer-events:none}
+.board text.a{fill:rgba(251,250,247,.5);font:400 11px var(--f-m);letter-spacing:.1em}
+.board .stair line{stroke:rgba(251,250,247,.4)}
+.board .north{fill:var(--gold2);font:400 10px var(--f-m)}
+.board .lvl{opacity:0;transition:opacity .5s}.board .lvl.on{opacity:1}.board .lvl:not(.on){pointer-events:none}
+.rinfo{border-radius:6px;overflow:hidden;background:var(--ink);color:var(--white)}
+.rinfo .ph{aspect-ratio:16/10;overflow:hidden;background:#11110f}
+.rinfo .ph img{width:100%;height:100%;object-fit:cover;transition:opacity .5s}
+.rinfo .in{padding:24px}
+.rinfo .mono{color:var(--gold2)}
+.rinfo h3{font-size:40px;margin:10px 0 8px}
+.rinfo p{color:rgba(251,250,247,.72);font-size:15px;margin:0}
+.rinfo .area{display:flex;gap:26px;margin-top:18px;padding-top:16px;border-top:1px solid var(--ld)}
+.rinfo .area b{display:block;font:400 30px/1 var(--f-s)}
+.rinfo .area span{font:400 9.5px var(--f-m);letter-spacing:.14em;text-transform:uppercase;color:rgba(251,250,247,.5)}
+.rooms{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.demo{display:inline-block;margin-top:14px;font:400 10.5px var(--f-m);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:6px 12px}
+.bau .demo{color:rgba(251,250,247,.55);border-color:var(--ld)}
+@media (max-width:900px){.pgrid{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.hint i{animation:none}}
 </style>
 </head>
@@ -204,7 +337,7 @@ footer .note{margin-top:30px;padding-top:20px;border-top:1px solid rgba(251,250,
   <div class="wrap hd">
     <a class="logo" href="#top"><b>Vetter</b><span>Architektur</span></a>
     <nav class="main" aria-label="Hauptnavigation">
-      <a href="#buero">Büro</a><a href="#leistungen">Leistungen</a><a href="#bausteine">Bausteine</a><a href="#projekte">Projekte</a><a href="#standorte">Standorte</a>
+      <a href="#buero">Büro</a><a href="#leistungen">Leistungen</a><a href="#zeitlinie">Zeitlinie</a><a href="#erkunden">Erkunden</a><a href="#bausteine">Bausteine</a><a href="#projekte">Projekte</a><a href="#standorte">Standorte</a>
     </nav>
     <a class="hbtn" href="tel:+4917680172987">Anrufen</a>
   </div>
@@ -230,6 +363,8 @@ footer .note{margin-top:30px;padding-top:20px;border-top:1px solid rgba(251,250,
     <div class="steps" id="steps"><ul>
       <li data-f="22">Entwurf<i></i></li><li data-f="70">Engineering<i></i></li><li data-f="120">Bauleitung<i></i></li><li data-f="182">Fertigstellung<i></i></li><li data-f="262">Innenraum<i></i></li><li data-f="325">Übergabe<i></i></li>
     </ul></div>
+    <p class="tapnote mono" id="tapnote"><i></i>Punkte antippen</p>
+    <div id="fhsWrap"></div>
     <div class="hint mono" id="hint">Scrollen<i></i></div>
     <div class="tag mono">Beispielfilm</div>
     <div class="bar" id="bar"></div>
@@ -271,6 +406,63 @@ footer .note{margin-top:30px;padding-top:20px;border-top:1px solid rgba(251,250,
       <article><div class="n">02</div><h3>Engineering</h3><p>Technische Planung mit Ingenieuren im Team: Tragwerk, Haustechnik und Details aus einem Guss.</p></article>
       <article><div class="n">03</div><h3>Projekt&shy;management</h3><p>Wir koordinieren Fachplaner, Behörden und Gewerke und halten alle Fäden zusammen.</p></article>
       <article><div class="n">04</div><h3>Projekt&shy;steuerung</h3><p>Kosten, Termine und Qualität im Griff, auch bei großen und komplexen Bauvorhaben.</p></article>
+    </div>
+  </div>
+</section>
+
+
+<section class="bau" id="zeitlinie">
+  <div class="wrap">
+    <div class="bhead">
+      <div><div class="eyebrow mono rv">Zeitlinie · Beispielprojekt</div><h2 class="rv">Ziehen Sie <em>am Regler.</em></h2></div>
+      <p class="rv">Vom Grundstück bis zum Schlüssel: So begleiten wir ein Projekt, Phase für Phase. Ihre Bauherren sehen auf Ihrer Website genau, was in welcher Leistungsphase passiert.</p>
+    </div>
+    <div class="scrub">
+      <div class="rv">
+        <div class="screen"><canvas id="bcv"></canvas><div class="stamp mono"><i></i>Beispielbaustelle</div><div class="date mono" id="bdate">Monat 0</div></div>
+        <div class="ctrl">
+          <button class="play" id="bplay" type="button" aria-label="Zeitraffer abspielen"><svg viewBox="0 0 18 18" id="bico"><path d="M5 3l10 6-10 6z" fill="currentColor"/></svg></button>
+          <div class="track"><div class="rail"><i id="brail"></i></div><input type="range" id="brange" min="0" max="181" value="0" step="1" aria-label="Bauphase wählen"><div class="ticks" id="bticks"></div></div>
+        </div>
+      </div>
+      <div class="rv">
+        <ol class="phases" id="phases"></ol>
+        <div class="lp"><div class="row"><span class="mono">Leistungsphasen nach HOAI</span><b id="lpnow">LP 1–3</b></div><div class="bars" id="lpbars"></div><div class="nums"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></div><small>Sie buchen alle Phasen oder nur einzelne Bausteine, zum Beispiel nur die Projektsteuerung.</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="erkunden">
+  <div class="wrap">
+    <div class="eyebrow mono rv">Das Haus erkunden · Beispielprojekt</div>
+    <h2 class="rv">Tippen Sie <em>auf die Punkte.</em></h2>
+    <div class="tabs" role="tablist" id="tabs">
+      <button role="tab" aria-selected="true" data-v="aussen">Außen</button>
+      <button role="tab" aria-selected="false" data-v="terrasse">Terrasse</button>
+      <button role="tab" aria-selected="false" data-v="innen">Innen</button>
+    </div>
+    <div class="xp">
+      <div class="view" id="view"><img id="vimg" src="../ardena/img/fertig.webp" alt="Moderne Villa mit Pool und Garten"></div>
+      <div class="side"><div class="card" id="card"></div><ul class="list" id="hlist"></ul></div>
+    </div>
+    <span class="demo">So stellen wir später Ihre eigenen Projekte vor</span>
+  </div>
+</section>
+
+<section class="plan" id="grundriss">
+  <div class="wrap">
+    <div class="eyebrow mono rv">Grundriss · Beispielprojekt</div>
+    <h2 class="rv">Raum für Raum, <em>zum Antippen.</em></h2>
+    <div class="pgrid">
+      <div class="rv">
+        <div class="levels" id="levels"><button type="button" data-l="0" aria-pressed="true">Erdgeschoss</button><button type="button" data-l="1" aria-pressed="false">Obergeschoss</button><button type="button" data-l="2" aria-pressed="false">Dach</button></div>
+        <div class="board"><svg id="plan" viewBox="0 0 640 420" role="img" aria-label="Grundriss des Beispielprojekts"></svg></div>
+      </div>
+      <div class="rv">
+        <div class="rinfo"><div class="ph"><img id="rph" src="../ardena/img/innen.webp" alt=""></div><div class="in" id="rtxt"></div></div>
+        <ul class="rooms" id="rooms"></ul>
+      </div>
     </div>
   </div>
 </section>
@@ -492,6 +684,173 @@ $("#gal").addEventListener("click", e => { const b = e.target.closest("button");
 $("#lbx").onclick = () => lb.close(); $("#lbp").onclick = () => openLb(li - 1); $("#lbn").onclick = () => openLb(li + 1);
 lb.addEventListener("click", e => { if (e.target.classList.contains("lb")) lb.close(); });
 addEventListener("keydown", e => { if (!lb.open) return; if (e.key === "ArrowLeft") openLb(li - 1); if (e.key === "ArrowRight") openLb(li + 1); });
+
+
+/* ---------- aus Ardena: Punkte im letzten Filmbild ---------- */
+const FHS = [
+  { x: .52, y: .405, t: "Dachterrasse", m: "Dach", d: "Genutzte Dachfläche statt verschenkter Fläche. Planen wir von Anfang an mit, inklusive Statik und Abdichtung." },
+  { x: .3, y: .56, t: "Pool", m: "Außenanlage", d: "Lage, Technik und Genehmigung gehören in die Planung, nicht ans Ende. So passt alles zusammen." },
+  { x: .67, y: .55, t: "Pergola", m: "Terrasse", d: "Freitragend, ohne Stütze in der Mitte. Ein Detail, das Engineering und Entwurf zusammen lösen." },
+  { x: .475, y: .5, desk: 1, t: "Auskragung", m: "Tragwerk", d: "Das Obergeschoss schiebt sich über die Terrasse: Schatten im Sommer, Sonne im Winter." },
+  { x: .455, y: .645, desk: 1, t: "Glasfront", m: "Fassade", d: "Raumhohe Verglasung, komplett zu öffnen. Wohnen und Garten werden zu einem Raum." },
+  { x: .77, y: .2, t: "Ausrichtung", m: "Entwurf", d: "Das Haus ist zum Licht und zum Blick gedreht. Diese Entscheidung fällt am ersten Tag." }
+];
+const fhsWrap = $("#fhsWrap"), tapnote = $("#tapnote");
+fhsWrap.innerHTML = FHS.map((h, i) => `<div class="fhs" data-i="${i}"><button type="button" aria-label="${h.t}" aria-expanded="false">+</button><div class="pop"><span>${h.m}</span><b>${h.t}</b><p>${h.d}</p></div></div>`).join("");
+const fhsEls = $$(".fhs", fhsWrap);
+function placeFhs() {
+  const m = mob(), W = cw, H = ch;
+  const crop = SET === "m" ? { x0: 336 / 1920, w: 1440 / 1920, ar: 4 / 3 } : { x0: 0, w: 1, ar: 16 / 9 };
+  const s = Math.max(W / crop.ar, H), dw = s * crop.ar, dh = s, ox = (W - dw) / 2, oy = (H - dh) / 2;
+  fhsEls.forEach((el, i) => {
+    const h = FHS[i], u = (h.x - crop.x0) / crop.w, px = ox + u * dw, py = oy + h.y * dh;
+    let inside = u > .02 && u < .98 && py > 96 && py < H - (m ? 240 : 60) && px > 18 && px < W - 18;
+    if (m && h.desk) inside = false;
+    if (!m && !(px > W * .48 || py < H * .55)) inside = false;
+    el.style.left = px + "px"; el.style.top = py + "px"; el.dataset.in = inside ? 1 : 0;
+    const pop = $(".pop", el); pop.classList.toggle("below", m || py < H * .42); pop.classList.toggle("l", px < 140); pop.classList.toggle("r", px > W - 140);
+  });
+}
+function showFhs(on) { fhsEls.forEach(el => el.classList.toggle("show", on && el.dataset.in === "1")); tapnote.classList.toggle("show", on); if (!on) closeFhs(); }
+function closeFhs(except) { fhsEls.forEach(el => { if (el !== except) { el.classList.remove("open"); $("button", el).setAttribute("aria-expanded", "false"); } }); }
+fhsWrap.addEventListener("click", e => { const el = e.target.closest(".fhs"); if (!el || !e.target.closest("button")) return; const o = !el.classList.contains("open"); closeFhs(el); el.classList.toggle("open", o); $("button", el).setAttribute("aria-expanded", String(o)); });
+document.addEventListener("click", e => { if (!e.target.closest(".fhs")) closeFhs(); });
+addEventListener("scroll", () => showFhs(tgtK >= 350), { passive: true });
+addEventListener("resize", placeFhs); placeFhs();
+
+/* ---------- aus Ardena: Zeitlinie ---------- */
+const lerp = (a, b, t) => a + (b - a) * t;
+const PH = [
+  { f: 0, m: "LP 1–3", t: "Grundstück & Entwurf", lp: 3, d: "Grundstück, Wünsche, Budget. Daraus entstehen Varianten, ein Vorentwurf und die erste Kostenschätzung.", i: ["Grundstücksanalyse", "Varianten", "Kostenschätzung"] },
+  { f: 33, m: "LP 4–5", t: "Genehmigung & Ausführung", lp: 5, d: "Bauantrag, Statik und Ausführungsplanung. Ab hier steht fest, was gebaut wird, bis zum Detail.", i: ["Bauantrag", "Tragwerk", "Detailplanung"] },
+  { f: 60, m: "LP 6–8", t: "Vergabe & Rohbau", lp: 8, d: "Angebote prüfen, Firmen beauftragen, Rohbau überwachen. Wir sind jeden Tag Ihre rechte Hand auf der Baustelle.", i: ["Ausschreibung", "Bauleitung", "Abnahmen"] },
+  { f: 99, m: "LP 8", t: "Decken & Fassade", lp: 8, d: "Auskragung, Obergeschoss, Dachterrasse. Die Projektsteuerung hält Kosten und Termine im Plan.", i: ["Projektsteuerung", "Kosten", "Termine"] },
+  { f: 143, m: "LP 8", t: "Glas, Ausbau & Garten", lp: 8, d: "Fenster, Innenausbau, Außenanlagen: viele Gewerke gleichzeitig. Wir koordinieren alle Beteiligten.", i: ["Gewerke", "Qualität", "Außenanlage"] },
+  { f: 181, m: "LP 8–9", t: "Übergabe", lp: 9, d: "Abnahme, Mängelliste, Dokumentation, Schlüsselübergabe. Und auch danach bleiben wir Ansprechpartner.", i: ["Abnahme", "Dokumentation", "Schlüssel"] }
+];
+const bcv = $("#bcv"), bctx = bcv.getContext("2d"), br = $("#brange"), phases = $("#phases");
+phases.innerHTML = PH.map((p, i) => `<li data-i="${i}"><button type="button"><b>${String(i + 1).padStart(2, "0")}</b><span><span class="m">${p.m}</span><br>${p.t}</span><span class="pc"></span></button><div class="body"><div><p>${p.d}</p><ul>${p.i.map(x => `<li>${x}</li>`).join("")}</ul></div></div></li>`).join("");
+$("#bticks").innerHTML = PH.map((p, i) => `<b style="left:${p.f / 181 * 100}%">${String(i + 1).padStart(2, "0")}</b>`).join("");
+$("#lpbars").innerHTML = Array.from({ length: 9 }, () => "<i></i>").join("");
+let bw = 0, bh = 0, bk = 0, bphase = -1;
+function sizeB() { bw = bcv.clientWidth; bh = bcv.clientHeight; bcv.width = Math.round(bw * DPR); bcv.height = Math.round(bh * DPR); drawB(); }
+function drawB() { const img = nearest(bk); if (!img || !bw) return; bctx.setTransform(DPR, 0, 0, DPR, 0, 0); bctx.imageSmoothingQuality = "high"; const iw = img.naturalWidth, ih = img.naturalHeight, s = Math.max(bw / iw, bh / ih); bctx.drawImage(img, (bw - iw * s) / 2, (bh - ih * s) / 2, iw * s, ih * s); }
+function setB(k) {
+  bk = clamp(k, 0, 181); br.value = Math.round(bk); $("#brail").style.width = (bk / 181 * 100) + "%"; drawB();
+  $("#bdate").textContent = "Monat " + Math.round(bk / 181 * 14);
+  let ph = 0; PH.forEach((p, i) => { if (bk >= p.f - 4) ph = i; });
+  if (ph !== bphase) { bphase = ph; $$("#phases > li").forEach((li, i) => li.classList.toggle("on", i === ph)); $$("#lpbars i").forEach((b, i) => b.classList.toggle("on", i < PH[ph].lp)); $("#lpnow").textContent = PH[ph].m; }
+}
+br.addEventListener("input", () => { stopPlay(); setB(+br.value); });
+phases.addEventListener("click", e => { const li = e.target.closest("li[data-i]"); if (li) { stopPlay(); animB(PH[+li.dataset.i].f); } });
+let banim = 0;
+function animB(to) { cancelAnimationFrame(banim); const from = bk, t0 = performance.now(), dur = 500 + Math.abs(to - from) * 12;
+  (function st(t) { const q = clamp((t - t0) / dur), e = q < .5 ? 2 * q * q : 1 - Math.pow(-2 * q + 2, 2) / 2; setB(lerp(from, to, e)); if (q < 1) banim = requestAnimationFrame(st); })(t0); }
+let playing = false, pT = 0;
+const ICO_PLAY = '<path d="M5 3l10 6-10 6z" fill="currentColor"/>', ICO_PAUSE = '<path d="M4 3h3.5v12H4zM10.5 3H14v12h-3.5z" fill="currentColor"/>';
+function stopPlay() { playing = false; $("#bico").innerHTML = ICO_PLAY; $("#bplay").setAttribute("aria-label", "Zeitraffer abspielen"); }
+$("#bplay").addEventListener("click", () => {
+  if (playing) return stopPlay();
+  cancelAnimationFrame(banim); playing = true; $("#bico").innerHTML = ICO_PAUSE; $("#bplay").setAttribute("aria-label", "Zeitraffer anhalten");
+  if (bk >= 181) setB(0); pT = performance.now();
+  (function st(t) { if (!playing) return; const dt = t - pT; pT = t; setB(bk + dt * .021); if (bk >= 181) return stopPlay(); requestAnimationFrame(st); })(pT);
+});
+new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { o.disconnect(); setTimeout(() => { if (!playing && bk === 0) $("#bplay").click(); }, 700); } }), { threshold: .55 }).observe($(".screen"));
+addEventListener("resize", sizeB); sizeB(); setB(0);
+setInterval(() => { if (bw && !playing) drawB(); }, 1500);
+
+/* ---------- aus Ardena: Haus erkunden ---------- */
+const I = "../ardena/img/";
+const VIEWS = {
+  aussen: { img: I + "fertig.webp", alt: "Moderne Villa mit Pool und Garten", pts: [
+    { x: .3, y: .27, t: "Dachterrasse", m: "Obergeschoss", d: "Über dem Schlafzimmer, mit Blick über das Gelände. Abends der beste Platz im Haus.", k: [["Fläche", "48 m²"], ["Blick", "Westen"]] },
+    { x: .42, y: .55, t: "Panoramaverglasung", m: "Fassade", d: "Schiebeelemente bis 5,6 m Breite, dreifach verglast. Das Wohnzimmer wird zur Terrasse.", k: [["Glas", "64 m²"], ["Uw-Wert", "0,8"]] },
+    { x: .37, y: .79, t: "Pool", m: "Außenanlage", d: "Auf der unteren Terrasse, mit Wärmepumpe. Lage und Technik von Anfang an mitgeplant.", k: [["Maße", "9 × 3,5 m"], ["Heizung", "Wärmepumpe"]] },
+    { x: .64, y: .3, t: "Bepflanzung", m: "Außenanlage", d: "Große Bäume geben dem Haus vom ersten Tag an Maßstab und Schatten.", k: [["Höhe", "bis 9 m"], ["Planung", "mit Landschaftsarch."]] },
+    { x: .6, y: .88, t: "Stützmauer", m: "Gelände", d: "Der Hang wird terrassiert. Statik und Gestaltung kommen aus einer Hand.", k: [["Länge", "62 m"], ["Material", "Naturstein"]] }
+  ]},
+  terrasse: { img: I + "terrasse.webp", alt: "Terrasse mit Pergola, Lounge und Pool", pts: [
+    { x: .25, y: .38, t: "Pergola", m: "Holz", d: "Freitragend, ohne Stütze in der Mitte. Ein Detail, an dem Entwurf und Engineering zusammenarbeiten.", k: [["Spannweite", "6 m"], ["Stützen", "keine"]] },
+    { x: .27, y: .56, t: "Lounge", m: "Außen wohnen", d: "Im Schatten der Pergola, mit Strom und Licht im Boden.", k: [["Fläche", "22 m²"], ["Licht", "dimmbar"]] },
+    { x: .7, y: .42, t: "Schiebefenster", m: "Wohnzimmer", d: "Rahmenlose Elemente, im Boden geführt. Keine Schwelle zwischen innen und außen.", k: [["Breite", "5,6 m"], ["Schwelle", "0 mm"]] },
+    { x: .55, y: .1, t: "Auskragung", m: "Tragwerk", d: "Das Obergeschoss schiebt sich 3,2 m über die Terrasse. Schatten im Sommer, Sonne im Winter.", k: [["Auskragung", "3,2 m"], ["Material", "Stahlbeton"]] }
+  ]},
+  innen: { img: I + "innen.webp", alt: "Wohnraum mit Treppe, Essplatz und Sofa", pts: [
+    { x: .6, y: .4, t: "Treppe", m: "Skulptur", d: "Freistehend, vor Ort gegossen. Ein Bauteil, das Planung und Bauleitung besonders fordert.", k: [["Höhe", "5,8 m"], ["Bauzeit", "6 Wochen"]] },
+    { x: .5, y: .17, t: "Oberlicht", m: "Luftraum", d: "Über der Treppe ein rundes Oberlicht. Mittags fällt ein Lichtkreis auf den Boden.", k: [["Durchmesser", "2,4 m"], ["Glas", "begehbar"]] },
+    { x: .36, y: .62, t: "Essplatz", m: "Erdgeschoss", d: "Für zehn Personen, direkt an der Küche und mit Blick in den Garten.", k: [["Plätze", "10"], ["Lage", "zum Garten"]] },
+    { x: .86, y: .76, t: "Wohnbereich", m: "Erdgeschoss", d: "Natursteinboden mit Fußbodenheizung und Kühlung.", k: [["Fläche", "56 m²"], ["Boden", "Naturstein"]] }
+  ]}
+};
+let vk = "aussen", hi = 0;
+const view = $("#view"), vimg = $("#vimg"), card = $("#card"), hlist = $("#hlist");
+function renderView() {
+  const V = VIEWS[vk];
+  $$(".hs", view).forEach(n => n.remove());
+  V.pts.forEach((pt, i) => { const d = document.createElement("div"); d.className = "hs"; d.style.left = pt.x * 100 + "%"; d.style.top = pt.y * 100 + "%";
+    d.innerHTML = `<button type="button" aria-label="${pt.t}">+</button><span class="n">${pt.t}</span>`; d.firstChild.addEventListener("click", () => pick(i)); view.appendChild(d); });
+  hlist.innerHTML = V.pts.map((pt, i) => `<li><button type="button" data-i="${i}">${pt.t}</button></li>`).join("");
+  pick(0, true);
+}
+function pick(i, quiet) {
+  const V = VIEWS[vk], pt = V.pts[i]; hi = i;
+  $$(".hs", view).forEach((n, j) => n.classList.toggle("on", j === i));
+  $$("button", hlist).forEach((b, j) => b.classList.toggle("on", j === i));
+  card.innerHTML = `<p class="mono">${pt.m}</p><h3>${pt.t}</h3><p>${pt.d}</p><dl>${pt.k.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl><div class="nav2"><button type="button" data-d="-1" aria-label="Vorheriger Punkt">←</button><span>${i + 1} / ${V.pts.length}</span><button type="button" data-d="1" aria-label="Nächster Punkt">→</button></div>`;
+  if (!quiet && mob()) card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+card.addEventListener("click", e => { const b = e.target.closest("[data-d]"); if (b) { const n = VIEWS[vk].pts.length; pick((hi + +b.dataset.d + n) % n, true); } });
+hlist.addEventListener("click", e => { const b = e.target.closest("[data-i]"); if (b) pick(+b.dataset.i, true); });
+$("#tabs").addEventListener("click", e => { const b = e.target.closest("[data-v]"); if (!b || b.dataset.v === vk) return; vk = b.dataset.v;
+  $$("#tabs button").forEach(t => t.setAttribute("aria-selected", String(t === b)));
+  vimg.classList.add("out"); setTimeout(() => { vimg.src = VIEWS[vk].img; vimg.alt = VIEWS[vk].alt; vimg.onload = () => vimg.classList.remove("out"); renderView(); }, 300); });
+renderView();
+
+/* ---------- aus Ardena: Grundriss ---------- */
+const LV = [
+  { rooms: [
+    { id: "wohnen", n: "Wohnen", a: 56, r: [250, 40, 230, 190], img: I + "innen.webp", d: "Der große Raum zum Garten, mit raumhohen Schiebefenstern auf zwei Seiten und der Treppe als Mittelpunkt." },
+    { id: "kueche", n: "Küche", a: 24, r: [110, 40, 140, 120], img: I + "kueche.webp", d: "Kochinsel mit vier Plätzen, dahinter eine Speisekammer." },
+    { id: "essen", n: "Essen", a: 20, r: [110, 160, 140, 110], img: I + "treppe.webp", d: "Zwischen Küche und Terrasse. Im Sommer stehen alle Türen offen." },
+    { id: "gast", n: "Gästezimmer", a: 16, r: [480, 40, 120, 120], img: I + "glas.webp", d: "Mit eigenem Bad und Ausgang zum Garten. Auch als Büro nutzbar." },
+    { id: "bad0", n: "Gästebad", a: 6, r: [480, 160, 120, 70], img: I + "innen.webp", d: "Bodengleiche Dusche, Waschtisch aus Naturstein." },
+    { id: "tech", n: "Technik", a: 9, r: [110, 270, 140, 60], img: I + "rohbau.webp", d: "Wärmepumpe, Speicher der Photovoltaik, Hausanschlüsse." },
+    { id: "terr", n: "Terrasse", a: 142, r: [250, 230, 350, 100], cls: "out", img: I + "terrasse.webp", d: "Gleicher Boden wie innen, unter der Pergola die Lounge." },
+    { id: "pool", n: "Pool", a: 31, r: [300, 345, 240, 50], cls: "out pool", img: I + "pool.webp", d: "9 × 3,5 m mit breiter Sitzstufe." }
+  ], stair: [250, 120, 50, 60] },
+  { rooms: [
+    { id: "master", n: "Master-Suite", a: 38, r: [330, 40, 200, 150], img: I + "abend.webp", d: "Schlafzimmer mit eigener Terrasse und Ankleide." },
+    { id: "mbad", n: "Bad Master", a: 12, r: [530, 40, 90, 150], img: I + "innen.webp", d: "Freistehende Wanne vor dem Fenster, Regendusche, Doppelwaschtisch." },
+    { id: "sz2", n: "Zimmer 2", a: 17, r: [110, 40, 140, 120], img: I + "glas.webp", d: "Mit Blick in den Garten und eigenem Bad." },
+    { id: "sz3", n: "Zimmer 3", a: 16, r: [110, 160, 140, 110], img: I + "fertig.webp", d: "Für Kinder oder Gäste." },
+    { id: "bad1", n: "Bad", a: 8, r: [250, 190, 80, 80], img: I + "innen.webp", d: "Zwei Waschbecken, bodengleiche Dusche." },
+    { id: "gal", n: "Galerie", a: 16, r: [250, 40, 80, 150], img: I + "treppe.webp", d: "Der Luftraum über der Treppe, mit Leseplatz am Oberlicht." },
+    { id: "oterr", n: "Terrasse OG", a: 36, r: [330, 190, 290, 80], cls: "out", img: I + "terrasse.webp", d: "Über der Pergola, mit Blick über den Garten." }
+  ], stair: [250, 110, 50, 60] },
+  { rooms: [
+    { id: "dach", n: "Dachterrasse", a: 48, r: [200, 60, 280, 170], cls: "out", img: I + "abend2.webp", d: "Der beste Platz am Abend, mit Liegen und Sonnensegel." },
+    { id: "akue", n: "Außenküche", a: 9, r: [480, 60, 110, 90], img: I + "abend.webp", d: "Grill, Spüle und Kühlschrank, geschützt hinter einer Wand." },
+    { id: "pv", n: "Photovoltaik", a: 0, r: [480, 150, 110, 80], img: I + "luft.webp", d: "22 Module mit Speicher für einen Großteil des Stroms." }
+  ], stair: [200, 230, 50, 50] }
+];
+const plan = $("#plan");
+plan.innerHTML = `<text class="north" x="604" y="400">N ↑</text>` + LV.map((L, l) => `<g class="lvl${l === 0 ? " on" : ""}" data-l="${l}">${L.rooms.map(r => { const [x, y, w, h] = r.r; return `<g data-id="${r.id}"><rect class="rm ${r.cls || ""}" x="${x}" y="${y}" width="${w}" height="${h}" rx="2"/><text x="${x + 12}" y="${y + 24}">${r.n}</text><text class="a" x="${x + 12}" y="${y + 44}">${r.a ? r.a + " M²" : "22 MODULE"}</text></g>`; }).join("")}
+  <g class="stair">${Array.from({ length: 8 }, (_, i) => `<line x1="${L.stair[0] + 4}" y1="${L.stair[1] + 6 + i * (L.stair[3] - 10) / 7}" x2="${L.stair[0] + L.stair[2] - 4}" y2="${L.stair[1] + 6 + i * (L.stair[3] - 10) / 7}"/>`).join("")}</g></g>`).join("");
+let lvl = 0;
+function room(id) {
+  const r = LV[lvl].rooms.find(x => x.id === id);
+  $$(".rm", plan).forEach(x => x.classList.toggle("on", x.parentNode.dataset.id === id));
+  $$("#rooms button").forEach(b => b.classList.toggle("on", b.dataset.id === id));
+  const ph = $("#rph"); if (!ph.src.endsWith(r.img.replace("../", ""))) { ph.style.opacity = 0; setTimeout(() => { ph.src = r.img; ph.onload = () => ph.style.opacity = 1; }, 200); }
+  const tot = LV[lvl].rooms.filter(x => !(x.cls || "").includes("out")).reduce((a, x) => a + x.a, 0);
+  $("#rtxt").innerHTML = `<p class="mono">${["Erdgeschoss", "Obergeschoss", "Dach"][lvl]}</p><h3>${r.n}</h3><p>${r.d}</p><div class="area"><div><b>${r.a ? r.a + " m²" : "22"}</b><span>${r.a ? "Fläche" : "Module"}</span></div><div><b>${tot} m²</b><span>Wohnfläche Ebene</span></div></div>`;
+}
+function level(l) { lvl = l; $$("#levels button").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.l === l))); $$(".lvl", plan).forEach(g => g.classList.toggle("on", +g.dataset.l === l));
+  $("#rooms").innerHTML = LV[l].rooms.map(r => `<li><button type="button" data-id="${r.id}">${r.n}</button></li>`).join(""); room(LV[l].rooms[0].id); }
+$("#levels").addEventListener("click", e => { const b = e.target.closest("[data-l]"); if (b) level(+b.dataset.l); });
+plan.addEventListener("click", e => { const g = e.target.closest("[data-id]"); if (g) room(g.dataset.id); });
+$("#rooms").addEventListener("click", e => { const b = e.target.closest("[data-id]"); if (b) room(b.dataset.id); });
+level(0);
 
 /* Kontakt: öffnet das Mailprogramm */
 $("#cform").addEventListener("submit", e => {
