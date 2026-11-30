@@ -309,3 +309,7 @@ Preise ab jetzt (Live-Seite, im Repo noch alt): Start 990 €, Premium 1.390 €
 - **K-S Elektro (Bielefeld):** 30.11. angerufen, geht nicht ran. WhatsApp vom Freitag ungelesen, keine Fotos (am 26.11. noch sehr interessiert). Mi 02.12. einmal vormittags anrufen, sonst bis nächste Woche ruhen lassen.
 - **nobleunique (Markus Stempfer, Starnberg):** 26.11. und 30.11. angerufen, nie rangegangen; Instagram-DM ungelesen. Eigener Entwurf /nobleunique/ (Platzhalter-Filme). 30.11. Mail an go@nobleunique.group als Gmail-Entwurf vorbereitet (Peter schickt selbst). Danach nicht weiter drängen.
 - Nicht nachhaken: YK Architektur (Kaya), MB-Malermeister (Börsch).
+
+**E-Mail-Versand ab 30.11.2026 (Peter):** Gmail landet nur noch im Spam. Wichtige Mails schickt Peter selbst über **peter.allrich@web.de**. Mails nur noch an Leute, die am Telefon wirklich Interesse gezeigt haben, keine kalten Mails. Gmail-Entwürfe nur noch als Textvorlage nutzen.
+
+**Vetter Architektur (Martin Ralf Vetter, Kronberg/Bad Homburg, 0176 80172987), 30.11.:** sehr gutes Interesse. Ihr Webdesigner ist in der Corona-Zeit gestorben, die Website wurde nie fertig, er sucht schon länger einen guten Webdesigner. Schaut bis Ende der Woche rein und meldet sich selbst. Sonst in 1–2 Wochen nachfassen (ca. 07.–14.12.). Keine Higgsfield-Credits mehr: persönlichen Entwurf ohne neue KI-Filme planen (Ardena-Film oder Fotos von seiner Seite).
