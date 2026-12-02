@@ -1,0 +1,864 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Vetter Architektur · Kronberg & Bad Homburg</title>
+<meta name="description" content="Designentwurf für Vetter Architektur: Entwurf, Engineering, Projektmanagement und Projektsteuerung aus Kronberg und Bad Homburg.">
+<meta name="theme-color" content="#151514">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23151514'/%3E%3Cpath d='M8 9l8 15 8-15' fill='none' stroke='%23c9a675' stroke-width='2.4'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Inter Tight";font-weight:400;font-display:swap;src:url(../ardena/fonts/inter-tight-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter Tight";font-weight:500;font-display:swap;src:url(../ardena/fonts/inter-tight-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter Tight";font-weight:600;font-display:swap;src:url(../ardena/fonts/inter-tight-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Serif";font-weight:400;font-display:swap;src:url(../ardena/fonts/instrument-serif-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(../ardena/fonts/instrument-serif-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Plex Mono";font-weight:400;font-display:swap;src:url(../ardena/fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2")}
+:root{
+  --ink:#151514;--ink2:#1f1f1d;--paper:#f3f0ea;--paper2:#e9e4da;--line:rgba(21,21,20,.14);--mute:#6c6a64;
+  --gold:#b08a57;--gold2:#c9a675;--white:#fbfaf7;
+  --f-s:"Instrument Serif",Georgia,serif;--f-b:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;--f-m:"Plex Mono",ui-monospace,monospace;
+  --gut:clamp(16px,5vw,72px);--max:1240px
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--f-b);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
+.mono{font-family:var(--f-m);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--f-s);font-weight:400;line-height:1.02;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(38px,5.6vw,76px)}
+h2 em,h1 em{font-style:italic;color:var(--gold)}
+.eyebrow{display:flex;align-items:center;gap:10px;color:var(--gold);margin-bottom:18px}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
+section{padding:clamp(80px,11vw,150px) 0}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:50;padding-top:env(safe-area-inset-top);transition:background .4s,color .4s;color:var(--white)}
+header.solid{background:rgba(243,240,234,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--ink);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:20px;height:72px}
+.logo{display:flex;align-items:baseline;gap:10px;text-decoration:none}
+.logo b{font:400 30px/1 var(--f-s);letter-spacing:.01em}
+.logo span{font:500 10.5px var(--f-b);letter-spacing:.3em;text-transform:uppercase;opacity:.75}
+nav.main{display:flex;gap:28px;font-size:14.5px}
+nav.main a{text-decoration:none;opacity:.85}
+nav.main a:hover{opacity:1}
+.hbtn{font:500 14px var(--f-b);padding:10px 18px;border-radius:99px;border:1px solid currentColor;text-decoration:none;white-space:nowrap}
+@media (max-width:860px){nav.main{display:none}.logo span{display:none}}
+
+/* film */
+#film{position:relative;height:620vh;background:var(--ink)}
+.stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#cv{position:absolute;inset:0;width:100%;height:100%}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,9,.55) 0%,rgba(10,10,9,0) 28%,rgba(10,10,9,0) 55%,rgba(10,10,9,.72) 100%);pointer-events:none}
+.ttl{position:absolute;left:var(--gut);right:var(--gut);bottom:clamp(90px,14vh,150px);color:var(--white);max-width:900px}
+.ttl h1{font-size:clamp(48px,8.4vw,120px)}
+.ttl p{max-width:520px;font-size:clamp(15px,1.4vw,18px);opacity:.88;margin:18px 0 0}
+.ttl .mono{opacity:.8;margin-bottom:16px}
+.chap{position:absolute;left:var(--gut);bottom:clamp(90px,14vh,150px);color:var(--white);max-width:460px;opacity:0;transform:translateY(18px);transition:opacity .5s,transform .5s}
+.chap.on{opacity:1;transform:none}
+.chap .mono{color:var(--gold2);margin-bottom:10px}
+.chap h3{font-size:clamp(34px,4.4vw,58px)}
+.chap p{margin:10px 0 0;opacity:.88;font-size:15.5px}
+.steps{position:absolute;right:var(--gut);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px;color:rgba(251,250,247,.5);transition:opacity .4s}
+.steps li{list-style:none;display:flex;align-items:center;gap:12px;justify-content:flex-end;font-size:12.5px;letter-spacing:.06em}
+.steps li i{width:22px;height:1px;background:currentColor;transition:width .3s}
+.steps li.on{color:var(--white)}.steps li.on i{width:44px;background:var(--gold2)}
+.steps ul{margin:0;padding:0;display:contents}
+.bar{position:absolute;left:0;bottom:0;height:2px;background:var(--gold2);width:0}
+.tag{position:absolute;right:var(--gut);bottom:22px;color:rgba(251,250,247,.6);font-size:10.5px}
+.hint{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);color:rgba(251,250,247,.7);display:flex;flex-direction:column;align-items:center;gap:8px;transition:opacity .4s}
+.hint i{width:1px;height:34px;background:linear-gradient(var(--white),transparent);animation:dr 1.8s infinite}
+@keyframes dr{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.load{position:absolute;left:var(--gut);top:96px;color:rgba(251,250,247,.6);font-size:10.5px;transition:opacity .6s}
+.load.done{opacity:0}
+@media (max-width:860px){
+  .steps,.hint{display:none}
+  .tag{bottom:auto;top:calc(80px + env(safe-area-inset-top))}
+  .ttl,.chap{bottom:84px}
+  .shade{background:linear-gradient(180deg,rgba(10,10,9,.5) 0%,rgba(10,10,9,0) 22%,rgba(10,10,9,.15) 50%,rgba(10,10,9,.85) 100%)}
+}
+
+/* intro */
+.intro{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(40px,7vw,110px);align-items:start}
+.intro .big{font:400 clamp(26px,2.7vw,38px)/1.25 var(--f-s)}
+.intro .big em{color:var(--gold);font-style:italic}
+.intro p{color:#3c3b37;margin:0 0 16px}
+.roles{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.roles button{font:500 14px var(--f-b);padding:10px 16px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;transition:.25s}
+.roles button[aria-pressed="true"]{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.rolebox{margin-top:16px;min-height:52px;color:var(--mute);font-size:15px;border-left:2px solid var(--gold);padding-left:14px}
+.sig{margin-top:36px;display:flex;gap:16px;align-items:center}
+.sig .av{width:54px;height:54px;border-radius:50%;background:var(--ink);color:var(--gold2);display:grid;place-items:center;font:400 22px var(--f-s)}
+.sig b{display:block;font-weight:600}.sig span{color:var(--mute);font-size:14px}
+@media (max-width:860px){.intro{grid-template-columns:1fr}}
+
+/* Leistungen */
+.dark{background:var(--ink);color:var(--white)}
+.dark .eyebrow{color:var(--gold2)}
+.dark h2 em{color:var(--gold2)}
+.lhead{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:56px}
+.lhead p{max-width:420px;color:rgba(251,250,247,.7);margin:0}
+.svc{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(251,250,247,.16)}
+.svc article{padding:30px 26px 34px 0;border-right:1px solid rgba(251,250,247,.12);margin-right:26px}
+.svc article:last-child{border-right:0;margin-right:0}
+.svc .n{font:400 15px var(--f-m);color:var(--gold2)}
+.svc h3{font-size:34px;margin:16px 0 12px}
+.svc p{color:rgba(251,250,247,.7);font-size:15px;margin:0}
+@media (max-width:960px){.svc{grid-template-columns:1fr 1fr}.svc article{margin-right:0;padding-right:20px;border-right:0;border-bottom:1px solid rgba(251,250,247,.12)}}
+@media (max-width:560px){.svc{grid-template-columns:1fr}}
+
+/* Bausteine */
+.kit{display:grid;grid-template-columns:1.25fr .9fr;gap:clamp(30px,5vw,70px);margin-top:50px}
+.blocks{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.blk{text-align:left;font:inherit;color:inherit;background:var(--white);border:1px solid var(--line);border-radius:4px;padding:20px 20px 18px;cursor:pointer;transition:.25s;position:relative}
+.blk:hover{border-color:var(--ink)}
+.blk b{display:block;font:400 25px/1.1 var(--f-s);margin:6px 0 6px}
+.blk span{color:var(--mute);font-size:14px;display:block}
+.blk .mono{color:var(--gold)}
+.blk::after{content:"+";position:absolute;right:16px;top:14px;font:300 22px var(--f-b);color:var(--mute);transition:.25s}
+.blk[aria-pressed="true"]{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.blk[aria-pressed="true"] span{color:rgba(251,250,247,.7)}
+.blk[aria-pressed="true"]::after{content:"✓";color:var(--gold2);font-size:18px;top:16px}
+.sum{position:sticky;top:96px;align-self:start;background:var(--paper2);border-radius:4px;padding:28px}
+.sum h3{font-size:32px;margin:6px 0 14px}
+.sum ol{margin:0 0 18px;padding-left:20px;min-height:60px}
+.sum ol li{margin:4px 0}
+.sum .empty{color:var(--mute);font-size:14.5px;margin:0 0 18px}
+.btn{display:inline-flex;align-items:center;gap:10px;font:500 15px var(--f-b);padding:14px 22px;border-radius:99px;background:var(--ink);color:var(--white);text-decoration:none;border:0;cursor:pointer}
+.btn.gold{background:var(--gold);color:var(--white)}
+.btn.line{background:transparent;color:inherit;border:1px solid currentColor}
+@media (max-width:860px){.kit{grid-template-columns:1fr}.blocks{grid-template-columns:1fr}.sum{position:static}}
+
+/* Projekte */
+.gal{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;margin-top:50px}
+.gal button{padding:0;border:0;background:var(--paper2);cursor:zoom-in;overflow:hidden;position:relative;border-radius:2px;aspect-ratio:4/3}
+.gal button img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.gal button:hover img{transform:scale(1.045)}
+.gal button span{position:absolute;left:14px;bottom:12px;color:var(--white);font:11px var(--f-m);letter-spacing:.12em;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.gal .w6{grid-column:span 6}.gal .w4{grid-column:span 4}.gal .w8{grid-column:span 8;aspect-ratio:auto}.gal .w12{grid-column:span 12;aspect-ratio:21/9}
+.ptabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:30px}
+.ptabs button{font:500 14px var(--f-b);padding:9px 16px;border-radius:99px;border:1px solid var(--line);background:transparent;cursor:pointer;color:var(--ink)}
+.ptabs button[aria-pressed="true"]{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.credit{margin-top:16px;color:var(--mute);font-size:12.5px}
+@media (max-width:760px){.gal .w6,.gal .w4,.gal .w8{grid-column:span 12}.gal .w12{aspect-ratio:4/3}}
+dialog{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100vw;height:100vh}
+dialog::backdrop{background:rgba(10,10,9,.92)}
+.lb{width:100%;height:100%;display:grid;place-items:center;position:relative}
+.lb img{max-width:92vw;max-height:84vh;object-fit:contain}
+.lb button{position:absolute;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.25);width:46px;height:46px;border-radius:50%;font-size:20px;cursor:pointer}
+.lb .x{top:20px;right:20px}.lb .pv{left:20px;top:50%}.lb .nx{right:20px;top:50%}
+
+/* Arbeitsweise */
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:50px}
+.how div{border-top:1px solid var(--ink);padding-top:22px}
+.how .mono{color:var(--gold)}
+.how h3{font-size:30px;margin:12px 0 10px}
+.how p{color:#3c3b37;margin:0;font-size:15.5px}
+@media (max-width:860px){.how{grid-template-columns:1fr}}
+.quote{margin-top:80px;font:400 clamp(30px,4vw,54px)/1.15 var(--f-s);max-width:960px}
+.quote em{color:var(--gold);font-style:italic}
+
+/* Büros */
+.offices{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:50px}
+.off{background:var(--ink2);border:1px solid rgba(251,250,247,.1);border-radius:4px;padding:32px;position:relative;overflow:hidden}
+.off h3{font-size:46px;margin:10px 0 18px}
+.off p{margin:0;color:rgba(251,250,247,.75)}
+.off .mono{color:var(--gold2)}
+.off svg{position:absolute;right:-20px;bottom:-30px;width:200px;opacity:.08}
+.off a.map{display:inline-block;margin-top:22px;font-size:14px;color:var(--gold2)}
+.area{margin-top:28px;color:rgba(251,250,247,.65);font-size:15px}
+.area b{color:var(--white);font-weight:500}
+@media (max-width:760px){.offices{grid-template-columns:1fr}}
+
+/* Kontakt */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,90px)}
+.cinfo a{display:block;font:400 clamp(26px,3vw,40px)/1.3 var(--f-s);text-decoration:none}
+.cinfo a:hover{color:var(--gold)}
+.cinfo p{color:var(--mute)}
+form{display:grid;gap:14px}
+label{display:grid;gap:6px;font-size:13px;color:var(--mute)}
+input,textarea,select{font:16px var(--f-b);color:var(--ink);background:var(--white);border:1px solid var(--line);border-radius:3px;padding:13px 14px}
+textarea{min-height:120px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px}
+@media (max-width:860px){.contact{grid-template-columns:1fr}}
+
+footer{background:var(--ink);color:rgba(251,250,247,.65);padding:56px 0 110px;font-size:14px}
+footer .row{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+footer b{color:var(--white);font-weight:500}
+footer details{margin-top:26px}
+footer summary{cursor:pointer;color:var(--white)}
+footer .note{margin-top:30px;padding-top:20px;border-top:1px solid rgba(251,250,247,.12);font-size:12.5px}
+.badge{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;background:rgba(21,21,20,.9);color:#fff;border:1px solid rgba(255,255,255,.18);padding:9px 16px;border-radius:99px;font-size:12.5px;text-decoration:none;white-space:nowrap;backdrop-filter:blur(8px)}
+.badge b{color:var(--gold2);font-weight:600}
+
+/* ===== aus Ardena übernommen: Film-Punkte, Zeitlinie, Erkunden, Grundriss ===== */
+:root{--ld:rgba(251,250,247,.14);--ll:rgba(21,21,20,.14)}
+button{font:inherit;color:inherit}
+@keyframes ping{0%{transform:scale(.7);opacity:1}80%,100%{transform:scale(1.6);opacity:0}}
+@keyframes rec{0%{box-shadow:0 0 0 0 rgba(201,166,117,.7)}70%{box-shadow:0 0 0 8px rgba(201,166,117,0)}100%{box-shadow:0 0 0 0 rgba(201,166,117,0)}}
+#fhsWrap{position:absolute;inset:0;pointer-events:none}
+.fhs{position:absolute;z-index:5;transform:translate(-50%,-50%);opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s;pointer-events:auto}
+.fhs.show{opacity:1;visibility:visible}.fhs.open{z-index:8}
+.fhs>button{position:relative;width:30px;height:30px;border-radius:50%;border:0;background:rgba(251,250,247,.95);color:var(--ink);font:500 17px/1 var(--f-b);display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.4);cursor:pointer;transition:transform .3s,background .3s,color .3s}
+.fhs>button::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:1.5px solid rgba(251,250,247,.8);animation:ping 2.4s cubic-bezier(.2,.7,.2,1) infinite}
+.fhs.open>button{background:var(--gold);color:#fff;transform:rotate(45deg)}.fhs.open>button::before{opacity:0}
+.fhs .pop{position:absolute;left:50%;bottom:calc(100% + 12px);transform:translate(-50%,8px);width:230px;background:rgba(251,250,247,.97);color:var(--ink);border-radius:10px;padding:14px 16px;box-shadow:0 20px 50px -10px rgba(0,0,0,.5);opacity:0;visibility:hidden;transition:opacity .3s,transform .3s,visibility .3s;pointer-events:none}
+.fhs .pop.below{bottom:auto;top:calc(100% + 12px)}
+.fhs .pop.l{left:0;transform:translate(-14px,8px)}.fhs .pop.r{left:auto;right:0;transform:translate(14px,8px)}
+.fhs.open .pop{opacity:1;visibility:visible;transform:translate(-50%,0);pointer-events:auto}
+.fhs.open .pop.l{transform:translate(-14px,0)}.fhs.open .pop.r{transform:translate(14px,0)}
+.fhs .pop b{display:block;font:400 22px/1.1 var(--f-s)}
+.fhs .pop span{display:block;font:400 9.5px var(--f-m);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.fhs .pop p{font-size:13.5px;line-height:1.45;color:#4a4943;margin:6px 0 0}
+.tapnote{position:absolute;right:var(--gut);bottom:64px;color:var(--gold2);opacity:0;transition:opacity .5s;pointer-events:none;display:flex;align-items:center;gap:10px;margin:0}
+.tapnote.show{opacity:1}
+.tapnote i{width:8px;height:8px;border-radius:50%;background:var(--gold2);animation:rec 1.6s infinite}
+
+.bau{background:var(--ink2);color:var(--white)}
+.bau .eyebrow{color:var(--gold2)}.bau h2 em{color:var(--gold2)}
+.bhead{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:44px}
+.bhead p{max-width:44ch;color:rgba(251,250,247,.7);margin:0}
+.scrub{display:grid;grid-template-columns:1.55fr 1fr;gap:clamp(24px,3vw,44px);align-items:start}
+.screen{position:relative;border-radius:6px;overflow:hidden;background:#11110f;aspect-ratio:16/9;box-shadow:0 50px 100px -50px rgba(0,0,0,.8)}
+.screen canvas{position:absolute;inset:0;width:100%;height:100%}
+.screen .stamp,.screen .date{position:absolute;top:16px;display:flex;gap:10px;align-items:center;background:rgba(20,20,18,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--ld);border-radius:99px;padding:8px 14px;color:var(--white)}
+.screen .stamp{left:18px}.screen .date{right:18px}
+.screen .stamp i{width:8px;height:8px;border-radius:50%;background:var(--gold2);animation:rec 1.6s infinite}
+.ctrl{display:flex;align-items:center;gap:16px;margin-top:20px}
+.play{flex:none;width:52px;height:52px;border-radius:50%;border:0;background:var(--gold);color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .3s,transform .3s}
+.play:hover{background:var(--gold2);transform:scale(1.05)}.play svg{width:18px;height:18px}
+.track{position:relative;flex:1;height:52px;display:flex;align-items:center}
+.track input{width:100%;-webkit-appearance:none;appearance:none;background:transparent;height:52px;margin:0;position:relative;z-index:2;cursor:pointer;border:0;padding:0}
+.track input:focus{outline:none}
+.track input::-webkit-slider-runnable-track{height:2px;background:transparent}
+.track input::-moz-range-track{height:2px;background:transparent}
+.track input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--white);border:6px solid var(--gold);margin-top:-12px;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.track input::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--white);border:6px solid var(--gold)}
+.track .rail{position:absolute;left:0;right:0;top:50%;height:2px;background:var(--ld)}
+.track .rail i{position:absolute;left:0;top:0;bottom:0;background:var(--gold2);width:0}
+.track .ticks{position:absolute;left:13px;right:13px;top:calc(50% + 12px);height:20px}
+.track .ticks b{position:absolute;transform:translateX(-50%);font:400 10px var(--f-m);letter-spacing:.1em;color:rgba(251,250,247,.5);white-space:nowrap;font-weight:400}
+.phases{list-style:none;margin:0;padding:0;border-top:1px solid var(--ld)}
+.phases>li{border-bottom:1px solid var(--ld)}
+.phases button{display:grid;grid-template-columns:52px 1fr auto;gap:14px;align-items:baseline;width:100%;text-align:left;padding:17px 0;color:rgba(251,250,247,.55);background:none;border:0;cursor:pointer;transition:color .3s}
+.phases button b{font:400 26px/1 var(--f-s);color:inherit}
+.phases button .m{font:400 10.5px var(--f-m);letter-spacing:.14em;text-transform:uppercase}
+.phases button .pc{font:400 11px var(--f-m);color:rgba(251,250,247,.5)}
+.phases>li.on button{color:var(--white)}.phases>li.on button .m{color:var(--gold2)}
+.phases .body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.2,.7,.2,1)}
+.phases>li.on .body{grid-template-rows:1fr}
+.phases .body>div{overflow:hidden}
+.phases .body p{color:rgba(251,250,247,.78);font-size:15px;margin:0;padding:0 0 10px 66px}
+.phases .body ul{list-style:none;margin:0;padding:0 0 20px 66px;display:flex;flex-wrap:wrap;gap:8px}
+.phases .body ul li{border:1px solid var(--ld);border-radius:99px;padding:5px 11px;font-size:12.5px;color:var(--gold2)}
+.lp{margin-top:26px;padding:20px;border:1px solid var(--ld);border-radius:6px}
+.lp .row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.lp .row b{font:400 30px/1 var(--f-s)}
+.lp .bars{display:flex;gap:3px;height:8px}
+.lp .bars i{flex:1;background:rgba(251,250,247,.12);border-radius:2px;transition:background .4s}
+.lp .bars i.on{background:var(--gold2)}
+.lp .nums{display:flex;gap:3px;margin-top:6px}.lp .nums span{flex:1;text-align:center;font:400 9.5px var(--f-m);color:rgba(251,250,247,.45)}
+.lp small{display:block;margin-top:10px;color:rgba(251,250,247,.6);font-size:12.5px}
+@media (max-width:980px){.scrub{grid-template-columns:1fr}.phases .body p,.phases .body ul{padding-left:0}}
+
+.tabs{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--ll);border-radius:99px;margin:34px 0 26px;background:var(--white)}
+.tabs button{padding:11px 20px;border-radius:99px;border:0;background:none;font-weight:500;font-size:14px;color:#4a4943;cursor:pointer;transition:background .3s,color .3s}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--white)}
+.xp{display:grid;grid-template-columns:1fr 340px;gap:clamp(20px,3vw,40px);align-items:start}
+.view{position:relative;border-radius:6px;overflow:hidden;aspect-ratio:16/9;background:var(--paper2);box-shadow:0 50px 90px -50px rgba(21,21,20,.55)}
+.view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.view img.out{opacity:0;transform:scale(1.04)}
+.hs{position:absolute;transform:translate(-50%,-50%);z-index:2}
+.hs button{position:relative;width:34px;height:34px;border-radius:50%;border:0;background:rgba(251,250,247,.95);color:var(--ink);display:grid;place-items:center;font:500 18px/1 var(--f-b);box-shadow:0 8px 24px rgba(0,0,0,.35);cursor:pointer;transition:transform .3s,background .3s,color .3s}
+.hs button::before{content:"";position:absolute;inset:-7px;border-radius:50%;border:1.5px solid rgba(251,250,247,.85);animation:ping 2.4s cubic-bezier(.2,.7,.2,1) infinite}
+.hs:nth-child(2n) button::before{animation-delay:.8s}.hs:nth-child(3n) button::before{animation-delay:1.5s}
+.hs button:hover{transform:scale(1.12)}
+.hs.on button{background:var(--gold);color:#fff;transform:rotate(45deg)}.hs.on button::before{animation:none;opacity:0}
+.hs .n{position:absolute;left:50%;top:calc(100% + 6px);transform:translateX(-50%);font:400 9.5px var(--f-m);letter-spacing:.12em;text-transform:uppercase;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.8);white-space:nowrap;pointer-events:none}
+.side{position:sticky;top:100px}
+.card{background:var(--ink);color:var(--white);border-radius:6px;padding:26px;min-height:260px}
+.card .mono{color:var(--gold2)}
+.card h3{font-size:38px;margin:12px 0}
+.card p{color:rgba(251,250,247,.78);font-size:15px;margin:0}
+.card dl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0 0;padding-top:16px;border-top:1px solid var(--ld)}
+.card dt{font:400 9.5px var(--f-m);letter-spacing:.14em;text-transform:uppercase;color:rgba(251,250,247,.5)}
+.card dd{margin:3px 0 0;font:400 22px/1.1 var(--f-s)}
+.card .nav2{display:flex;justify-content:space-between;align-items:center;margin-top:22px}
+.card .nav2 button{width:42px;height:42px;border-radius:50%;border:1px solid var(--ld);background:none;color:var(--white);cursor:pointer;display:grid;place-items:center}
+.card .nav2 span{font:400 12px var(--f-m);color:rgba(251,250,247,.5)}
+.list{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.list button,.rooms button{border:1px solid var(--ll);border-radius:99px;padding:7px 12px;font-size:13px;color:#4a4943;background:none;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.list button.on,.list button:hover,.rooms button.on,.rooms button:hover{background:var(--ink);color:var(--white);border-color:var(--ink)}
+@media (max-width:900px){.xp{grid-template-columns:1fr}.side{position:static}.hs .n{display:none}.hs button{width:28px;height:28px;font-size:15px}}
+
+.plan{background:var(--paper2)}
+.pgrid{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(24px,4vw,60px);align-items:start;margin-top:40px}
+.levels{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--ll);border-radius:99px;margin-bottom:18px;background:var(--white)}
+.levels button{padding:10px 18px;border-radius:99px;border:0;background:none;font-size:14px;font-weight:500;color:#4a4943;cursor:pointer;transition:background .3s,color .3s}
+.levels button[aria-pressed="true"]{background:var(--ink);color:var(--white)}
+.board{position:relative;background:#1b1b19;border-radius:6px;padding:clamp(14px,2vw,26px);overflow:hidden}
+.board::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(251,250,247,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(251,250,247,.04) 1px,transparent 1px);background-size:24px 24px;pointer-events:none}
+.board svg{position:relative;width:100%;height:auto;display:block}
+.board .rm{fill:rgba(251,250,247,.04);stroke:rgba(251,250,247,.55);stroke-width:1.4;cursor:pointer;transition:fill .35s}
+.board .rm:hover{fill:rgba(201,166,117,.16)}
+.board .rm.on{fill:rgba(176,138,87,.42);stroke:var(--gold2)}
+.board .rm.out{fill:rgba(140,170,180,.08);stroke-dasharray:4 4}
+.board .rm.pool{fill:rgba(110,170,190,.28)}
+.board text{fill:var(--white);font:400 15px var(--f-b);pointer-events:none}
+.board text.a{fill:rgba(251,250,247,.5);font:400 11px var(--f-m);letter-spacing:.1em}
+.board .stair line{stroke:rgba(251,250,247,.4)}
+.board .north{fill:var(--gold2);font:400 10px var(--f-m)}
+.board .lvl{opacity:0;transition:opacity .5s}.board .lvl.on{opacity:1}.board .lvl:not(.on){pointer-events:none}
+.rinfo{border-radius:6px;overflow:hidden;background:var(--ink);color:var(--white)}
+.rinfo .ph{aspect-ratio:16/10;overflow:hidden;background:#11110f}
+.rinfo .ph img{width:100%;height:100%;object-fit:cover;transition:opacity .5s}
+.rinfo .in{padding:24px}
+.rinfo .mono{color:var(--gold2)}
+.rinfo h3{font-size:40px;margin:10px 0 8px}
+.rinfo p{color:rgba(251,250,247,.72);font-size:15px;margin:0}
+.rinfo .area{display:flex;gap:26px;margin-top:18px;padding-top:16px;border-top:1px solid var(--ld)}
+.rinfo .area b{display:block;font:400 30px/1 var(--f-s)}
+.rinfo .area span{font:400 9.5px var(--f-m);letter-spacing:.14em;text-transform:uppercase;color:rgba(251,250,247,.5)}
+.rooms{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.demo{display:inline-block;margin-top:14px;font:400 10.5px var(--f-m);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:6px 12px}
+.bau .demo{color:rgba(251,250,247,.55);border-color:var(--ld)}
+@media (max-width:900px){.pgrid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.hint i{animation:none}}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap hd">
+    <a class="logo" href="#top"><b>Vetter</b><span>Architektur</span></a>
+    <nav class="main" aria-label="Hauptnavigation">
+      <a href="#buero">Büro</a><a href="#leistungen">Leistungen</a><a href="#zeitlinie">Zeitlinie</a><a href="#erkunden">Erkunden</a><a href="#bausteine">Bausteine</a><a href="#projekte">Projekte</a><a href="#standorte">Standorte</a>
+    </nav>
+    <a class="hbtn" href="tel:+4917680172987">Anrufen</a>
+  </div>
+</header>
+
+<main id="top">
+<section id="film" aria-label="Film: vom Grundstück zur fertigen Villa" style="padding:0">
+  <div class="stick">
+    <canvas id="cv" aria-hidden="true"></canvas>
+    <div class="shade"></div>
+    <div class="load mono" id="load">Film lädt · <span id="lp">0</span> %</div>
+    <div class="ttl" id="ttl">
+      <div class="mono">Dipl.-Ing. Martin Ralf Vetter · Kronberg &amp; Bad Homburg</div>
+      <h1>Vom ersten Strich<br>bis zum <em>Schlüssel.</em></h1>
+      <p>Entwurf, Engineering, Projektmanagement und Projektsteuerung. Für Bauherren im Taunus, in Frankfurt und darüber hinaus.</p>
+    </div>
+    <div class="chap" data-a="22" data-b="70"><div class="mono">01 · Entwurf</div><h3>Das Grundstück lesen.</h3><p>Hang, Licht, Blick: Jede Planung beginnt mit dem Ort. Daraus entsteht der Entwurf.</p></div>
+    <div class="chap" data-a="70" data-b="120"><div class="mono">02 · Engineering</div><h3>Tragwerk und Technik.</h3><p>In integralen Teams planen Architekten und Ingenieure Hand in Hand.</p></div>
+    <div class="chap" data-a="120" data-b="182"><div class="mono">03 · Bauleitung</div><h3>Fassade, Glas, Garten.</h3><p>Termine, Kosten und Qualität im Blick. Auf der Baustelle sind wir Ihre rechte Hand.</p></div>
+    <div class="chap" data-a="182" data-b="262"><div class="mono">04 · Fertigstellung</div><h3>Ein Haus, das bleibt.</h3><p>Klare Linien, große Fenster, Räume, die nach draußen gehen.</p></div>
+    <div class="chap" data-a="262" data-b="325"><div class="mono">05 · Innenraum</div><h3>Bis ins Detail.</h3><p>Treppe, Küche, Materialien: Wir begleiten das Projekt bis zum letzten Handgriff.</p></div>
+    <div class="chap" data-a="325" data-b="400"><div class="mono">06 · Übergabe</div><h3>Willkommen zu Hause.</h3><p>Abnahme, Übergabe, und danach bleiben wir Ansprechpartner.</p></div>
+    <div class="steps" id="steps"><ul>
+      <li data-f="22">Entwurf<i></i></li><li data-f="70">Engineering<i></i></li><li data-f="120">Bauleitung<i></i></li><li data-f="182">Fertigstellung<i></i></li><li data-f="262">Innenraum<i></i></li><li data-f="325">Übergabe<i></i></li>
+    </ul></div>
+    <p class="tapnote mono" id="tapnote"><i></i>Punkte antippen</p>
+    <div id="fhsWrap"></div>
+    <div class="hint mono" id="hint">Scrollen<i></i></div>
+    <div class="tag mono">Beispielfilm</div>
+    <div class="bar" id="bar"></div>
+  </div>
+</section>
+
+<section id="buero">
+  <div class="wrap intro">
+    <div class="rv">
+      <div class="eyebrow mono">Das Büro</div>
+      <p class="big">Je nach Kunde und Auftrag sind wir <em>technischer Berater, Problemlöser, rechte Hand,</em> Manager, Bauleiter und Ideengeber.</p>
+      <div class="sig"><div class="av">V</div><div><b>Dipl.-Ing. Martin Ralf Vetter</b><span>Architekt · Kronberg und Bad Homburg</span></div></div>
+    </div>
+    <div class="rv">
+      <p>Auf Basis unserer langjährigen Erfahrung in der Abwicklung großer und komplexer Bauprojekte haben wir die Projektsteuerung fest in unseren Leistungskatalog aufgenommen.</p>
+      <p>Von Beginn an war unser Ziel die effiziente Planung und Steuerung von Bauprozessen, für den maximalen Nutzen unserer Kunden. Wir arbeiten team- und standortübergreifend, im Rhein-Main-Gebiet und international.</p>
+      <div class="mono" style="margin-top:28px;color:var(--mute)">Welche Rolle brauchen Sie?</div>
+      <div class="roles" id="roles">
+        <button type="button" data-r="Wir prüfen Ihr Vorhaben technisch und sagen ehrlich, was geht, was es kostet und worauf Sie achten müssen.">Berater</button>
+        <button type="button" data-r="Wenn es auf der Baustelle hakt, finden wir die Lösung, bevor aus einem Problem ein Termin- oder Kostenrisiko wird.">Problemlöser</button>
+        <button type="button" data-r="Sie haben einen Ansprechpartner, der für Sie mitdenkt, Entscheidungen vorbereitet und den Überblick behält.">Rechte Hand</button>
+        <button type="button" data-r="Wir koordinieren alle Beteiligten, Fachplaner und Gewerke, damit das Projekt im Plan bleibt.">Manager</button>
+        <button type="button" data-r="Vor Ort überwachen wir Ausführung, Qualität und Termine, Tag für Tag.">Bauleiter</button>
+        <button type="button" data-r="Am Anfang steht die Idee: Wir entwickeln mit Ihnen einen Entwurf, der zu Ort, Budget und Leben passt.">Ideengeber</button>
+      </div>
+      <div class="rolebox" id="rolebox">Tippen Sie eine Rolle an.</div>
+    </div>
+  </div>
+</section>
+
+<section id="leistungen" class="dark">
+  <div class="wrap">
+    <div class="lhead rv">
+      <div><div class="eyebrow mono">Leistungen</div><h2>Vier Kompetenzen,<br><em>ein Ansprechpartner.</em></h2></div>
+      <p>In unseren integralen Planungsteams arbeiten Architekten und Ingenieure Hand in Hand. So verbinden wir planerische und kommunikative Kompetenz mit interdisziplinärem Expertenwissen.</p>
+    </div>
+    <div class="svc rv">
+      <article><div class="n">01</div><h3>Entwurf</h3><p>Vom ersten Skizzenblatt bis zur genehmigungsfähigen Planung. Architektur, die zum Ort und zu Ihnen passt.</p></article>
+      <article><div class="n">02</div><h3>Engineering</h3><p>Technische Planung mit Ingenieuren im Team: Tragwerk, Haustechnik und Details aus einem Guss.</p></article>
+      <article><div class="n">03</div><h3>Projekt&shy;management</h3><p>Wir koordinieren Fachplaner, Behörden und Gewerke und halten alle Fäden zusammen.</p></article>
+      <article><div class="n">04</div><h3>Projekt&shy;steuerung</h3><p>Kosten, Termine und Qualität im Griff, auch bei großen und komplexen Bauvorhaben.</p></article>
+    </div>
+  </div>
+</section>
+
+
+<section class="bau" id="zeitlinie">
+  <div class="wrap">
+    <div class="bhead">
+      <div><div class="eyebrow mono rv">Zeitlinie · Beispielprojekt</div><h2 class="rv">Ziehen Sie <em>am Regler.</em></h2></div>
+      <p class="rv">Vom Grundstück bis zum Schlüssel: So begleiten wir ein Projekt, Phase für Phase. Ihre Bauherren sehen auf Ihrer Website genau, was in welcher Leistungsphase passiert.</p>
+    </div>
+    <div class="scrub">
+      <div class="rv">
+        <div class="screen"><canvas id="bcv"></canvas><div class="stamp mono"><i></i>Beispielbaustelle</div><div class="date mono" id="bdate">Monat 0</div></div>
+        <div class="ctrl">
+          <button class="play" id="bplay" type="button" aria-label="Zeitraffer abspielen"><svg viewBox="0 0 18 18" id="bico"><path d="M5 3l10 6-10 6z" fill="currentColor"/></svg></button>
+          <div class="track"><div class="rail"><i id="brail"></i></div><input type="range" id="brange" min="0" max="181" value="0" step="1" aria-label="Bauphase wählen"><div class="ticks" id="bticks"></div></div>
+        </div>
+      </div>
+      <div class="rv">
+        <ol class="phases" id="phases"></ol>
+        <div class="lp"><div class="row"><span class="mono">Leistungsphasen nach HOAI</span><b id="lpnow">LP 1–3</b></div><div class="bars" id="lpbars"></div><div class="nums"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></div><small>Sie buchen alle Phasen oder nur einzelne Bausteine, zum Beispiel nur die Projektsteuerung.</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="erkunden">
+  <div class="wrap">
+    <div class="eyebrow mono rv">Das Haus erkunden · Beispielprojekt</div>
+    <h2 class="rv">Tippen Sie <em>auf die Punkte.</em></h2>
+    <div class="tabs" role="tablist" id="tabs">
+      <button role="tab" aria-selected="true" data-v="aussen">Außen</button>
+      <button role="tab" aria-selected="false" data-v="terrasse">Terrasse</button>
+      <button role="tab" aria-selected="false" data-v="innen">Innen</button>
+    </div>
+    <div class="xp">
+      <div class="view" id="view"><img id="vimg" src="../ardena/img/fertig.webp" alt="Moderne Villa mit Pool und Garten"></div>
+      <div class="side"><div class="card" id="card"></div><ul class="list" id="hlist"></ul></div>
+    </div>
+    <span class="demo">So stellen wir später Ihre eigenen Projekte vor</span>
+  </div>
+</section>
+
+<section class="plan" id="grundriss">
+  <div class="wrap">
+    <div class="eyebrow mono rv">Grundriss · Beispielprojekt</div>
+    <h2 class="rv">Raum für Raum, <em>zum Antippen.</em></h2>
+    <div class="pgrid">
+      <div class="rv">
+        <div class="levels" id="levels"><button type="button" data-l="0" aria-pressed="true">Erdgeschoss</button><button type="button" data-l="1" aria-pressed="false">Obergeschoss</button><button type="button" data-l="2" aria-pressed="false">Dach</button></div>
+        <div class="board"><svg id="plan" viewBox="0 0 640 420" role="img" aria-label="Grundriss des Beispielprojekts"></svg></div>
+      </div>
+      <div class="rv">
+        <div class="rinfo"><div class="ph"><img id="rph" src="../ardena/img/innen.webp" alt=""></div><div class="in" id="rtxt"></div></div>
+        <ul class="rooms" id="rooms"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="bausteine">
+  <div class="wrap">
+    <div class="rv" style="max-width:760px">
+      <div class="eyebrow mono">Bausteine</div>
+      <h2>Sie rufen ab,<br>was Sie <em>brauchen.</em></h2>
+      <p style="color:#3c3b37;margin-top:22px">Nicht jedes Projekt braucht alles. Stellen Sie sich zusammen, wobei wir Sie unterstützen sollen. Wir melden uns mit einem passenden Vorschlag.</p>
+    </div>
+    <div class="kit rv">
+      <div class="blocks" id="blocks">
+        <button class="blk" type="button" aria-pressed="false" data-k="Entwurf"><span class="mono">Baustein 1</span><b>Entwurf</b><span>Idee, Varianten, Vorentwurf</span></button>
+        <button class="blk" type="button" aria-pressed="false" data-k="Genehmigungsplanung"><span class="mono">Baustein 2</span><b>Genehmigung</b><span>Bauantrag und Abstimmung mit Behörden</span></button>
+        <button class="blk" type="button" aria-pressed="false" data-k="Engineering"><span class="mono">Baustein 3</span><b>Engineering</b><span>Ausführungs- und Detailplanung im Team</span></button>
+        <button class="blk" type="button" aria-pressed="false" data-k="Projektmanagement"><span class="mono">Baustein 4</span><b>Projektmanagement</b><span>Koordination aller Beteiligten</span></button>
+        <button class="blk" type="button" aria-pressed="false" data-k="Projektsteuerung"><span class="mono">Baustein 5</span><b>Projektsteuerung</b><span>Kosten, Termine, Qualität</span></button>
+        <button class="blk" type="button" aria-pressed="false" data-k="Bauleitung"><span class="mono">Baustein 6</span><b>Bauleitung</b><span>Überwachung vor Ort bis zur Abnahme</span></button>
+      </div>
+      <aside class="sum" aria-live="polite">
+        <div class="mono" style="color:var(--gold)">Ihre Auswahl</div>
+        <h3 id="sumh">Noch nichts gewählt</h3>
+        <ol id="suml"></ol>
+        <p class="empty" id="sume">Tippen Sie links auf die Bausteine, die Sie interessieren.</p>
+        <a class="btn" id="sumbtn" href="#kontakt">Anfrage mit Auswahl senden →</a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="projekte" style="padding-top:0">
+  <div class="wrap">
+    <div class="rv"><div class="eyebrow mono">Projekte</div><h2>Gebaut, nicht nur <em>geplant.</em></h2></div>
+    <div class="ptabs" id="ptabs" role="group" aria-label="Projekt wählen">
+      <button type="button" data-p="all" aria-pressed="true">Alle</button>
+      <button type="button" data-p="hw" aria-pressed="false">HardtWald</button>
+      <button type="button" data-p="dw" aria-pressed="false">Druckwasserwerk</button>
+    </div>
+    <div class="gal" id="gal"></div>
+    <p class="credit">Fotos von der bisherigen Website, Fotografie: Christoph Tempes. Bildunterschriften und Projektangaben ergänzen wir gern mit Ihnen.</p>
+  </div>
+</section>
+
+<section class="dark" id="arbeitsweise">
+  <div class="wrap">
+    <div class="rv"><div class="eyebrow mono">Arbeitsweise</div><h2>Integral geplant.<br><em>Effizient gebaut.</em></h2></div>
+    <div class="how rv">
+      <div style="border-color:rgba(251,250,247,.4)"><span class="mono" style="color:var(--gold2)">Team</span><h3>Hand in Hand</h3><p style="color:rgba(251,250,247,.7)">Architekten und Ingenieure sitzen in einem Planungsteam. Das spart Schleifen, Zeit und Geld.</p></div>
+      <div style="border-color:rgba(251,250,247,.4)"><span class="mono" style="color:var(--gold2)">Erfahrung</span><h3>Groß und komplex</h3><p style="color:rgba(251,250,247,.7)">Langjährige Erfahrung in der Abwicklung großer und komplexer Bauprojekte. Daraus ist unsere Projektsteuerung entstanden.</p></div>
+      <div style="border-color:rgba(251,250,247,.4)"><span class="mono" style="color:var(--gold2)">Reichweite</span><h3>Regional und international</h3><p style="color:rgba(251,250,247,.7)">Zuhause im Taunus, tätig in Bad Homburg, Oberursel, Frankfurt und Kronberg, und bei internationalen Aufträgen.</p></div>
+    </div>
+    <p class="quote rv">„Effiziente Planung und Steuerung von Bauprozessen, für den <em>maximalen Nutzen</em> unserer Kunden.“</p>
+  </div>
+</section>
+
+<section class="dark" id="standorte" style="padding-top:0">
+  <div class="wrap">
+    <div class="rv"><div class="eyebrow mono">Standorte</div><h2>Zwei Büros<br>im <em>Taunus.</em></h2></div>
+    <div class="offices rv">
+      <div class="off">
+        <div class="mono">Büro Kronberg</div><h3>Kronberg</h3>
+        <p>Wiesenau 2<br>61476 Kronberg im Taunus</p>
+        <a class="map" href="https://www.google.com/maps/search/?api=1&query=Wiesenau+2+61476+Kronberg" target="_blank" rel="noopener">Route planen →</a>
+        <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M10 90V45L50 15l40 30v45" fill="none" stroke="#fff" stroke-width="3"/></svg>
+      </div>
+      <div class="off">
+        <div class="mono">Büro Bad Homburg</div><h3>Bad Homburg</h3>
+        <p>Quellenweg 1b<br>61348 Bad Homburg v. d. Höhe</p>
+        <a class="map" href="https://www.google.com/maps/search/?api=1&query=Quellenweg+1b+61348+Bad+Homburg" target="_blank" rel="noopener">Route planen →</a>
+        <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M10 90V45L50 15l40 30v45" fill="none" stroke="#fff" stroke-width="3"/></svg>
+      </div>
+    </div>
+    <p class="area rv">Tätig in <b>Bad Homburg</b>, <b>Oberursel</b>, <b>Frankfurt</b>, <b>Kronberg</b> und im ganzen Rhein-Main-Gebiet. Internationale Aufträge wickeln wir ebenfalls ab.</p>
+  </div>
+</section>
+
+<section id="kontakt">
+  <div class="wrap contact">
+    <div class="rv cinfo">
+      <div class="eyebrow mono">Kontakt</div>
+      <h2 style="margin-bottom:30px">Erzählen Sie uns<br>von Ihrem <em>Projekt.</em></h2>
+      <a href="tel:+4917680172987">+49 176 80172987</a>
+      <a href="mailto:info@vetter-architektur.de">info@vetter-architektur.de</a>
+      <p>Ein erstes Gespräch ist unverbindlich. Gern auch direkt auf Ihrem Grundstück.</p>
+    </div>
+    <form class="rv" id="cform">
+      <label>Name<input name="n" required autocomplete="name"></label>
+      <label>E-Mail oder Telefon<input name="c" required></label>
+      <label>Art des Projekts<select name="t"><option>Neubau Einfamilienhaus / Villa</option><option>Umbau oder Sanierung</option><option>Gewerbe- oder Großprojekt</option><option>Projektsteuerung für ein laufendes Projekt</option><option>Sonstiges</option></select></label>
+      <label>Ihre Nachricht<textarea name="m" id="cmsg"></textarea></label>
+      <button class="btn gold" type="submit">Anfrage senden →</button>
+      <p style="font-size:12.5px;color:var(--mute);margin:0">Die Anfrage öffnet Ihr E-Mail-Programm, es werden keine Daten auf dieser Seite gespeichert.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <div><b style="font:400 28px var(--f-s)">Vetter</b> <span class="mono" style="margin-left:6px">Architektur</span><br>Dipl.-Ing. Martin Ralf Vetter</div>
+      <div>Wiesenau 2 · 61476 Kronberg<br>Quellenweg 1b · 61348 Bad Homburg</div>
+      <div><a href="tel:+4917680172987">+49 176 80172987</a><br><a href="mailto:info@vetter-architektur.de">info@vetter-architektur.de</a></div>
+    </div>
+    <details><summary>Impressum</summary><p>Verantwortlich: Dipl.-Ing. Martin Ralf Vetter, Wiesenau 2, 61476 Kronberg. Tel. +49 176 80172987, info@vetter-architektur.de. Fotografie: Christoph Tempes.</p></details>
+    <div class="note">Designentwurf, nicht die offizielle Website. Texte, Kontaktdaten und Fotos stammen von vetter-architektur.de. Der Film ist ein KI-generiertes Beispielvideo und wird gern durch Ihre eigenen Projekte ersetzt. Datenschutzerklärung folgt mit der fertigen Seite.</div>
+  </div>
+</footer>
+<a class="badge" href="https://allrich-webdesign.com" target="_blank" rel="noopener"><b>Kostenloser Entwurf</b> von Allrich Webdesign</a>
+
+<dialog id="lb" aria-label="Bild groß"><div class="lb"><img id="lbimg" alt=""><button class="x" type="button" id="lbx" aria-label="Schließen">×</button><button class="pv" type="button" id="lbp" aria-label="Vorheriges Bild">←</button><button class="nx" type="button" id="lbn" aria-label="Nächstes Bild">→</button></div></dialog>
+
+<script>
+"use strict";
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const mob = () => innerWidth <= 860;
+
+/* header */
+const hdr = $("#hdr"), film = $("#film");
+function hdrState() { hdr.classList.toggle("solid", film.getBoundingClientRect().bottom < 80); }
+
+/* ---------- scroll film (Beispielfilm, Bildsequenz) ---------- */
+const N = 361, frames = new Array(N), ok = new Uint8Array(N);
+const SET = innerWidth <= 860 && innerHeight > innerWidth ? "m" : "hd";
+const src = i => `../ardena/film/${SET}/f` + String(i + 1).padStart(3, "0") + ".webp";
+let loaded = 0;
+function nearest(k) { k = Math.round(clamp(k, 0, N - 1)); if (ok[k]) return frames[k]; for (let d = 1; d < N; d++) { if (k - d >= 0 && ok[k - d]) return frames[k - d]; if (k + d < N && ok[k + d]) return frames[k + d]; } return null; }
+(function load() {
+  const order = [], seen = new Uint8Array(N);
+  for (const step of [24, 12, 6, 3, 1]) for (let i = 0; i < N; i += step) if (!seen[i]) { seen[i] = 1; order.push(i); }
+  let next = 0;
+  function one() {
+    if (next >= order.length) return;
+    const i = order[next++], img = new Image(); img.decoding = "async";
+    img.onload = img.onerror = () => { if (img.naturalWidth) { frames[i] = img; ok[i] = 1; } loaded++; $("#lp").textContent = Math.round(loaded / N * 100); if (loaded >= N) $("#load").classList.add("done"); if (lastK === -1 || i === Math.round(curK)) { lastK = -1; draw(Math.round(curK)); } one(); };
+    img.src = src(i);
+  }
+  for (let c = 0; c < 6; c++) one();
+})();
+const cv = $("#cv"), ctx = cv.getContext("2d"), chaps = $$(".chap"), stepsLi = $$("#steps li");
+let cw = 0, ch = 0, DPR = 1, lastK = -1, curK = 0, tgtK = 0, raf = 0;
+function size() { DPR = Math.min(devicePixelRatio || 1, 2); cw = cv.clientWidth; ch = cv.clientHeight; cv.width = Math.round(cw * DPR); cv.height = Math.round(ch * DPR); lastK = -1; draw(Math.round(curK)); }
+function draw(k) {
+  const img = nearest(k); if (!img) return;
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.imageSmoothingQuality = "high";
+  const iw = img.naturalWidth, ih = img.naturalHeight, s = Math.max(cw / iw, ch / ih), dw = iw * s, dh = ih * s;
+  ctx.drawImage(img, (cw - dw) / 2, (ch - dh) / 2, dw, dh); lastK = k;
+}
+function onScroll() {
+  const r = film.getBoundingClientRect(), p = clamp(-r.top / (r.height - innerHeight));
+  tgtK = p * (N - 1);
+  const t = clamp(tgtK / 20); $("#ttl").style.opacity = 1 - t; $("#ttl").style.transform = `translateY(${-t * 40}px)`;
+  $("#hint").style.opacity = 1 - clamp(tgtK / 8);
+  chaps.forEach(c => c.classList.toggle("on", tgtK >= +c.dataset.a && tgtK < +c.dataset.b));
+  stepsLi.forEach((li, i) => { const a = +li.dataset.f, b = stepsLi[i + 1] ? +stepsLi[i + 1].dataset.f : 999; li.classList.toggle("on", tgtK >= a && tgtK < b); });
+  $("#steps").style.opacity = tgtK > 16 ? 1 : 0;
+  $("#bar").style.width = (p * 100) + "%";
+  hdrState();
+  if (!raf) raf = requestAnimationFrame(tick);
+}
+function tick() {
+  raf = 0; curK += (tgtK - curK) * .2; if (Math.abs(tgtK - curK) < .05) curK = tgtK;
+  const k = Math.round(curK); if (k !== lastK) draw(k);
+  if (curK !== tgtK) raf = requestAnimationFrame(tick);
+}
+addEventListener("scroll", onScroll, { passive: true });
+addEventListener("resize", () => { size(); onScroll(); });
+size(); onScroll();
+
+/* reveal */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
+$$(".rv").forEach(e => io.observe(e));
+
+/* Rollen */
+$("#roles").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  $$("#roles button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  $("#rolebox").textContent = b.dataset.r;
+});
+
+/* Bausteine */
+const picked = new Set();
+$("#blocks").addEventListener("click", e => {
+  const b = e.target.closest(".blk"); if (!b) return;
+  const k = b.dataset.k, on = !picked.has(k); on ? picked.add(k) : picked.delete(k);
+  b.setAttribute("aria-pressed", String(on)); paintSum();
+});
+function paintSum() {
+  const list = [...$$("#blocks .blk")].map(b => b.dataset.k).filter(k => picked.has(k));
+  $("#suml").innerHTML = list.map(k => `<li>${k}</li>`).join("");
+  $("#sume").hidden = list.length > 0;
+  $("#sumh").textContent = list.length === 0 ? "Noch nichts gewählt" : list.length === 6 ? "Alles aus einer Hand" : list.length + (list.length === 1 ? " Baustein" : " Bausteine");
+}
+$("#sumbtn").addEventListener("click", () => {
+  const list = [...$$("#blocks .blk")].map(b => b.dataset.k).filter(k => picked.has(k));
+  if (list.length) $("#cmsg").value = "Ich interessiere mich für folgende Bausteine: " + list.join(", ") + ".\n\n";
+});
+
+/* Projekte */
+const B = "https://www.vetter-architektur.de/";
+const P = [
+  ...[690, 702, 680, 696, 716, 719, 722, 725].map(n => ({ p: "hw", u: B + "Projekte/Hardwaldt_1/files/master-" + n + ".jpg", t: "Projekt HardtWald" })),
+  ...[684, 699, 687, 693].map(n => ({ p: "hw", u: B + "Projekte/files/master-" + n + ".jpg", t: "Aus unseren Projekten" })),
+  ...["gb_01_01p28", "gb_01_02p", "gb_01_03p"].map(n => ({ p: "dw", u: B + "rw_common/plugins/stacks/armadillo/media/" + n + ".jpg", t: "Projekt Druckwasserwerk" }))
+];
+const LAY = ["w12", "w6", "w6", "w4", "w4", "w4", "w6", "w6"];
+let shown = [];
+function paintGal(f) {
+  shown = P.filter(x => f === "all" || x.p === f);
+  $("#gal").innerHTML = shown.map((x, i) => `<button type="button" class="${LAY[i % LAY.length]}" data-i="${i}"><img src="${x.u}" alt="${x.t}" loading="lazy" onerror="this.parentElement.remove()"><span>${x.t}</span></button>`).join("");
+}
+paintGal("all");
+$("#ptabs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; $$("#ptabs button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); paintGal(b.dataset.p); });
+const lb = $("#lb"); let li = 0;
+function openLb(i) { const btns = $$("#gal button"); if (!btns.length) return; li = (i + btns.length) % btns.length; const im = $("img", btns[li]); $("#lbimg").src = im.src; $("#lbimg").alt = im.alt; if (!lb.open) lb.showModal(); }
+$("#gal").addEventListener("click", e => { const b = e.target.closest("button"); if (b) openLb($$("#gal button").indexOf(b)); });
+$("#lbx").onclick = () => lb.close(); $("#lbp").onclick = () => openLb(li - 1); $("#lbn").onclick = () => openLb(li + 1);
+lb.addEventListener("click", e => { if (e.target.classList.contains("lb")) lb.close(); });
+addEventListener("keydown", e => { if (!lb.open) return; if (e.key === "ArrowLeft") openLb(li - 1); if (e.key === "ArrowRight") openLb(li + 1); });
+
+
+/* ---------- aus Ardena: Punkte im letzten Filmbild ---------- */
+const FHS = [
+  { x: .52, y: .405, t: "Dachterrasse", m: "Dach", d: "Genutzte Dachfläche statt verschenkter Fläche. Planen wir von Anfang an mit, inklusive Statik und Abdichtung." },
+  { x: .3, y: .56, t: "Pool", m: "Außenanlage", d: "Lage, Technik und Genehmigung gehören in die Planung, nicht ans Ende. So passt alles zusammen." },
+  { x: .67, y: .55, t: "Pergola", m: "Terrasse", d: "Freitragend, ohne Stütze in der Mitte. Ein Detail, das Engineering und Entwurf zusammen lösen." },
+  { x: .475, y: .5, desk: 1, t: "Auskragung", m: "Tragwerk", d: "Das Obergeschoss schiebt sich über die Terrasse: Schatten im Sommer, Sonne im Winter." },
+  { x: .455, y: .645, desk: 1, t: "Glasfront", m: "Fassade", d: "Raumhohe Verglasung, komplett zu öffnen. Wohnen und Garten werden zu einem Raum." },
+  { x: .77, y: .2, t: "Ausrichtung", m: "Entwurf", d: "Das Haus ist zum Licht und zum Blick gedreht. Diese Entscheidung fällt am ersten Tag." }
+];
+const fhsWrap = $("#fhsWrap"), tapnote = $("#tapnote");
+fhsWrap.innerHTML = FHS.map((h, i) => `<div class="fhs" data-i="${i}"><button type="button" aria-label="${h.t}" aria-expanded="false">+</button><div class="pop"><span>${h.m}</span><b>${h.t}</b><p>${h.d}</p></div></div>`).join("");
+const fhsEls = $$(".fhs", fhsWrap);
+function placeFhs() {
+  const m = mob(), W = cw, H = ch;
+  const crop = SET === "m" ? { x0: 336 / 1920, w: 1440 / 1920, ar: 4 / 3 } : { x0: 0, w: 1, ar: 16 / 9 };
+  const s = Math.max(W / crop.ar, H), dw = s * crop.ar, dh = s, ox = (W - dw) / 2, oy = (H - dh) / 2;
+  fhsEls.forEach((el, i) => {
+    const h = FHS[i], u = (h.x - crop.x0) / crop.w, px = ox + u * dw, py = oy + h.y * dh;
+    let inside = u > .02 && u < .98 && py > 96 && py < H - (m ? 240 : 60) && px > 18 && px < W - 18;
+    if (m && h.desk) inside = false;
+    if (!m && !(px > W * .48 || py < H * .55)) inside = false;
+    el.style.left = px + "px"; el.style.top = py + "px"; el.dataset.in = inside ? 1 : 0;
+    const pop = $(".pop", el); pop.classList.toggle("below", m || py < H * .42); pop.classList.toggle("l", px < 140); pop.classList.toggle("r", px > W - 140);
+  });
+}
+function showFhs(on) { fhsEls.forEach(el => el.classList.toggle("show", on && el.dataset.in === "1")); tapnote.classList.toggle("show", on); if (!on) closeFhs(); }
+function closeFhs(except) { fhsEls.forEach(el => { if (el !== except) { el.classList.remove("open"); $("button", el).setAttribute("aria-expanded", "false"); } }); }
+fhsWrap.addEventListener("click", e => { const el = e.target.closest(".fhs"); if (!el || !e.target.closest("button")) return; const o = !el.classList.contains("open"); closeFhs(el); el.classList.toggle("open", o); $("button", el).setAttribute("aria-expanded", String(o)); });
+document.addEventListener("click", e => { if (!e.target.closest(".fhs")) closeFhs(); });
+addEventListener("scroll", () => showFhs(tgtK >= 350), { passive: true });
+addEventListener("resize", placeFhs); placeFhs();
+
+/* ---------- aus Ardena: Zeitlinie ---------- */
+const lerp = (a, b, t) => a + (b - a) * t;
+const PH = [
+  { f: 0, m: "LP 1–3", t: "Grundstück & Entwurf", lp: 3, d: "Grundstück, Wünsche, Budget. Daraus entstehen Varianten, ein Vorentwurf und die erste Kostenschätzung.", i: ["Grundstücksanalyse", "Varianten", "Kostenschätzung"] },
+  { f: 33, m: "LP 4–5", t: "Genehmigung & Ausführung", lp: 5, d: "Bauantrag, Statik und Ausführungsplanung. Ab hier steht fest, was gebaut wird, bis zum Detail.", i: ["Bauantrag", "Tragwerk", "Detailplanung"] },
+  { f: 60, m: "LP 6–8", t: "Vergabe & Rohbau", lp: 8, d: "Angebote prüfen, Firmen beauftragen, Rohbau überwachen. Wir sind jeden Tag Ihre rechte Hand auf der Baustelle.", i: ["Ausschreibung", "Bauleitung", "Abnahmen"] },
+  { f: 99, m: "LP 8", t: "Decken & Fassade", lp: 8, d: "Auskragung, Obergeschoss, Dachterrasse. Die Projektsteuerung hält Kosten und Termine im Plan.", i: ["Projektsteuerung", "Kosten", "Termine"] },
+  { f: 143, m: "LP 8", t: "Glas, Ausbau & Garten", lp: 8, d: "Fenster, Innenausbau, Außenanlagen: viele Gewerke gleichzeitig. Wir koordinieren alle Beteiligten.", i: ["Gewerke", "Qualität", "Außenanlage"] },
+  { f: 181, m: "LP 8–9", t: "Übergabe", lp: 9, d: "Abnahme, Mängelliste, Dokumentation, Schlüsselübergabe. Und auch danach bleiben wir Ansprechpartner.", i: ["Abnahme", "Dokumentation", "Schlüssel"] }
+];
+const bcv = $("#bcv"), bctx = bcv.getContext("2d"), br = $("#brange"), phases = $("#phases");
+phases.innerHTML = PH.map((p, i) => `<li data-i="${i}"><button type="button"><b>${String(i + 1).padStart(2, "0")}</b><span><span class="m">${p.m}</span><br>${p.t}</span><span class="pc"></span></button><div class="body"><div><p>${p.d}</p><ul>${p.i.map(x => `<li>${x}</li>`).join("")}</ul></div></div></li>`).join("");
+$("#bticks").innerHTML = PH.map((p, i) => `<b style="left:${p.f / 181 * 100}%">${String(i + 1).padStart(2, "0")}</b>`).join("");
+$("#lpbars").innerHTML = Array.from({ length: 9 }, () => "<i></i>").join("");
+let bw = 0, bh = 0, bk = 0, bphase = -1;
+function sizeB() { bw = bcv.clientWidth; bh = bcv.clientHeight; bcv.width = Math.round(bw * DPR); bcv.height = Math.round(bh * DPR); drawB(); }
+function drawB() { const img = nearest(bk); if (!img || !bw) return; bctx.setTransform(DPR, 0, 0, DPR, 0, 0); bctx.imageSmoothingQuality = "high"; const iw = img.naturalWidth, ih = img.naturalHeight, s = Math.max(bw / iw, bh / ih); bctx.drawImage(img, (bw - iw * s) / 2, (bh - ih * s) / 2, iw * s, ih * s); }
+function setB(k) {
+  bk = clamp(k, 0, 181); br.value = Math.round(bk); $("#brail").style.width = (bk / 181 * 100) + "%"; drawB();
+  $("#bdate").textContent = "Monat " + Math.round(bk / 181 * 14);
+  let ph = 0; PH.forEach((p, i) => { if (bk >= p.f - 4) ph = i; });
+  if (ph !== bphase) { bphase = ph; $$("#phases > li").forEach((li, i) => li.classList.toggle("on", i === ph)); $$("#lpbars i").forEach((b, i) => b.classList.toggle("on", i < PH[ph].lp)); $("#lpnow").textContent = PH[ph].m; }
+}
+br.addEventListener("input", () => { stopPlay(); setB(+br.value); });
+phases.addEventListener("click", e => { const li = e.target.closest("li[data-i]"); if (li) { stopPlay(); animB(PH[+li.dataset.i].f); } });
+let banim = 0;
+function animB(to) { cancelAnimationFrame(banim); const from = bk, t0 = performance.now(), dur = 500 + Math.abs(to - from) * 12;
+  (function st(t) { const q = clamp((t - t0) / dur), e = q < .5 ? 2 * q * q : 1 - Math.pow(-2 * q + 2, 2) / 2; setB(lerp(from, to, e)); if (q < 1) banim = requestAnimationFrame(st); })(t0); }
+let playing = false, pT = 0;
+const ICO_PLAY = '<path d="M5 3l10 6-10 6z" fill="currentColor"/>', ICO_PAUSE = '<path d="M4 3h3.5v12H4zM10.5 3H14v12h-3.5z" fill="currentColor"/>';
+function stopPlay() { playing = false; $("#bico").innerHTML = ICO_PLAY; $("#bplay").setAttribute("aria-label", "Zeitraffer abspielen"); }
+$("#bplay").addEventListener("click", () => {
+  if (playing) return stopPlay();
+  cancelAnimationFrame(banim); playing = true; $("#bico").innerHTML = ICO_PAUSE; $("#bplay").setAttribute("aria-label", "Zeitraffer anhalten");
+  if (bk >= 181) setB(0); pT = performance.now();
+  (function st(t) { if (!playing) return; const dt = t - pT; pT = t; setB(bk + dt * .021); if (bk >= 181) return stopPlay(); requestAnimationFrame(st); })(pT);
+});
+new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { o.disconnect(); setTimeout(() => { if (!playing && bk === 0) $("#bplay").click(); }, 700); } }), { threshold: .55 }).observe($(".screen"));
+addEventListener("resize", sizeB); sizeB(); setB(0);
+setInterval(() => { if (bw && !playing) drawB(); }, 1500);
+
+/* ---------- aus Ardena: Haus erkunden ---------- */
+const I = "../ardena/img/";
+const VIEWS = {
+  aussen: { img: I + "fertig.webp", alt: "Moderne Villa mit Pool und Garten", pts: [
+    { x: .3, y: .27, t: "Dachterrasse", m: "Obergeschoss", d: "Über dem Schlafzimmer, mit Blick über das Gelände. Abends der beste Platz im Haus.", k: [["Fläche", "48 m²"], ["Blick", "Westen"]] },
+    { x: .42, y: .55, t: "Panoramaverglasung", m: "Fassade", d: "Schiebeelemente bis 5,6 m Breite, dreifach verglast. Das Wohnzimmer wird zur Terrasse.", k: [["Glas", "64 m²"], ["Uw-Wert", "0,8"]] },
+    { x: .37, y: .79, t: "Pool", m: "Außenanlage", d: "Auf der unteren Terrasse, mit Wärmepumpe. Lage und Technik von Anfang an mitgeplant.", k: [["Maße", "9 × 3,5 m"], ["Heizung", "Wärmepumpe"]] },
+    { x: .64, y: .3, t: "Bepflanzung", m: "Außenanlage", d: "Große Bäume geben dem Haus vom ersten Tag an Maßstab und Schatten.", k: [["Höhe", "bis 9 m"], ["Planung", "mit Landschaftsarch."]] },
+    { x: .6, y: .88, t: "Stützmauer", m: "Gelände", d: "Der Hang wird terrassiert. Statik und Gestaltung kommen aus einer Hand.", k: [["Länge", "62 m"], ["Material", "Naturstein"]] }
+  ]},
+  terrasse: { img: I + "terrasse.webp", alt: "Terrasse mit Pergola, Lounge und Pool", pts: [
+    { x: .25, y: .38, t: "Pergola", m: "Holz", d: "Freitragend, ohne Stütze in der Mitte. Ein Detail, an dem Entwurf und Engineering zusammenarbeiten.", k: [["Spannweite", "6 m"], ["Stützen", "keine"]] },
+    { x: .27, y: .56, t: "Lounge", m: "Außen wohnen", d: "Im Schatten der Pergola, mit Strom und Licht im Boden.", k: [["Fläche", "22 m²"], ["Licht", "dimmbar"]] },
+    { x: .7, y: .42, t: "Schiebefenster", m: "Wohnzimmer", d: "Rahmenlose Elemente, im Boden geführt. Keine Schwelle zwischen innen und außen.", k: [["Breite", "5,6 m"], ["Schwelle", "0 mm"]] },
+    { x: .55, y: .1, t: "Auskragung", m: "Tragwerk", d: "Das Obergeschoss schiebt sich 3,2 m über die Terrasse. Schatten im Sommer, Sonne im Winter.", k: [["Auskragung", "3,2 m"], ["Material", "Stahlbeton"]] }
+  ]},
+  innen: { img: I + "innen.webp", alt: "Wohnraum mit Treppe, Essplatz und Sofa", pts: [
+    { x: .6, y: .4, t: "Treppe", m: "Skulptur", d: "Freistehend, vor Ort gegossen. Ein Bauteil, das Planung und Bauleitung besonders fordert.", k: [["Höhe", "5,8 m"], ["Bauzeit", "6 Wochen"]] },
+    { x: .5, y: .17, t: "Oberlicht", m: "Luftraum", d: "Über der Treppe ein rundes Oberlicht. Mittags fällt ein Lichtkreis auf den Boden.", k: [["Durchmesser", "2,4 m"], ["Glas", "begehbar"]] },
+    { x: .36, y: .62, t: "Essplatz", m: "Erdgeschoss", d: "Für zehn Personen, direkt an der Küche und mit Blick in den Garten.", k: [["Plätze", "10"], ["Lage", "zum Garten"]] },
+    { x: .86, y: .76, t: "Wohnbereich", m: "Erdgeschoss", d: "Natursteinboden mit Fußbodenheizung und Kühlung.", k: [["Fläche", "56 m²"], ["Boden", "Naturstein"]] }
+  ]}
+};
+let vk = "aussen", hi = 0;
+const view = $("#view"), vimg = $("#vimg"), card = $("#card"), hlist = $("#hlist");
+function renderView() {
+  const V = VIEWS[vk];
+  $$(".hs", view).forEach(n => n.remove());
+  V.pts.forEach((pt, i) => { const d = document.createElement("div"); d.className = "hs"; d.style.left = pt.x * 100 + "%"; d.style.top = pt.y * 100 + "%";
+    d.innerHTML = `<button type="button" aria-label="${pt.t}">+</button><span class="n">${pt.t}</span>`; d.firstChild.addEventListener("click", () => pick(i)); view.appendChild(d); });
+  hlist.innerHTML = V.pts.map((pt, i) => `<li><button type="button" data-i="${i}">${pt.t}</button></li>`).join("");
+  pick(0, true);
+}
+function pick(i, quiet) {
+  const V = VIEWS[vk], pt = V.pts[i]; hi = i;
+  $$(".hs", view).forEach((n, j) => n.classList.toggle("on", j === i));
+  $$("button", hlist).forEach((b, j) => b.classList.toggle("on", j === i));
+  card.innerHTML = `<p class="mono">${pt.m}</p><h3>${pt.t}</h3><p>${pt.d}</p><dl>${pt.k.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl><div class="nav2"><button type="button" data-d="-1" aria-label="Vorheriger Punkt">←</button><span>${i + 1} / ${V.pts.length}</span><button type="button" data-d="1" aria-label="Nächster Punkt">→</button></div>`;
+  if (!quiet && mob()) card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+card.addEventListener("click", e => { const b = e.target.closest("[data-d]"); if (b) { const n = VIEWS[vk].pts.length; pick((hi + +b.dataset.d + n) % n, true); } });
+hlist.addEventListener("click", e => { const b = e.target.closest("[data-i]"); if (b) pick(+b.dataset.i, true); });
+$("#tabs").addEventListener("click", e => { const b = e.target.closest("[data-v]"); if (!b || b.dataset.v === vk) return; vk = b.dataset.v;
+  $$("#tabs button").forEach(t => t.setAttribute("aria-selected", String(t === b)));
+  vimg.classList.add("out"); setTimeout(() => { vimg.src = VIEWS[vk].img; vimg.alt = VIEWS[vk].alt; vimg.onload = () => vimg.classList.remove("out"); renderView(); }, 300); });
+renderView();
+
+/* ---------- aus Ardena: Grundriss ---------- */
+const LV = [
+  { rooms: [
+    { id: "wohnen", n: "Wohnen", a: 56, r: [250, 40, 230, 190], img: I + "innen.webp", d: "Der große Raum zum Garten, mit raumhohen Schiebefenstern auf zwei Seiten und der Treppe als Mittelpunkt." },
+    { id: "kueche", n: "Küche", a: 24, r: [110, 40, 140, 120], img: I + "kueche.webp", d: "Kochinsel mit vier Plätzen, dahinter eine Speisekammer." },
+    { id: "essen", n: "Essen", a: 20, r: [110, 160, 140, 110], img: I + "treppe.webp", d: "Zwischen Küche und Terrasse. Im Sommer stehen alle Türen offen." },
+    { id: "gast", n: "Gästezimmer", a: 16, r: [480, 40, 120, 120], img: I + "glas.webp", d: "Mit eigenem Bad und Ausgang zum Garten. Auch als Büro nutzbar." },
+    { id: "bad0", n: "Gästebad", a: 6, r: [480, 160, 120, 70], img: I + "innen.webp", d: "Bodengleiche Dusche, Waschtisch aus Naturstein." },
+    { id: "tech", n: "Technik", a: 9, r: [110, 270, 140, 60], img: I + "rohbau.webp", d: "Wärmepumpe, Speicher der Photovoltaik, Hausanschlüsse." },
+    { id: "terr", n: "Terrasse", a: 142, r: [250, 230, 350, 100], cls: "out", img: I + "terrasse.webp", d: "Gleicher Boden wie innen, unter der Pergola die Lounge." },
+    { id: "pool", n: "Pool", a: 31, r: [300, 345, 240, 50], cls: "out pool", img: I + "pool.webp", d: "9 × 3,5 m mit breiter Sitzstufe." }
+  ], stair: [250, 120, 50, 60] },
+  { rooms: [
+    { id: "master", n: "Master-Suite", a: 38, r: [330, 40, 200, 150], img: I + "abend.webp", d: "Schlafzimmer mit eigener Terrasse und Ankleide." },
+    { id: "mbad", n: "Bad Master", a: 12, r: [530, 40, 90, 150], img: I + "innen.webp", d: "Freistehende Wanne vor dem Fenster, Regendusche, Doppelwaschtisch." },
+    { id: "sz2", n: "Zimmer 2", a: 17, r: [110, 40, 140, 120], img: I + "glas.webp", d: "Mit Blick in den Garten und eigenem Bad." },
+    { id: "sz3", n: "Zimmer 3", a: 16, r: [110, 160, 140, 110], img: I + "fertig.webp", d: "Für Kinder oder Gäste." },
+    { id: "bad1", n: "Bad", a: 8, r: [250, 190, 80, 80], img: I + "innen.webp", d: "Zwei Waschbecken, bodengleiche Dusche." },
+    { id: "gal", n: "Galerie", a: 16, r: [250, 40, 80, 150], img: I + "treppe.webp", d: "Der Luftraum über der Treppe, mit Leseplatz am Oberlicht." },
+    { id: "oterr", n: "Terrasse OG", a: 36, r: [330, 190, 290, 80], cls: "out", img: I + "terrasse.webp", d: "Über der Pergola, mit Blick über den Garten." }
+  ], stair: [250, 110, 50, 60] },
+  { rooms: [
+    { id: "dach", n: "Dachterrasse", a: 48, r: [200, 60, 280, 170], cls: "out", img: I + "abend2.webp", d: "Der beste Platz am Abend, mit Liegen und Sonnensegel." },
+    { id: "akue", n: "Außenküche", a: 9, r: [480, 60, 110, 90], img: I + "abend.webp", d: "Grill, Spüle und Kühlschrank, geschützt hinter einer Wand." },
+    { id: "pv", n: "Photovoltaik", a: 0, r: [480, 150, 110, 80], img: I + "luft.webp", d: "22 Module mit Speicher für einen Großteil des Stroms." }
+  ], stair: [200, 230, 50, 50] }
+];
+const plan = $("#plan");
+plan.innerHTML = `<text class="north" x="604" y="400">N ↑</text>` + LV.map((L, l) => `<g class="lvl${l === 0 ? " on" : ""}" data-l="${l}">${L.rooms.map(r => { const [x, y, w, h] = r.r; return `<g data-id="${r.id}"><rect class="rm ${r.cls || ""}" x="${x}" y="${y}" width="${w}" height="${h}" rx="2"/><text x="${x + 12}" y="${y + 24}">${r.n}</text><text class="a" x="${x + 12}" y="${y + 44}">${r.a ? r.a + " M²" : "22 MODULE"}</text></g>`; }).join("")}
+  <g class="stair">${Array.from({ length: 8 }, (_, i) => `<line x1="${L.stair[0] + 4}" y1="${L.stair[1] + 6 + i * (L.stair[3] - 10) / 7}" x2="${L.stair[0] + L.stair[2] - 4}" y2="${L.stair[1] + 6 + i * (L.stair[3] - 10) / 7}"/>`).join("")}</g></g>`).join("");
+let lvl = 0;
+function room(id) {
+  const r = LV[lvl].rooms.find(x => x.id === id);
+  $$(".rm", plan).forEach(x => x.classList.toggle("on", x.parentNode.dataset.id === id));
+  $$("#rooms button").forEach(b => b.classList.toggle("on", b.dataset.id === id));
+  const ph = $("#rph"); if (!ph.src.endsWith(r.img.replace("../", ""))) { ph.style.opacity = 0; setTimeout(() => { ph.src = r.img; ph.onload = () => ph.style.opacity = 1; }, 200); }
+  const tot = LV[lvl].rooms.filter(x => !(x.cls || "").includes("out")).reduce((a, x) => a + x.a, 0);
+  $("#rtxt").innerHTML = `<p class="mono">${["Erdgeschoss", "Obergeschoss", "Dach"][lvl]}</p><h3>${r.n}</h3><p>${r.d}</p><div class="area"><div><b>${r.a ? r.a + " m²" : "22"}</b><span>${r.a ? "Fläche" : "Module"}</span></div><div><b>${tot} m²</b><span>Wohnfläche Ebene</span></div></div>`;
+}
+function level(l) { lvl = l; $$("#levels button").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.l === l))); $$(".lvl", plan).forEach(g => g.classList.toggle("on", +g.dataset.l === l));
+  $("#rooms").innerHTML = LV[l].rooms.map(r => `<li><button type="button" data-id="${r.id}">${r.n}</button></li>`).join(""); room(LV[l].rooms[0].id); }
+$("#levels").addEventListener("click", e => { const b = e.target.closest("[data-l]"); if (b) level(+b.dataset.l); });
+plan.addEventListener("click", e => { const g = e.target.closest("[data-id]"); if (g) room(g.dataset.id); });
+$("#rooms").addEventListener("click", e => { const b = e.target.closest("[data-id]"); if (b) room(b.dataset.id); });
+level(0);
+
+/* Kontakt: öffnet das Mailprogramm */
+$("#cform").addEventListener("submit", e => {
+  e.preventDefault(); const f = e.target;
+  const body = `Name: ${f.n.value}\nKontakt: ${f.c.value}\nProjekt: ${f.t.value}\n\n${f.m.value}`;
+  location.href = "mailto:info@vetter-architektur.de?subject=" + encodeURIComponent("Anfrage über die Website") + "&body=" + encodeURIComponent(body);
+});
+</script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "26d7010577e84ed5a8bb366f4ad75dd1"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
