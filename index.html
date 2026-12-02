@@ -285,6 +285,66 @@ img,canvas{display:block;max-width:100%}
 .rv{opacity:0;transform:translateY(24px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+/* Glas-Knoepfe: beim Drueberfahren oder Antippen glaenzend blau-lila */
+.btn,.qa-btn,.burger,.drawer .x,.lang,.tile .go,.extras .xbtn,.host .hbtn,.wz-chips button,.wz-back,.qa-in button{position:relative;overflow:hidden;isolation:isolate;-webkit-tap-highlight-color:transparent;transition:transform .25s,color .25s,border-color .3s,box-shadow .35s,background .25s}
+.btn::after,.qa-btn::after,.burger::after,.drawer .x::after,.lang::after,.tile .go::after,.extras .xbtn::after,.host .hbtn::after,.wz-chips button::after,.wz-back::after,.qa-in button::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;opacity:0;transition:opacity .35s;background:radial-gradient(120% 90% at 28% -15%,rgba(255,255,255,.6),rgba(255,255,255,.08) 48%,rgba(255,255,255,0) 60%),linear-gradient(115deg,#2f6bff 0%,#6a5cff 48%,#a64dff 100%)}
+.btn::before,.qa-btn::before,.burger::before,.drawer .x::before,.lang::before,.tile .go::before,.extras .xbtn::before,.host .hbtn::before,.wz-chips button::before,.wz-back::before,.qa-in button::before{content:"";position:absolute;top:-30%;bottom:-30%;left:-80%;width:45%;z-index:1;pointer-events:none;opacity:0;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.7),rgba(255,255,255,0));transform:skewX(-22deg)}
+.btn.glass::after,.qa-btn.glass::after,.burger.glass::after,.drawer .x.glass::after,.lang.glass::after,.tile.glass .go::after,.extras .xbtn.glass::after,.host .hbtn.glass::after,.wz-chips button.glass::after,.wz-chips button[aria-checked="true"]::after,.wz-back.glass::after,.qa-in button.glass::after,
+.btn:focus-visible::after,.wz-chips button:focus-visible::after{opacity:1}
+.btn.glass::before,.qa-btn.glass::before,.burger.glass::before,.drawer .x.glass::before,.lang.glass::before,.tile.glass .go::before,.extras .xbtn.glass::before,.host .hbtn.glass::before,.wz-chips button.glass::before,.wz-back.glass::before,.qa-in button.glass::before{animation:sheen .85s cubic-bezier(.3,.6,.3,1) forwards}
+.btn.glass,.qa-btn.glass,.burger.glass,.drawer .x.glass,.lang.glass,.tile.glass .go,.extras .xbtn.glass,.host .hbtn.glass,.wz-chips button.glass,.wz-chips button[aria-checked="true"],.wz-back.glass,.qa-in button.glass,.btn:focus-visible{color:#fff;border-color:rgba(214,190,255,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -12px 22px rgba(70,0,160,.28),0 10px 30px -6px rgba(139,92,255,.7),0 0 22px rgba(166,77,255,.35)}
+.btn.glass,.wz-chips button.glass{transform:translateY(-2px)}
+.btn.press,.qa-btn.press,.wz-chips button.press,.wz-back.press{transform:scale(.96)!important}
+@keyframes sheen{0%{left:-80%;opacity:1}100%{left:140%;opacity:1}}
+@media (prefers-reduced-motion:reduce){.btn.glass::before,.wz-chips button.glass::before{animation:none}}
+
+/* Anfrage Schritt fuer Schritt */
+.form.wz{position:relative;overflow:hidden;gap:0}
+.wz-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px}
+.wz-cnt{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.wz-cnt b{color:#d9b8ff;font-weight:700}
+.wz-back{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--white);font-size:18px;cursor:pointer;opacity:1}
+.wz-back.off{opacity:0;pointer-events:none}
+.wz-bar{position:relative;height:4px;border-radius:99px;background:rgba(255,255,255,.07);margin:14px 0 clamp(26px,4vw,40px)}
+.wz-bar i{position:absolute;left:0;top:0;bottom:0;width:4%;border-radius:inherit;background:linear-gradient(90deg,#6d2bff,#b14dff 60%,#e6b0ff);box-shadow:0 0 8px #b14dff,0 0 18px rgba(177,77,255,.8),0 0 40px rgba(177,77,255,.45);transition:width .8s cubic-bezier(.34,1.45,.64,1)}
+.wz-bar i::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent) no-repeat;background-size:40% 100%;animation:wzRun 2.4s linear infinite}
+.wz-bar i::after{content:"";position:absolute;right:-6px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:#f6e9ff;box-shadow:0 0 10px 3px #c46bff,0 0 28px 9px rgba(177,77,255,.6)}
+.wz-bar.pulse i{animation:wzPulse .8s}
+@keyframes wzRun{from{background-position:-60% 0}to{background-position:160% 0}}
+@keyframes wzPulse{0%,100%{filter:none}30%{filter:brightness(1.9) saturate(1.4)}}
+.wz-steps{display:grid;align-items:start;transition:height .6s cubic-bezier(.16,1,.3,1)}
+.wz-s{grid-area:1/1;display:flex;flex-direction:column;min-width:0;visibility:hidden;opacity:0;transform:translateX(56px);filter:blur(8px);transition:opacity .4s,transform .5s cubic-bezier(.4,0,.2,1),filter .4s,visibility 0s .5s}
+.wz-s.l{transform:translateX(-56px)}
+.wz-s.on{visibility:visible;opacity:1;transform:none;filter:none;transition:opacity .5s .15s,transform .65s .15s cubic-bezier(.16,1,.3,1),filter .5s .15s,visibility 0s}
+.wz-hi{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#c99cff;margin-bottom:12px;min-height:1px}
+.form .wz-q{font-family:var(--f-h);font-weight:400;text-transform:uppercase;font-size:clamp(32px,3.8vw,50px);line-height:.95;color:var(--white);letter-spacing:.005em}
+.wz-sub{color:var(--mute);font-size:15px;margin-top:12px}
+.form.wz input,.form.wz textarea{margin-top:22px;font-size:19px;padding:17px 18px;border-radius:14px;transition:border-color .25s,box-shadow .25s}
+.form.wz textarea{min-height:140px}
+.form.wz input:focus,.form.wz textarea:focus{border-color:#a66bff;box-shadow:0 0 0 4px rgba(166,107,255,.18),0 0 28px rgba(166,107,255,.22)}
+.form.wz .bad{border-color:#ff8a6b;animation:wzShake .42s}
+@keyframes wzShake{20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+.wz-nav{display:flex;align-items:center;gap:18px;margin-top:22px;flex-wrap:wrap}
+.wz-key{font-size:13px;color:var(--mute)}
+.wz-key kbd{font:600 12px var(--f-b);padding:3px 7px;border-radius:6px;border:1px solid var(--line);margin-left:4px}
+@media (hover:none){.wz-key{display:none}}
+.wz-skip{background:none;border:0;color:var(--mute);font:600 14px var(--f-b);cursor:pointer;text-decoration:underline;text-underline-offset:4px;padding:6px 2px}
+.wz-skip:hover{color:var(--white)}
+.wz-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.wz-chips button{padding:12px 18px;border-radius:999px;border:1px solid var(--line);background:var(--black-3);color:var(--white);font:600 15px var(--f-b);cursor:pointer}
+.wz-done{align-items:flex-start}
+.wz-check{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;margin-bottom:24px;background:radial-gradient(120% 90% at 28% -15%,rgba(255,255,255,.55),rgba(255,255,255,0) 55%),linear-gradient(115deg,#2f6bff,#6a5cff 48%,#a64dff);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 0 30px rgba(166,77,255,.6),0 0 70px rgba(166,77,255,.3);transform:scale(.4);opacity:0}
+.wz-check path{stroke-dasharray:40;stroke-dashoffset:40}
+.wz-done.on .wz-check{animation:wzPop .7s .25s cubic-bezier(.34,1.6,.64,1) forwards}
+.wz-done.on .wz-check path{animation:wzDraw .5s .75s ease-out forwards}
+@keyframes wzPop{to{transform:none;opacity:1}}
+@keyframes wzDraw{to{stroke-dashoffset:0}}
+.form.wz .ok{margin-top:16px}
+.form.wz .err{margin-top:14px;min-height:0}
+.form.wz .err:empty{display:none}
+.form.wz .hint{margin-top:26px}
+.wz-p{position:absolute;left:0;top:0;width:7px;height:7px;border-radius:50%;pointer-events:none;z-index:5}
+@media (prefers-reduced-motion:reduce){.wz-steps{transition:none}.wz-s,.wz-s.on{transition:opacity .2s,visibility 0s;transform:none;filter:none}.wz-bar i::before{animation:none}}
 </style>
 <script>if(Date.now()>=Date.parse('2026-12-31T23:00:00Z'))document.documentElement.classList.add('promo-off');</script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "26d7010577e84ed5a8bb366f4ad75dd1"}'></script><!-- End Cloudflare Web Analytics -->
@@ -531,17 +591,20 @@ img,canvas{display:block;max-width:100%}
       <a class="mail" href="mailto:peter.allrich1@gmail.com"><i></i>peter.allrich1@gmail.com</a>
       <div class="cbtns"><a class="btn blue" href="tel:+491712269877">Anrufen: 0171 2269877</a><a class="btn ghost" href="https://wa.me/491712269877?text=Hallo%20Herr%20Allrich%2C%20ich%20komme%20von%20Ihrer%20Website%20allrich-webdesign.com%20und%20interessiere%20mich%20f%C3%BCr%20eine%20Website." target="_blank" rel="noopener">WhatsApp schreiben</a></div>
     </div>
-    <form class="form rv" id="form" novalidate>
-      <div><label for="fName">Name</label><input id="fName" autocomplete="name" placeholder="Vor- und Nachname"></div>
-      <div><label for="fMail">E-Mail</label><input id="fMail" type="email" autocomplete="email" placeholder="name@firma.de"></div>
-      <div><label for="fTel">Telefon (optional)</label><input id="fTel" type="tel" autocomplete="tel" placeholder="Für einen kurzen Rückruf"></div>
-      <div><label for="fFirm">Unternehmen und Website</label><input id="fFirm" autocomplete="organization" placeholder="z. B. Muster GmbH, muster.de"></div>
-      <div><label for="fType">Branche</label><select id="fType"><option>Immobilien</option><option>Hausverwaltung</option><option>Architektur</option><option>Handwerk</option><option>Gastronomie</option><option>Hotel oder Ferienwohnung</option><option>Praxis oder Kanzlei</option><option>Andere Branche</option></select></div>
-      <div><label for="fMsg">Ihr Anliegen</label><textarea id="fMsg" placeholder="Was soll Ihre neue Website zeigen?"></textarea></div>
+    <form class="form wz rv" id="form" novalidate>
+      <div class="wz-hd"><span class="wz-cnt" id="wzCnt" aria-live="polite">Frage <b>1</b> von 6</span><button type="button" class="wz-back off" id="wzBack" aria-label="Zurück">←</button></div>
+      <div class="wz-bar" id="wzBar" aria-hidden="true"><i id="wzFill"></i></div>
+      <div class="wz-steps">
+        <div class="wz-s on" data-req="name"><p class="wz-hi">Los geht’s</p><label class="wz-q" for="fName">Wie heißen Sie?</label><input id="fName" autocomplete="name" placeholder="Vor- und Nachname" enterkeyhint="next"><div class="wz-nav"><button type="button" class="btn blue" data-next>Weiter <span class="arr">→</span></button><span class="wz-key">oder <kbd>Enter ↵</kbd></span></div></div>
+        <div class="wz-s" data-req="mail" inert><p class="wz-hi" id="wzHi"></p><label class="wz-q" for="fMail">Wohin darf ich antworten?</label><input id="fMail" type="email" autocomplete="email" inputmode="email" placeholder="name@firma.de" enterkeyhint="next"><div class="wz-nav"><button type="button" class="btn blue" data-next>Weiter <span class="arr">→</span></button><span class="wz-key">oder <kbd>Enter ↵</kbd></span></div></div>
+        <div class="wz-s" inert><label class="wz-q" for="fTel">Lieber ein kurzer Anruf?</label><p class="wz-sub">Ihre Nummer für einen Rückruf. Optional.</p><input id="fTel" type="tel" autocomplete="tel" placeholder="z. B. 0171 1234567" enterkeyhint="next"><div class="wz-nav"><button type="button" class="btn blue" data-next>Weiter <span class="arr">→</span></button><button type="button" class="wz-skip" data-skip>Überspringen</button></div></div>
+        <div class="wz-s" data-req="type" inert><p class="wz-q" id="qType">In welcher Branche sind Sie?</p><div class="wz-chips" role="radiogroup" aria-labelledby="qType"><button type="button" role="radio" aria-checked="false" data-v="Immobilien">Immobilien</button><button type="button" role="radio" aria-checked="false" data-v="Hausverwaltung">Hausverwaltung</button><button type="button" role="radio" aria-checked="false" data-v="Architektur">Architektur</button><button type="button" role="radio" aria-checked="false" data-v="Handwerk">Handwerk</button><button type="button" role="radio" aria-checked="false" data-v="Gastronomie">Gastronomie</button><button type="button" role="radio" aria-checked="false" data-v="Hotel oder Ferienwohnung">Hotel oder Ferienwohnung</button><button type="button" role="radio" aria-checked="false" data-v="Praxis oder Kanzlei">Praxis oder Kanzlei</button><button type="button" role="radio" aria-checked="false" data-v="Andere Branche">Andere Branche</button></div><input type="hidden" id="fType" value=""></div>
+        <div class="wz-s" inert><label class="wz-q" for="fFirm">Wie heißt Ihr Unternehmen?</label><p class="wz-sub">Gern mit der Adresse Ihrer bisherigen Website.</p><input id="fFirm" autocomplete="organization" placeholder="z. B. Muster GmbH, muster.de" enterkeyhint="next"><div class="wz-nav"><button type="button" class="btn blue" data-next>Weiter <span class="arr">→</span></button><button type="button" class="wz-skip" data-skip>Überspringen</button></div></div>
+        <div class="wz-s" data-req="msg" inert><label class="wz-q" for="fMsg">Was soll Ihre neue Website zeigen?</label><p class="wz-sub">Ein, zwei Sätze reichen völlig.</p><textarea id="fMsg" placeholder="z. B. unsere Projekte, Leistungen und wie man uns erreicht"></textarea><div class="wz-nav"><button class="btn blue" type="submit" id="fBtn">Anfrage senden <span class="arr">→</span></button></div></div>
+        <div class="wz-s wz-done" inert><div class="wz-check"><svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><p class="wz-q" id="wzThx">Vielen Dank!</p><p class="ok" id="fOk" role="status">Ihre Anfrage ist angekommen. Ich melde mich persönlich innerhalb eines Werktags.</p></div>
+      </div>
       <div style="position:absolute;left:-9999px" aria-hidden="true"><label for="fHp">Bitte leer lassen</label><input id="fHp" tabindex="-1" autocomplete="off"></div>
       <p class="err" id="fErr" role="alert"></p>
-      <div><button class="btn blue" type="submit" id="fBtn">Anfrage senden <span class="arr">→</span></button></div>
-      <p class="ok" id="fOk" role="status" hidden>Vielen Dank! Ihre Anfrage ist angekommen. Ich melde mich persönlich innerhalb eines Werktags.</p>
       <p class="hint">Ihre Angaben werden nur verwendet, um Ihre Anfrage zu beantworten. Mehr dazu in der <a href="allrich/datenschutz.html">Datenschutzerklärung</a>.</p>
     </form>
   </div>
@@ -608,27 +671,99 @@ function tick() {
 addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", () => { size(); onScroll(); });
 size(); onScroll(); requestAnimationFrame(tick);
 
-/* contact: sends the request via the Cloudflare Worker (/kontakt) to Peter; mailto as fallback */
-$("#form").addEventListener("submit", async e => {
-  e.preventDefault(); const v = id => $(id).value.trim(), err = $("#fErr"), btn = $("#fBtn");
-  const n = v("#fName"), mail = v("#fMail"), m = v("#fMsg");
-  if (!n) { err.textContent = "Bitte geben Sie Ihren Namen ein."; return; }
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) { err.textContent = "Bitte geben Sie eine gültige E-Mail-Adresse ein, damit ich antworten kann."; return; }
-  if (!m) { err.textContent = "Bitte beschreiben Sie kurz Ihr Anliegen."; return; }
+/* contact: Anfrage Schritt fuer Schritt, sendet ueber den Cloudflare Worker (/kontakt) an Peter; mailto als Rueckfall */
+{
+const form = $("#form"), steps = $$(".wz-s"), N = steps.length - 1, fill = $("#wzFill"), bar = $("#wzBar"), back = $("#wzBack"), cnt = $("#wzCnt"), err = $("#fErr");
+const v = id => $(id).value.trim();
+let at = 0;
+const box = $(".wz-steps"), fit = () => { box.style.height = steps[at].offsetHeight + "px"; };
+addEventListener("resize", fit); fit();
+const MSG = { name: "Bitte geben Sie Ihren Namen ein.", mail: "Bitte geben Sie eine gültige E-Mail-Adresse ein, damit ich antworten kann.", type: "Bitte wählen Sie eine Branche.", msg: "Bitte beschreiben Sie kurz Ihr Anliegen." };
+const ok = { name: () => !!v("#fName"), mail: () => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("#fMail")), type: () => !!v("#fType"), msg: () => !!v("#fMsg") };
+const first = () => { const p = v("#fName").split(/\s+/); return /^(herr|frau|dr\.?|mr\.?|mrs\.?|ms\.?)$/i.test(p[0]) ? p.join(" ") : p[0]; };
+function burst(x, y, n, spread) {
+  if (RM) return;
+  const cols = ["#b14dff", "#d9a6ff", "#6a5cff", "#3d7bff", "#ffffff"];
+  for (let i = 0; i < n; i++) {
+    const d = document.createElement("i"); d.className = "wz-p"; const c = cols[i % cols.length], sz = 3 + Math.random() * 6;
+    d.style.cssText = `width:${sz}px;height:${sz}px;background:${c};box-shadow:0 0 8px ${c}`; form.appendChild(d);
+    const a = Math.random() * Math.PI * 2, r = spread * (.4 + Math.random() * .8), dx = Math.cos(a) * r, dy = Math.sin(a) * r * .8 + (spread > 120 ? 60 : 0);
+    d.animate([{ transform: `translate(${x}px,${y}px) scale(1)`, opacity: 1 }, { transform: `translate(${x + dx}px,${y + dy}px) scale(0)`, opacity: 0 }], { duration: 700 + Math.random() * 600, easing: "cubic-bezier(.15,.7,.3,1)" }).onfinish = () => d.remove();
+  }
+}
+function show(i, focus) {
+  const prev = steps[at], next = steps[i], fwd = i > at;
+  if (prev !== next) {
+    next.style.transition = "none"; next.classList.toggle("l", !fwd); void next.offsetWidth; next.style.transition = "";
+    prev.classList.remove("on"); prev.classList.toggle("l", fwd); prev.inert = true;
+    next.classList.remove("l"); next.classList.add("on"); next.inert = false;
+  }
+  at = i; err.textContent = ""; fit();
+  fill.style.width = (i >= N ? 100 : Math.max(4, i / N * 100)) + "%";
+  cnt.innerHTML = i >= N ? "Fertig" : "Frage <b>" + (i + 1) + "</b> von " + N;
+  back.classList.toggle("off", i === 0 || i >= N);
+  if (fwd) {
+    bar.classList.remove("pulse"); void bar.offsetWidth; bar.classList.add("pulse");
+    setTimeout(() => { const f = form.getBoundingClientRect(), b = bar.getBoundingClientRect(); burst(b.left - f.left + b.width * (i >= N ? 1 : Math.max(.04, i / N)), b.top - f.top + 2, 14, 46); }, 380);
+  }
+  if (focus && i < N) setTimeout(() => { const el = next.querySelector("input:not([type=hidden]),textarea,.wz-chips button[aria-checked=true],.wz-chips button"); el && el.focus({ preventScroll: true }); }, 420);
+}
+function bad(k) {
+  err.textContent = MSG[k]; const el = steps[at].querySelector("input:not([type=hidden]),textarea") || steps[at].querySelector(".wz-chips");
+  el.classList.remove("bad"); void el.offsetWidth; el.classList.add("bad"); setTimeout(() => el.classList.remove("bad"), 500);
+}
+function go() {
+  const k = steps[at].dataset.req; if (k && !ok[k]()) return bad(k);
+  if (at === 0) $("#wzHi").textContent = "Freut mich, " + first() + "!";
+  show(at + 1, true);
+}
+form.addEventListener("click", e => {
+  if (e.target.closest("[data-next]")) go();
+  else if (e.target.closest("[data-skip]")) { const inp = steps[at].querySelector("input"); inp && (inp.value = ""); show(at + 1, true); }
+  const c = e.target.closest(".wz-chips button");
+  if (c) { $$(".wz-chips button").forEach(b => b.setAttribute("aria-checked", b === c)); $("#fType").value = c.dataset.v; const r = c.getBoundingClientRect(), f = form.getBoundingClientRect(); burst(r.left - f.left + r.width / 2, r.top - f.top + r.height / 2, 10, 40); setTimeout(() => at === 3 && show(4, true), 420); }
+});
+back.onclick = () => at > 0 && at < N && show(at - 1, true);
+form.addEventListener("keydown", e => {
+  if (e.key !== "Enter") return;
+  if (e.target.tagName === "TEXTAREA") { if (e.metaKey || e.ctrlKey) { e.preventDefault(); form.requestSubmit ? form.requestSubmit() : $("#fBtn").click(); } return; }
+  if (e.target.tagName === "INPUT") { e.preventDefault(); go(); }
+});
+form.addEventListener("submit", async e => {
+  e.preventDefault(); const btn = $("#fBtn");
+  for (const k of ["name", "mail", "type", "msg"]) if (!ok[k]()) { const i = steps.findIndex(s => s.dataset.req === k); if (i !== at) show(i, true); return bad(k); }
   err.textContent = ""; btn.disabled = true;
-  const data = { name: n, email: mail, telefon: v("#fTel"), unternehmen: v("#fFirm"), branche: $("#fType").value, anliegen: m, website2: v("#fHp") };
+  const n = v("#fName"), mail = v("#fMail"), m = v("#fMsg");
+  const data = { name: n, email: mail, telefon: v("#fTel"), unternehmen: v("#fFirm"), branche: v("#fType"), anliegen: m, website2: v("#fHp") };
   try {
     const r = await fetch("https://allrich-ki.allrich.workers.dev/kontakt", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
     const j = await r.json().catch(() => ({}));
     if (!r.ok || j.ok !== true) throw new Error(j.error || "Fehler");
-    $("#form").reset(); $("#fOk").hidden = false; btn.hidden = true;
+    $("#wzThx").textContent = "Danke, " + first() + "!"; show(N, false); form.reset();
+    setTimeout(() => { const f = form.getBoundingClientRect(), c = $(".wz-check").getBoundingClientRect(); burst(c.left - f.left + c.width / 2, c.top - f.top + c.height / 2, 46, 190); }, 650);
   } catch (x) {
     btn.disabled = false;
-    const body = `Name: ${n}\nE-Mail: ${mail}\nTelefon: ${v("#fTel")}\nUnternehmen und Website: ${v("#fFirm")}\nBranche: ${$("#fType").value}\n\n${m}`;
+    const body = `Name: ${n}\nE-Mail: ${mail}\nTelefon: ${v("#fTel")}\nUnternehmen und Website: ${v("#fFirm")}\nBranche: ${v("#fType")}\n\n${m}`;
     err.textContent = "Das Senden hat gerade nicht geklappt. Ihr E-Mail-Programm öffnet sich stattdessen mit Ihrer Anfrage.";
     location.href = "mailto:peter.allrich1@gmail.com?subject=" + encodeURIComponent("Website-Anfrage: " + (v("#fFirm") || n)) + "&body=" + encodeURIComponent(body);
   }
 });
+}
+
+/* Glas-Effekt: Maus drueber oder Finger drauf */
+{
+const G = ".btn,.qa-btn,.burger,.drawer .x,.lang,.tile,.extras .xbtn,.host .hbtn,.wz-chips button,.wz-back,.qa-in button";
+const fine = matchMedia("(hover:hover)").matches;
+if (fine) {
+  document.addEventListener("mouseover", e => { const b = e.target.closest(G); if (b && !b.contains(e.relatedTarget)) b.classList.add("glass"); });
+  document.addEventListener("mouseout", e => { const b = e.target.closest(G); if (b && !b.contains(e.relatedTarget)) b.classList.remove("glass"); });
+}
+document.addEventListener("pointerdown", e => {
+  const b = e.target.closest(G); if (!b) return; b.classList.add("glass", "press");
+  const up = () => { b.classList.remove("press"); if (e.pointerType !== "mouse") setTimeout(() => b.classList.remove("glass"), 650); removeEventListener("pointerup", up); removeEventListener("pointercancel", up); };
+  addEventListener("pointerup", up); addEventListener("pointercancel", up);
+});
+}
 })();
 </script>
 <!-- KI-Assistent (ElevenLabs) -->
