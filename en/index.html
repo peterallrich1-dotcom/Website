@@ -92,7 +92,7 @@ img,canvas{display:block;max-width:100%}
 @media (max-width:960px){.nav,.hdr .btn{display:none}.burger{display:block}}
 
 /* hero */
-.hero{position:relative;height:700vh}
+.hero{position:relative;height:400vh}
 .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#07080a}
 .pin canvas{position:absolute;inset:0;width:100%;height:100%}
 .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,10,11,.55) 0%,rgba(10,10,11,0) 22%,rgba(10,10,11,0) 60%,rgba(10,10,11,.75) 100%)}
@@ -307,6 +307,30 @@ img,canvas{display:block;max-width:100%}
 @keyframes sheen{0%{left:-80%;opacity:1}100%{left:140%;opacity:1}}
 @media (prefers-reduced-motion:reduce){.btn.glass::before,.wz-chips button.glass::before{animation:none}}
 
+.wz-find{position:relative;margin-top:20px}
+.wz-find::before{content:"";position:absolute;left:17px;top:50%;width:18px;height:18px;margin-top:-9px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c99cff' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E") center/18px no-repeat}
+.form.wz .wz-find input{margin-top:0;padding-left:48px;font-size:17px}
+.wz-list{max-height:min(290px,40vh);overflow-y:auto;overscroll-behavior:contain;margin-top:14px;padding:2px 6px 26px 2px;align-content:flex-start;gap:8px;-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent);mask-image:linear-gradient(180deg,#000 82%,transparent);scrollbar-width:thin;scrollbar-color:#7b3dff transparent}
+.wz-list::-webkit-scrollbar{width:5px}.wz-list::-webkit-scrollbar-thumb{background:#7b3dff;border-radius:9px}
+.wz-chips.wz-list button{padding:10px 15px;font-size:14.5px}
+.wz-chips button[hidden]{display:none}
+.wz-chips .wz-own{border-style:dashed;border-color:#a66bff}
+/* Scroll-Hinweis im Film */
+.hscroll{display:inline-flex;align-items:center;gap:10px;margin-top:18px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#cfd3da;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.hscroll i{position:relative;width:22px;height:34px;border:2px solid rgba(245,244,241,.75);border-radius:12px}
+.hscroll i::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#c99cff;box-shadow:0 0 8px #b14dff;animation:hsc 1.6s ease-in-out infinite}
+@keyframes hsc{0%{transform:translateY(0);opacity:1}70%{transform:translateY(11px);opacity:0}100%{opacity:0}}
+@media (max-width:820px){.hscroll{display:flex;justify-content:center}}
+/* feste Leiste auf dem Handy, erst nach dem Film */
+.mcta{display:none}
+@media (max-width:760px){
+.mcta{display:block;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:89;transform:translateY(140%);transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.mcta .btn{width:100%;height:54px;font-size:15.5px;box-shadow:0 12px 34px rgba(0,0,0,.55),0 0 24px rgba(139,92,255,.35)}
+.cta-on .mcta{transform:none}
+.cta-on .qa-btn{bottom:calc(78px + env(safe-area-inset-bottom))}
+.cta-on .langhint{bottom:calc(140px + env(safe-area-inset-bottom))}
+}
+.qa-btn{transition:bottom .5s cubic-bezier(.16,1,.3,1),transform .25s,box-shadow .35s,border-color .3s,color .25s}
 /* Anfrage Schritt fuer Schritt */
 .form.wz{position:relative;overflow:hidden;gap:0}
 .wz-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px}
@@ -387,6 +411,7 @@ img,canvas{display:block;max-width:100%}
       <h1>Websites that stay with you.</h1>
       <a class="hpromo" href="#preis" data-promo>Year-end offer: Premium €1,390 instead of €1,490 <span>· until 31 Dec →</span></a><br data-promo>
       <a class="btn blue" href="#kontakt">Request a free draft <span class="arr">→</span></a>
+      <p class="hscroll" aria-hidden="true"><i></i>Scroll – the film plays along</p>
     </div></div>
   </div>
 </section>
@@ -620,7 +645,7 @@ img,canvas{display:block;max-width:100%}
         <div class="wz-s on" data-req="name"><p class="wz-hi">Let’s go</p><label class="wz-q" for="fName">What’s your name?</label><input id="fName" autocomplete="name" placeholder="First and last name" enterkeyhint="next"><div class="wz-nav"><button type="button" class="btn blue" data-next>Next <span class="arr">→</span></button><span class="wz-key">or <kbd>Enter ↵</kbd></span></div></div>
         <div class="wz-s" data-req="mail" inert><p class="wz-hi" id="wzHi"></p><label class="wz-q" for="fMail">Where should I reply?</label><input id="fMail" type="email" autocomplete="email" inputmode="email" placeholder="name@company.com" enterkeyhint="next"><div class="wz-nav"><button type="button" class="btn blue" data-next>Next <span class="arr">→</span></button><span class="wz-key">or <kbd>Enter ↵</kbd></span></div></div>
         <div class="wz-s" inert><label class="wz-q" for="fTel">Prefer a quick call?</label><p class="wz-sub">Your number for a call back. Optional.</p><input id="fTel" type="tel" autocomplete="tel" placeholder="e.g. +49 171 1234567" enterkeyhint="next"><div class="wz-nav"><button type="button" class="btn blue" data-next>Next <span class="arr">→</span></button><button type="button" class="wz-skip" data-skip>Skip</button></div></div>
-        <div class="wz-s" data-req="type" inert><p class="wz-q" id="qType">What industry are you in?</p><div class="wz-chips" role="radiogroup" aria-labelledby="qType"><button type="button" role="radio" aria-checked="false" data-v="Real estate">Real estate</button><button type="button" role="radio" aria-checked="false" data-v="Property management">Property management</button><button type="button" role="radio" aria-checked="false" data-v="Architecture">Architecture</button><button type="button" role="radio" aria-checked="false" data-v="Trades">Trades</button><button type="button" role="radio" aria-checked="false" data-v="Restaurant or café">Restaurant or café</button><button type="button" role="radio" aria-checked="false" data-v="Hotel or holiday home">Hotel or holiday home</button><button type="button" role="radio" aria-checked="false" data-v="Clinic or law firm">Clinic or law firm</button><button type="button" role="radio" aria-checked="false" data-v="Other">Other</button></div><input type="hidden" id="fType" value=""></div>
+        <div class="wz-s" data-req="type" inert><p class="wz-q" id="qType">What industry are you in?</p><p class="wz-sub">Pick from the list or search for your industry.</p><div class="wz-find"><input id="fTypeQ" type="search" placeholder="Search industry …" autocomplete="off" aria-label="Search industry" aria-controls="wzList" enterkeyhint="done"></div><div class="wz-chips wz-list" id="wzList" role="radiogroup" aria-labelledby="qType"><button type="button" role="radio" aria-checked="false" data-v="Real estate" data-k="makler immobilienmakler">Real estate</button><button type="button" role="radio" aria-checked="false" data-v="Trades" data-k="handwerker betrieb">Trades</button><button type="button" role="radio" aria-checked="false" data-v="Restaurant" data-k="restaurant imbiss essen küche">Restaurant</button><button type="button" role="radio" aria-checked="false" data-v="Café" data-k="kaffee cafe">Café</button><button type="button" role="radio" aria-checked="false" data-v="Architecture" data-k="architekt planung">Architecture</button><button type="button" role="radio" aria-checked="false" data-v="Construction" data-k="bau bauträger rohbau">Construction</button><button type="button" role="radio" aria-checked="false" data-v="Property management" data-k="verwaltung weg">Property management</button><button type="button" role="radio" aria-checked="false" data-v="Hotel" data-k="pension unterkunft">Hotel</button><button type="button" role="radio" aria-checked="false" data-v="Holiday home" data-k="ferienhaus airbnb unterkunft">Holiday home</button><button type="button" role="radio" aria-checked="false" data-v="Electrician" data-k="elektro strom">Electrician</button><button type="button" role="radio" aria-checked="false" data-v="Plumbing and heating" data-k="shk bad heizung installateur klempner">Plumbing and heating</button><button type="button" role="radio" aria-checked="false" data-v="Painter" data-k="maler lackierer anstrich">Painter</button><button type="button" role="radio" aria-checked="false" data-v="Carpenter" data-k="tischlerei schreinerei möbel holz">Carpenter</button><button type="button" role="radio" aria-checked="false" data-v="Roofer" data-k="dach zimmerei zimmermann">Roofer</button><button type="button" role="radio" aria-checked="false" data-v="Landscaping" data-k="galabau garten gärtner">Landscaping</button><button type="button" role="radio" aria-checked="false" data-v="Tiler" data-k="fliesen bad">Tiler</button><button type="button" role="radio" aria-checked="false" data-v="Metalwork" data-k="schlosser stahl">Metalwork</button><button type="button" role="radio" aria-checked="false" data-v="Bakery" data-k="bäcker konditorei">Bakery</button><button type="button" role="radio" aria-checked="false" data-v="Medical practice" data-k="arzt praxis medizin">Medical practice</button><button type="button" role="radio" aria-checked="false" data-v="Dentist" data-k="zahn praxis">Dentist</button><button type="button" role="radio" aria-checked="false" data-v="Physiotherapy" data-k="physio therapie massage">Physiotherapy</button><button type="button" role="radio" aria-checked="false" data-v="Vet" data-k="tier praxis">Vet</button><button type="button" role="radio" aria-checked="false" data-v="Law firm" data-k="anwalt recht kanzlei notar">Law firm</button><button type="button" role="radio" aria-checked="false" data-v="Tax adviser" data-k="steuer buchhaltung">Tax adviser</button><button type="button" role="radio" aria-checked="false" data-v="Insurance" data-k="makler versicherung">Insurance</button><button type="button" role="radio" aria-checked="false" data-v="Financial advice" data-k="finanzen bank berater">Financial advice</button><button type="button" role="radio" aria-checked="false" data-v="Hair salon" data-k="friseurin barber haare">Hair salon</button><button type="button" role="radio" aria-checked="false" data-v="Beauty" data-k="beauty nagel nägel kosmetikstudio">Beauty</button><button type="button" role="radio" aria-checked="false" data-v="Fitness" data-k="fitnessstudio gym personal trainer">Fitness</button><button type="button" role="radio" aria-checked="false" data-v="Yoga" data-k="pilates studio">Yoga</button><button type="button" role="radio" aria-checked="false" data-v="Car dealer" data-k="auto autohandel">Car dealer</button><button type="button" role="radio" aria-checked="false" data-v="Car repair" data-k="werkstatt auto kfz">Car repair</button><button type="button" role="radio" aria-checked="false" data-v="Car rental" data-k="vermietung mietwagen auto">Car rental</button><button type="button" role="radio" aria-checked="false" data-v="Retail" data-k="laden geschäft shop">Retail</button><button type="button" role="radio" aria-checked="false" data-v="Online shop" data-k="shop ecommerce">Online shop</button><button type="button" role="radio" aria-checked="false" data-v="Photography" data-k="fotograf foto">Photography</button><button type="button" role="radio" aria-checked="false" data-v="Events / weddings" data-k="event hochzeit veranstaltung">Events / weddings</button><button type="button" role="radio" aria-checked="false" data-v="Cleaning" data-k="gebäudereinigung putz">Cleaning</button><button type="button" role="radio" aria-checked="false" data-v="Removals / transport" data-k="umzug spedition logistik transport">Removals / transport</button><button type="button" role="radio" aria-checked="false" data-v="Care" data-k="pflegedienst senioren">Care</button><button type="button" role="radio" aria-checked="false" data-v="Coaching / consulting" data-k="coach berater beratung">Coaching / consulting</button><button type="button" role="radio" aria-checked="false" data-v="IT / software" data-k="it software agentur">IT / software</button><button type="button" role="radio" aria-checked="false" data-v="Club / association" data-k="verein sport">Club / association</button><button type="button" role="radio" aria-checked="false" data-v="Other" data-k="sonstige andere">Other</button><button type="button" class="wz-own" id="wzOwn" role="radio" aria-checked="false" data-v="" hidden></button></div><input type="hidden" id="fType" value=""></div>
         <div class="wz-s" inert><label class="wz-q" for="fFirm">What’s your company called?</label><p class="wz-sub">Ideally with your current website address.</p><input id="fFirm" autocomplete="organization" placeholder="e.g. Example Ltd, example.com" enterkeyhint="next"><div class="wz-nav"><button type="button" class="btn blue" data-next>Next <span class="arr">→</span></button><button type="button" class="wz-skip" data-skip>Skip</button></div></div>
         <div class="wz-s" data-req="msg" inert><label class="wz-q" for="fMsg">What should your new website show?</label><p class="wz-sub">A sentence or two is plenty.</p><textarea id="fMsg" placeholder="e.g. our projects, services and how to reach us"></textarea><div class="wz-nav"><button class="btn blue" type="submit" id="fBtn">Send request <span class="arr">→</span></button></div></div>
         <div class="wz-s wz-done" inert><div class="wz-check"><svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><p class="wz-q" id="wzThx">Thank you!</p><p class="ok" id="fOk" role="status">Your request has arrived. I will get back to you personally within one working day.</p></div>
@@ -632,6 +657,7 @@ img,canvas{display:block;max-width:100%}
   </div>
 </section>
 </main>
+<div class="mcta" id="mcta"><a class="btn blue" href="#kontakt">Request a free draft <span class="arr">→</span></a></div>
 
 <footer class="ftr">
   <div class="wrap">
@@ -648,7 +674,7 @@ const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
 $("#yr").textContent = new Date().getFullYear();
 
 /* header + drawer */
-const hdr = $("#hdr"); const onS = () => hdr.classList.toggle("solid", scrollY > innerHeight * 2.6); addEventListener("scroll", onS, { passive: true }); onS();
+const hdr = $("#hdr"), heroEl = $("#hero"), kont = $("#kontakt"); const onS = () => { const end = heroEl.offsetHeight - innerHeight - 40, past = scrollY > end; hdr.classList.toggle("solid", past); const k = kont.getBoundingClientRect(); document.body.classList.toggle("cta-on", past && !(k.top < innerHeight && k.bottom > 0)); }; addEventListener("scroll", onS, { passive: true }); onS();
 const dr = $("#drawer"), bg = $("#burger"), set = o => { dr.classList.toggle("open", o); dr.setAttribute("aria-hidden", !o); bg.setAttribute("aria-expanded", o); document.body.style.overflow = o ? "hidden" : ""; };
 document.querySelectorAll("[data-qa]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); const q = document.getElementById("qaBtn"); if (q && q.getAttribute("aria-expanded") !== "true") q.click(); }));
 { const lh = $("#langhint"); let off = false; try { off = localStorage.getItem("allrich-lang-hint") === "1"; } catch (e) {}
@@ -732,7 +758,7 @@ const box = $(".wz-steps"), fit = () => { box.style.height = steps[at].offsetHei
 addEventListener("resize", fit); fit();
 const MSG = { name: "Please enter your name.", mail: "Please enter a valid email address so I can reply.", type: "Please choose an industry.", msg: "Please briefly describe your request." };
 const ok = { name: () => !!v("#fName"), mail: () => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("#fMail")), type: () => !!v("#fType"), msg: () => !!v("#fMsg") };
-const first = () => { const p = v("#fName").split(/\s+/); return /^(herr|frau|dr\.?|mr\.?|mrs\.?|ms\.?)$/i.test(p[0]) ? p.join(" ") : p[0]; };
+const first = () => v("#fName").replace(/\s+/g, " ");
 function burst(x, y, n, spread) {
   if (RM) return;
   const cols = ["#b14dff", "#d9a6ff", "#6a5cff", "#3d7bff", "#ffffff"];
@@ -758,13 +784,23 @@ function show(i, focus) {
     bar.classList.remove("pulse"); void bar.offsetWidth; bar.classList.add("pulse");
     setTimeout(() => { const f = form.getBoundingClientRect(), b = bar.getBoundingClientRect(); burst(b.left - f.left + b.width * (i >= N ? 1 : Math.max(.04, i / N)), b.top - f.top + 2, 14, 46); }, 380);
   }
-  if (focus && i < N) setTimeout(() => { const el = next.querySelector("input:not([type=hidden]),textarea,.wz-chips button[aria-checked=true],.wz-chips button"); el && el.focus({ preventScroll: true }); }, 420);
+  if (focus && i < N) setTimeout(() => { const el = next.querySelector("input:not([type=hidden]),textarea"); if (el === tq && !matchMedia("(hover:hover)").matches) return; el && el.focus({ preventScroll: true }); }, 420);
 }
 function bad(k) {
   err.textContent = MSG[k]; const el = steps[at].querySelector("input:not([type=hidden]),textarea") || steps[at].querySelector(".wz-chips");
   el.classList.remove("bad"); void el.offsetWidth; el.classList.add("bad"); setTimeout(() => el.classList.remove("bad"), 500);
 }
+const tq = $("#fTypeQ"), own = $("#wzOwn"), opts = $$("#wzList button:not(.wz-own)");
+const norm = t => t.toLowerCase().replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ß/g, "ss").replace(/[^a-z0-9 ]/g, " ");
+const pickT = c => { $$("#wzList button").forEach(b => b.setAttribute("aria-checked", b === c)); $("#fType").value = c.dataset.v; err.textContent = ""; };
+tq.addEventListener("input", () => {
+  const q = norm(tq.value).trim(); let n = 0;
+  opts.forEach(b => { const hit = !q || q.split(/\s+/).every(w => norm(b.dataset.v + " " + b.dataset.k).includes(w)); b.hidden = !hit; n += hit; });
+  const t = tq.value.trim(); own.hidden = !t || opts.some(b => !b.hidden && norm(b.dataset.v) === norm(t));
+  own.dataset.v = t; own.textContent = "Use “" + t + "”"; $("#wzList").scrollTop = 0; fit();
+});
 function go() {
+  if (at === 3 && document.activeElement === tq) { const c = opts.find(b => !b.hidden) || (!own.hidden && own); if (c) { c.click(); return; } }
   const k = steps[at].dataset.req; if (k && !ok[k]()) return bad(k);
   if (at === 0) $("#wzHi").textContent = "Nice to meet you, " + first() + "!";
   show(at + 1, true);
@@ -773,7 +809,7 @@ form.addEventListener("click", e => {
   if (e.target.closest("[data-next]")) go();
   else if (e.target.closest("[data-skip]")) { const inp = steps[at].querySelector("input"); inp && (inp.value = ""); show(at + 1, true); }
   const c = e.target.closest(".wz-chips button");
-  if (c) { $$(".wz-chips button").forEach(b => b.setAttribute("aria-checked", b === c)); $("#fType").value = c.dataset.v; const r = c.getBoundingClientRect(), f = form.getBoundingClientRect(); burst(r.left - f.left + r.width / 2, r.top - f.top + r.height / 2, 10, 40); setTimeout(() => at === 3 && show(4, true), 420); }
+  if (c) { pickT(c); const r = c.getBoundingClientRect(), f = form.getBoundingClientRect(); burst(r.left - f.left + r.width / 2, r.top - f.top + r.height / 2, 10, 40); setTimeout(() => at === 3 && show(4, true), 420); }
 });
 back.onclick = () => at > 0 && at < N && show(at - 1, true);
 form.addEventListener("keydown", e => {

@@ -33,9 +33,8 @@
 <meta name="theme-color" content="#0a0a0b">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="preload" href="allrich/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preconnect" href="https://d2ol7oe51mr4n9.cloudfront.net" crossorigin>
-<link rel="preload" href="https://d2ol7oe51mr4n9.cloudfront.net/user_3MY2PNxde3IRqBP7BvrNtun5K24/84aa8ae1-16af-4587-a1d7-0c63867607b1.jpg" as="image" media="(min-aspect-ratio: 1/1)">
-<link rel="preload" href="https://d2ol7oe51mr4n9.cloudfront.net/user_3MY2PNxde3IRqBP7BvrNtun5K24/9c1b5810-9c0f-43b3-a97e-1353492eb9f0.jpg" as="image" media="(max-aspect-ratio: 1/1)">
+<link rel="preload" href="allrich/film/v4/quer.jpg" as="image" media="(min-aspect-ratio: 1/1)">
+<link rel="preload" href="allrich/film/v4/hoch.jpg" as="image" media="(max-aspect-ratio: 1/1)">
 <style>
 @font-face{font-family:"Anton";font-weight:400;font-display:swap;src:url(allrich/fonts/anton-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Manrope";font-weight:400;font-display:swap;src:url(allrich/fonts/manrope-latin-400-normal.woff2) format("woff2")}
@@ -93,7 +92,7 @@ img,canvas{display:block;max-width:100%}
 @media (max-width:960px){.nav,.hdr .btn{display:none}.burger{display:block}}
 
 /* hero */
-.hero{position:relative;height:700vh}
+.hero{position:relative;height:400vh}
 .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#07080a}
 .pin canvas{position:absolute;inset:0;width:100%;height:100%}
 .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,10,11,.55) 0%,rgba(10,10,11,0) 22%,rgba(10,10,11,0) 60%,rgba(10,10,11,.75) 100%)}
@@ -309,6 +308,30 @@ img,canvas{display:block;max-width:100%}
 @keyframes sheen{0%{left:-80%;opacity:1}100%{left:140%;opacity:1}}
 @media (prefers-reduced-motion:reduce){.btn.glass::before,.wz-chips button.glass::before{animation:none}}
 
+.wz-find{position:relative;margin-top:20px}
+.wz-find::before{content:"";position:absolute;left:17px;top:50%;width:18px;height:18px;margin-top:-9px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c99cff' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E") center/18px no-repeat}
+.form.wz .wz-find input{margin-top:0;padding-left:48px;font-size:17px}
+.wz-list{max-height:min(290px,40vh);overflow-y:auto;overscroll-behavior:contain;margin-top:14px;padding:2px 6px 26px 2px;align-content:flex-start;gap:8px;-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent);mask-image:linear-gradient(180deg,#000 82%,transparent);scrollbar-width:thin;scrollbar-color:#7b3dff transparent}
+.wz-list::-webkit-scrollbar{width:5px}.wz-list::-webkit-scrollbar-thumb{background:#7b3dff;border-radius:9px}
+.wz-chips.wz-list button{padding:10px 15px;font-size:14.5px}
+.wz-chips button[hidden]{display:none}
+.wz-chips .wz-own{border-style:dashed;border-color:#a66bff}
+/* Scroll-Hinweis im Film */
+.hscroll{display:inline-flex;align-items:center;gap:10px;margin-top:18px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#cfd3da;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.hscroll i{position:relative;width:22px;height:34px;border:2px solid rgba(245,244,241,.75);border-radius:12px}
+.hscroll i::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#c99cff;box-shadow:0 0 8px #b14dff;animation:hsc 1.6s ease-in-out infinite}
+@keyframes hsc{0%{transform:translateY(0);opacity:1}70%{transform:translateY(11px);opacity:0}100%{opacity:0}}
+@media (max-width:820px){.hscroll{display:flex;justify-content:center}}
+/* feste Leiste auf dem Handy, erst nach dem Film */
+.mcta{display:none}
+@media (max-width:760px){
+.mcta{display:block;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:89;transform:translateY(140%);transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.mcta .btn{width:100%;height:54px;font-size:15.5px;box-shadow:0 12px 34px rgba(0,0,0,.55),0 0 24px rgba(139,92,255,.35)}
+.cta-on .mcta{transform:none}
+.cta-on .qa-btn{bottom:calc(78px + env(safe-area-inset-bottom))}
+.cta-on .langhint{bottom:calc(140px + env(safe-area-inset-bottom))}
+}
+.qa-btn{transition:bottom .5s cubic-bezier(.16,1,.3,1),transform .25s,box-shadow .35s,border-color .3s,color .25s}
 /* Anfrage Schritt fuer Schritt */
 .form.wz{position:relative;overflow:hidden;gap:0}
 .wz-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px}
@@ -390,6 +413,7 @@ img,canvas{display:block;max-width:100%}
       <h1>Websites, die bleiben.</h1>
       <a class="hpromo" href="#preis" data-promo>Jahresend-Aktion: Premium 1.390 € statt 1.490 € <span>· bis 31.12. →</span></a><br data-promo>
       <a class="btn blue" href="#kontakt">Kostenlosen Entwurf anfragen <span class="arr">→</span></a>
+      <p class="hscroll" aria-hidden="true"><i></i>Scrollen – der Film läuft mit</p>
     </div></div>
   </div>
 </section>
@@ -623,7 +647,7 @@ img,canvas{display:block;max-width:100%}
         <div class="wz-s on" data-req="name"><p class="wz-hi">Los geht’s</p><label class="wz-q" for="fName">Wie heißen Sie?</label><input id="fName" autocomplete="name" placeholder="Vor- und Nachname" enterkeyhint="next"><div class="wz-nav"><button type="button" class="btn blue" data-next>Weiter <span class="arr">→</span></button><span class="wz-key">oder <kbd>Enter ↵</kbd></span></div></div>
         <div class="wz-s" data-req="mail" inert><p class="wz-hi" id="wzHi"></p><label class="wz-q" for="fMail">Wohin darf ich antworten?</label><input id="fMail" type="email" autocomplete="email" inputmode="email" placeholder="name@firma.de" enterkeyhint="next"><div class="wz-nav"><button type="button" class="btn blue" data-next>Weiter <span class="arr">→</span></button><span class="wz-key">oder <kbd>Enter ↵</kbd></span></div></div>
         <div class="wz-s" inert><label class="wz-q" for="fTel">Lieber ein kurzer Anruf?</label><p class="wz-sub">Ihre Nummer für einen Rückruf. Optional.</p><input id="fTel" type="tel" autocomplete="tel" placeholder="z. B. 0171 1234567" enterkeyhint="next"><div class="wz-nav"><button type="button" class="btn blue" data-next>Weiter <span class="arr">→</span></button><button type="button" class="wz-skip" data-skip>Überspringen</button></div></div>
-        <div class="wz-s" data-req="type" inert><p class="wz-q" id="qType">In welcher Branche sind Sie?</p><div class="wz-chips" role="radiogroup" aria-labelledby="qType"><button type="button" role="radio" aria-checked="false" data-v="Immobilien">Immobilien</button><button type="button" role="radio" aria-checked="false" data-v="Hausverwaltung">Hausverwaltung</button><button type="button" role="radio" aria-checked="false" data-v="Architektur">Architektur</button><button type="button" role="radio" aria-checked="false" data-v="Handwerk">Handwerk</button><button type="button" role="radio" aria-checked="false" data-v="Gastronomie">Gastronomie</button><button type="button" role="radio" aria-checked="false" data-v="Hotel oder Ferienwohnung">Hotel oder Ferienwohnung</button><button type="button" role="radio" aria-checked="false" data-v="Praxis oder Kanzlei">Praxis oder Kanzlei</button><button type="button" role="radio" aria-checked="false" data-v="Andere Branche">Andere Branche</button></div><input type="hidden" id="fType" value=""></div>
+        <div class="wz-s" data-req="type" inert><p class="wz-q" id="qType">In welcher Branche sind Sie?</p><p class="wz-sub">Wählen Sie aus der Liste oder suchen Sie Ihre Branche.</p><div class="wz-find"><input id="fTypeQ" type="search" placeholder="Branche suchen …" autocomplete="off" aria-label="Branche suchen" aria-controls="wzList" enterkeyhint="done"></div><div class="wz-chips wz-list" id="wzList" role="radiogroup" aria-labelledby="qType"><button type="button" role="radio" aria-checked="false" data-v="Immobilien" data-k="makler immobilienmakler">Immobilien</button><button type="button" role="radio" aria-checked="false" data-v="Handwerk" data-k="handwerker betrieb">Handwerk</button><button type="button" role="radio" aria-checked="false" data-v="Gastronomie / Restaurant" data-k="restaurant imbiss essen küche">Gastronomie / Restaurant</button><button type="button" role="radio" aria-checked="false" data-v="Café" data-k="kaffee cafe">Café</button><button type="button" role="radio" aria-checked="false" data-v="Architektur" data-k="architekt planung">Architektur</button><button type="button" role="radio" aria-checked="false" data-v="Bauunternehmen" data-k="bau bauträger rohbau">Bauunternehmen</button><button type="button" role="radio" aria-checked="false" data-v="Hausverwaltung" data-k="verwaltung weg">Hausverwaltung</button><button type="button" role="radio" aria-checked="false" data-v="Hotel" data-k="pension unterkunft">Hotel</button><button type="button" role="radio" aria-checked="false" data-v="Ferienwohnung" data-k="ferienhaus airbnb unterkunft">Ferienwohnung</button><button type="button" role="radio" aria-checked="false" data-v="Elektriker" data-k="elektro strom">Elektriker</button><button type="button" role="radio" aria-checked="false" data-v="Sanitär und Heizung" data-k="shk bad heizung installateur klempner">Sanitär und Heizung</button><button type="button" role="radio" aria-checked="false" data-v="Maler" data-k="maler lackierer anstrich">Maler</button><button type="button" role="radio" aria-checked="false" data-v="Tischler / Schreiner" data-k="tischlerei schreinerei möbel holz">Tischler / Schreiner</button><button type="button" role="radio" aria-checked="false" data-v="Dachdecker" data-k="dach zimmerei zimmermann">Dachdecker</button><button type="button" role="radio" aria-checked="false" data-v="Garten- und Landschaftsbau" data-k="galabau garten gärtner">Garten- und Landschaftsbau</button><button type="button" role="radio" aria-checked="false" data-v="Fliesenleger" data-k="fliesen bad">Fliesenleger</button><button type="button" role="radio" aria-checked="false" data-v="Metallbau" data-k="schlosser stahl">Metallbau</button><button type="button" role="radio" aria-checked="false" data-v="Bäckerei" data-k="bäcker konditorei">Bäckerei</button><button type="button" role="radio" aria-checked="false" data-v="Arztpraxis" data-k="arzt praxis medizin">Arztpraxis</button><button type="button" role="radio" aria-checked="false" data-v="Zahnarzt" data-k="zahn praxis">Zahnarzt</button><button type="button" role="radio" aria-checked="false" data-v="Physiotherapie" data-k="physio therapie massage">Physiotherapie</button><button type="button" role="radio" aria-checked="false" data-v="Tierarzt" data-k="tier praxis">Tierarzt</button><button type="button" role="radio" aria-checked="false" data-v="Rechtsanwalt / Kanzlei" data-k="anwalt recht kanzlei notar">Rechtsanwalt / Kanzlei</button><button type="button" role="radio" aria-checked="false" data-v="Steuerberatung" data-k="steuer buchhaltung">Steuerberatung</button><button type="button" role="radio" aria-checked="false" data-v="Versicherung" data-k="makler versicherung">Versicherung</button><button type="button" role="radio" aria-checked="false" data-v="Finanzberatung" data-k="finanzen bank berater">Finanzberatung</button><button type="button" role="radio" aria-checked="false" data-v="Friseur" data-k="friseurin barber haare">Friseur</button><button type="button" role="radio" aria-checked="false" data-v="Kosmetik" data-k="beauty nagel nägel kosmetikstudio">Kosmetik</button><button type="button" role="radio" aria-checked="false" data-v="Fitness" data-k="fitnessstudio gym personal trainer">Fitness</button><button type="button" role="radio" aria-checked="false" data-v="Yoga" data-k="pilates studio">Yoga</button><button type="button" role="radio" aria-checked="false" data-v="Autohaus" data-k="auto autohandel">Autohaus</button><button type="button" role="radio" aria-checked="false" data-v="Kfz-Werkstatt" data-k="werkstatt auto kfz">Kfz-Werkstatt</button><button type="button" role="radio" aria-checked="false" data-v="Autovermietung" data-k="vermietung mietwagen auto">Autovermietung</button><button type="button" role="radio" aria-checked="false" data-v="Einzelhandel" data-k="laden geschäft shop">Einzelhandel</button><button type="button" role="radio" aria-checked="false" data-v="Onlineshop" data-k="shop ecommerce">Onlineshop</button><button type="button" role="radio" aria-checked="false" data-v="Fotografie" data-k="fotograf foto">Fotografie</button><button type="button" role="radio" aria-checked="false" data-v="Events / Hochzeit" data-k="event hochzeit veranstaltung">Events / Hochzeit</button><button type="button" role="radio" aria-checked="false" data-v="Reinigung" data-k="gebäudereinigung putz">Reinigung</button><button type="button" role="radio" aria-checked="false" data-v="Umzug / Transport" data-k="umzug spedition logistik transport">Umzug / Transport</button><button type="button" role="radio" aria-checked="false" data-v="Pflege" data-k="pflegedienst senioren">Pflege</button><button type="button" role="radio" aria-checked="false" data-v="Coaching / Beratung" data-k="coach berater beratung">Coaching / Beratung</button><button type="button" role="radio" aria-checked="false" data-v="IT / Software" data-k="it software agentur">IT / Software</button><button type="button" role="radio" aria-checked="false" data-v="Verein" data-k="verein sport">Verein</button><button type="button" role="radio" aria-checked="false" data-v="Andere Branche" data-k="sonstige andere">Andere Branche</button><button type="button" class="wz-own" id="wzOwn" role="radio" aria-checked="false" data-v="" hidden></button></div><input type="hidden" id="fType" value=""></div>
         <div class="wz-s" inert><label class="wz-q" for="fFirm">Wie heißt Ihr Unternehmen?</label><p class="wz-sub">Gern mit der Adresse Ihrer bisherigen Website.</p><input id="fFirm" autocomplete="organization" placeholder="z. B. Muster GmbH, muster.de" enterkeyhint="next"><div class="wz-nav"><button type="button" class="btn blue" data-next>Weiter <span class="arr">→</span></button><button type="button" class="wz-skip" data-skip>Überspringen</button></div></div>
         <div class="wz-s" data-req="msg" inert><label class="wz-q" for="fMsg">Was soll Ihre neue Website zeigen?</label><p class="wz-sub">Ein, zwei Sätze reichen völlig.</p><textarea id="fMsg" placeholder="z. B. unsere Projekte, Leistungen und wie man uns erreicht"></textarea><div class="wz-nav"><button class="btn blue" type="submit" id="fBtn">Anfrage senden <span class="arr">→</span></button></div></div>
         <div class="wz-s wz-done" inert><div class="wz-check"><svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><p class="wz-q" id="wzThx">Vielen Dank!</p><p class="ok" id="fOk" role="status">Ihre Anfrage ist angekommen. Ich melde mich persönlich innerhalb eines Werktags.</p></div>
@@ -635,6 +659,7 @@ img,canvas{display:block;max-width:100%}
   </div>
 </section>
 </main>
+<div class="mcta" id="mcta"><a class="btn blue" href="#kontakt">Kostenlosen Entwurf anfragen <span class="arr">→</span></a></div>
 
 <footer class="ftr">
   <div class="wrap">
@@ -651,29 +676,29 @@ const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
 $("#yr").textContent = new Date().getFullYear();
 
 /* header + drawer */
-const hdr = $("#hdr"); const onS = () => hdr.classList.toggle("solid", scrollY > innerHeight * 2.6); addEventListener("scroll", onS, { passive: true }); onS();
+const hdr = $("#hdr"), heroEl = $("#hero"), kont = $("#kontakt"); const onS = () => { const end = heroEl.offsetHeight - innerHeight - 40, past = scrollY > end; hdr.classList.toggle("solid", past); const k = kont.getBoundingClientRect(); document.body.classList.toggle("cta-on", past && !(k.top < innerHeight && k.bottom > 0)); }; addEventListener("scroll", onS, { passive: true }); onS();
 const dr = $("#drawer"), bg = $("#burger"), set = o => { dr.classList.toggle("open", o); dr.setAttribute("aria-hidden", !o); bg.setAttribute("aria-expanded", o); document.body.style.overflow = o ? "hidden" : ""; };
 document.querySelectorAll("[data-qa]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); const q = document.getElementById("qaBtn"); if (q && q.getAttribute("aria-expanded") !== "true") q.click(); }));
 { const lh = $("#langhint"); let off = false; try { off = localStorage.getItem("allrich-lang-hint") === "1"; } catch (e) {}
-  if (lh && !lh.hasAttribute("data-off") && !off && !/^de\b/i.test(navigator.language || "de")) lh.hidden = false;
+  if (lh && !lh.hasAttribute("data-off") && !off && !/^de\b/i.test(navigator.language || "de")) { const sh = () => { if (scrollY < $("#hero").offsetHeight - innerHeight) return; removeEventListener("scroll", sh); lh.hidden = false; setTimeout(() => { lh.hidden = true; }, 12000); }; addEventListener("scroll", sh, { passive: true }); }
   $("#langX") && ($("#langX").onclick = () => { lh.hidden = true; try { localStorage.setItem("allrich-lang-hint", "1"); } catch (e) {} }); }
 bg.onclick = () => set(true); $("#drawerX").onclick = () => set(false); $$("#drawer a").forEach(a => a.onclick = () => set(false));
 
 /* reveal */
 if (!RM && "IntersectionObserver" in window) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" }); $$(".rv").forEach(el => io.observe(el)); } else $$(".rv").forEach(el => el.classList.add("in"));
 
-/* hero scroll film v4 (Entwurf): ein Video, in dem jedes Bild ein Keyframe ist (all-intra),
+/* hero scroll film v4: ein Video, in dem jedes Bild ein Keyframe ist (all-intra),
    wird beim Scrollen Bild fuer Bild angefahren und auf das Canvas gezeichnet.
    1280x720 nativ fuer Laptop/Monitor (hohe Bitrate, kein kuenstliches Hochskalieren), eigener Hochformat-Film 720x1280 fuer Handys, 30 fps, 2x Tempo (24 s, 720 Bilder).
-   TODO vor Livegang: Dateien aus dem Higgsfield-CDN nach allrich/film/v4/ ins Repo holen. */
-const FILM = "https://d2ol7oe51mr4n9.cloudfront.net/user_3MY2PNxde3IRqBP7BvrNtun5K24/";
+   Dateien liegen in allrich/film/v4/ (hoch = Handy, quer = Laptop/Monitor). */
+const FILM = "allrich/film/v4/";
 const portrait = innerWidth / innerHeight < 1;
 const cv = $("#cv"), ctx = cv.getContext("2d"), hero = $("#hero"), hc = $("#hcopy");
 const vid = document.createElement("video");
 vid.muted = true; vid.playsInline = true; vid.preload = "auto";
 vid.setAttribute("muted", ""); vid.setAttribute("playsinline", ""); vid.setAttribute("webkit-playsinline", "");
-vid.src = FILM + (portrait ? "a5b047ef-6b3f-4b56-85d9-59aa565a84e6.mp4" : "6ab2c540-20af-4f02-8e71-927bb45df0f9.mp4");
-const poster = new Image(); poster.decoding = "async"; poster.src = FILM + (portrait ? "9c1b5810-9c0f-43b3-a97e-1353492eb9f0.jpg" : "84aa8ae1-16af-4587-a1d7-0c63867607b1.jpg");
+vid.src = FILM + (portrait ? "hoch.mp4" : "quer.mp4");
+const poster = new Image(); poster.decoding = "async"; poster.src = FILM + (portrait ? "hoch.jpg" : "quer.jpg");
 let W = 0, H = 0, cur = 0, tgt = 0, D = 0, ready = false, dirty = true;
 function size() { const d = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); ctx.imageSmoothingQuality = "high"; dirty = true; }
 function cover(im, iw, ih) { if (!iw || !ih) return; const s = Math.max(W / iw, H / ih); ctx.drawImage(im, (W - iw * s) / 2, (H - ih * s) / 2, iw * s, ih * s); }
@@ -705,7 +730,7 @@ const box = $(".wz-steps"), fit = () => { box.style.height = steps[at].offsetHei
 addEventListener("resize", fit); fit();
 const MSG = { name: "Bitte geben Sie Ihren Namen ein.", mail: "Bitte geben Sie eine gültige E-Mail-Adresse ein, damit ich antworten kann.", type: "Bitte wählen Sie eine Branche.", msg: "Bitte beschreiben Sie kurz Ihr Anliegen." };
 const ok = { name: () => !!v("#fName"), mail: () => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("#fMail")), type: () => !!v("#fType"), msg: () => !!v("#fMsg") };
-const first = () => { const p = v("#fName").split(/\s+/); return /^(herr|frau|dr\.?|mr\.?|mrs\.?|ms\.?)$/i.test(p[0]) ? p.join(" ") : p[0]; };
+const first = () => v("#fName").replace(/\s+/g, " ");
 function burst(x, y, n, spread) {
   if (RM) return;
   const cols = ["#b14dff", "#d9a6ff", "#6a5cff", "#3d7bff", "#ffffff"];
@@ -731,13 +756,23 @@ function show(i, focus) {
     bar.classList.remove("pulse"); void bar.offsetWidth; bar.classList.add("pulse");
     setTimeout(() => { const f = form.getBoundingClientRect(), b = bar.getBoundingClientRect(); burst(b.left - f.left + b.width * (i >= N ? 1 : Math.max(.04, i / N)), b.top - f.top + 2, 14, 46); }, 380);
   }
-  if (focus && i < N) setTimeout(() => { const el = next.querySelector("input:not([type=hidden]),textarea,.wz-chips button[aria-checked=true],.wz-chips button"); el && el.focus({ preventScroll: true }); }, 420);
+  if (focus && i < N) setTimeout(() => { const el = next.querySelector("input:not([type=hidden]),textarea"); if (el === tq && !matchMedia("(hover:hover)").matches) return; el && el.focus({ preventScroll: true }); }, 420);
 }
 function bad(k) {
   err.textContent = MSG[k]; const el = steps[at].querySelector("input:not([type=hidden]),textarea") || steps[at].querySelector(".wz-chips");
   el.classList.remove("bad"); void el.offsetWidth; el.classList.add("bad"); setTimeout(() => el.classList.remove("bad"), 500);
 }
+const tq = $("#fTypeQ"), own = $("#wzOwn"), opts = $$("#wzList button:not(.wz-own)");
+const norm = t => t.toLowerCase().replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ß/g, "ss").replace(/[^a-z0-9 ]/g, " ");
+const pickT = c => { $$("#wzList button").forEach(b => b.setAttribute("aria-checked", b === c)); $("#fType").value = c.dataset.v; err.textContent = ""; };
+tq.addEventListener("input", () => {
+  const q = norm(tq.value).trim(); let n = 0;
+  opts.forEach(b => { const hit = !q || q.split(/\s+/).every(w => norm(b.dataset.v + " " + b.dataset.k).includes(w)); b.hidden = !hit; n += hit; });
+  const t = tq.value.trim(); own.hidden = !t || opts.some(b => !b.hidden && norm(b.dataset.v) === norm(t));
+  own.dataset.v = t; own.textContent = "„" + t + "“ übernehmen"; $("#wzList").scrollTop = 0; fit();
+});
 function go() {
+  if (at === 3 && document.activeElement === tq) { const c = opts.find(b => !b.hidden) || (!own.hidden && own); if (c) { c.click(); return; } }
   const k = steps[at].dataset.req; if (k && !ok[k]()) return bad(k);
   if (at === 0) $("#wzHi").textContent = "Freut mich, " + first() + "!";
   show(at + 1, true);
@@ -746,7 +781,7 @@ form.addEventListener("click", e => {
   if (e.target.closest("[data-next]")) go();
   else if (e.target.closest("[data-skip]")) { const inp = steps[at].querySelector("input"); inp && (inp.value = ""); show(at + 1, true); }
   const c = e.target.closest(".wz-chips button");
-  if (c) { $$(".wz-chips button").forEach(b => b.setAttribute("aria-checked", b === c)); $("#fType").value = c.dataset.v; const r = c.getBoundingClientRect(), f = form.getBoundingClientRect(); burst(r.left - f.left + r.width / 2, r.top - f.top + r.height / 2, 10, 40); setTimeout(() => at === 3 && show(4, true), 420); }
+  if (c) { pickT(c); const r = c.getBoundingClientRect(), f = form.getBoundingClientRect(); burst(r.left - f.left + r.width / 2, r.top - f.top + r.height / 2, 10, 40); setTimeout(() => at === 3 && show(4, true), 420); }
 });
 back.onclick = () => at > 0 && at < N && show(at - 1, true);
 form.addEventListener("keydown", e => {
