@@ -8,8 +8,10 @@ s = (here / "index.html").read_text()
 T = [
 # head
 ('<html lang="de">', '<html lang="en">'),
-('<title>ALLRICH WEBDESIGN · Potsdam</title>', '<title>ALLRICH WEBDESIGN · Websites with scroll film</title>'),
-('<meta property="og:title" content="ALLRICH WEBDESIGN · Potsdam">', '<meta property="og:title" content="ALLRICH WEBDESIGN · Websites with scroll film">'),
+('<title>Webdesign Potsdam: Websites mit Scroll-Film | ALLRICH</title>', '<title>Web Design Potsdam: Websites with Scroll Film | ALLRICH</title>'),
+('<meta property="og:title" content="Webdesign Potsdam: Websites mit Scroll-Film | ALLRICH">', '<meta property="og:title" content="Web Design Potsdam: Websites with Scroll Film | ALLRICH">'),
+('<meta name="twitter:title" content="Webdesign Potsdam: Websites mit Scroll-Film | ALLRICH">', '<meta name="twitter:title" content="Web Design Potsdam: Websites with Scroll Film | ALLRICH">'),
+('<meta property="og:image:alt" content="ALLRICH Webdesign Potsdam: Websites mit Scroll-Film">', '<meta property="og:image:alt" content="ALLRICH web design, Potsdam: websites with a scroll film">'),
 ('Websites mit Scroll-Film: eigenes Design, top auf dem Handy, bei Google gut zu finden. Dazu KI-Assistent und Hosting. Kostenloser Entwurf, ab 990 €.',
  'Websites with a scroll film: custom design, perfect on mobile, easy to find on Google. Plus AI assistant and hosting. Free draft, from €990.'),
 ('<link rel="canonical" href="https://allrich-webdesign.com/">', '<link rel="canonical" href="https://allrich-webdesign.com/en/">'),
@@ -228,6 +230,17 @@ for de, en in T:
     s = s.replace(de, en)
 if missing:
     raise SystemExit("Nicht gefunden:\n" + "\n".join(missing))
+
+# Strukturierte Daten: englische Fassung, ohne WebSite-Knoten (der steht laut SEO-Standard nur auf der Default-Sprache /)
+LD_EN = """<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"ProfessionalService","@id":"https://allrich-webdesign.com/#business","name":"Allrich Webdesign","alternateName":"Peter Allrich Webdesign","url":"https://allrich-webdesign.com/en/","image":"https://allrich-webdesign.com/allrich/og-image.jpg","logo":"https://allrich-webdesign.com/allrich/logo-512.png","description":"Web design from Potsdam, Germany: websites with a scroll film for estate agents, architects, trades, hospitality and businesses of every kind.","telephone":"+49 171 2269877","email":"peter.allrich1@gmail.com","priceRange":"from €990","address":{"@type":"PostalAddress","streetAddress":"Am Föhrenhang 65","postalCode":"14476","addressLocality":"Potsdam","addressRegion":"Brandenburg","addressCountry":"DE"},"areaServed":[{"@type":"Country","name":"Germany"},{"@type":"Country","name":"Austria"}],"founder":{"@id":"https://allrich-webdesign.com/#peter"},"knowsAbout":["Web design","Scroll film websites","Websites for trades","Websites for restaurants and cafés","Websites for estate agents","Websites for architects","Google Business Profile"],"inLanguage":"en"},
+{"@type":"Person","@id":"https://allrich-webdesign.com/#peter","name":"Peter Allrich","jobTitle":"Web designer","url":"https://allrich-webdesign.com/en/","worksFor":{"@id":"https://allrich-webdesign.com/#business"},"address":{"@type":"PostalAddress","addressLocality":"Potsdam","addressCountry":"DE"}}
+]}
+</script>"""
+s, n = re.subn(r'<script type="application/ld\+json">.*?</script>', lambda m: LD_EN, s, count=1, flags=re.S)
+if n != 1:
+    raise SystemExit("JSON-LD-Block nicht gefunden")
 
 # German page switcher -> English page switcher (the language link block is inserted by add_lang())
 s = s.replace('<a class="lang" href="/en/" hreflang="en" lang="en">EN</a>', '<a class="lang" href="/" hreflang="de" lang="de">DE</a>')

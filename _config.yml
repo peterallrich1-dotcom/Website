@@ -1,0 +1,24 @@
+# GitHub Pages baut die Seite mit Jekyll. HTML-Dateien ohne Front Matter werden unverändert kopiert.
+# Zweck: interne Dateien NICHT veröffentlichen. Neue interne Dateien (Notizen, Daten, Skripte) hier eintragen.
+exclude:
+  # Akquise: Lead-Listen, Kundendaten, Statistik, Werkzeuge, Notizen (Pitch-Seiten demos/akquise/<firma>/ bleiben online)
+  - demos/akquise/README.md
+  - demos/akquise/build.py
+  - demos/akquise/template.html
+  - demos/akquise/clients
+  - demos/akquise/gesuche
+  - demos/akquise/stats
+  - demos/akquise/tools
+  - demos/akquise/*.csv
+  # Quelle der Startseite (würde sonst /allrich/ als Kopie der Startseite ausliefern) und Build-Skripte
+  - allrich/index.html
+  - allrich/*.py
+  # Interne Notizen im Root
+  - README.md
+  - "*-higgsfield-prompts.md"
+  - CLAUDE.md
+  - docs
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - node_modules
