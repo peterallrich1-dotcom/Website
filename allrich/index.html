@@ -382,7 +382,7 @@ img,canvas{display:block;max-width:100%}
 
 /* Hero mit Karten (ersetzt den Scroll-Film, 05.12.2026) */
 .hero.hero2{height:auto;padding:clamp(110px,15vh,150px) 0 clamp(50px,7vw,80px);background:radial-gradient(120% 70% at 50% 0%,#14203d 0%,#0a0a0b 62%);overflow:hidden}
-.hero2 .hkick{font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#9fbcff;margin:0 0 14px;text-align:center}
+.hero2 .hkick{display:block;font-family:var(--f-b);line-height:1.5;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#9fbcff;margin:0 0 14px;text-align:center}
 .hero2 h1{font-family:var(--f-b);font-weight:600;font-size:clamp(36px,6vw,76px);line-height:1.03;letter-spacing:-.035em;text-align:center;margin:0 auto 18px;max-width:14ch}
 .hero2 h1 em{font-style:normal;color:var(--blue)}
 .hero2 .hlead{max-width:46ch;margin:0 auto;text-align:center;color:#b9bdc6;font-size:clamp(16px,1.4vw,19px);line-height:1.55}
@@ -448,8 +448,7 @@ img,canvas{display:block;max-width:100%}
 <main id="top">
 <section class="hero hero2" id="hero" aria-label="Einleitung">
   <div class="wrap">
-    <p class="hkick">Webdesign aus Potsdam · für ganz Deutschland</p>
-    <h1>Websites, die <em>bleiben.</em></h1>
+    <h1><span class="hkick">Webdesign aus Potsdam · für ganz Deutschland</span>Websites, die <em>bleiben.</em></h1>
     <p class="hlead">Eigenes Design, ein Film beim Scrollen, perfekt auf dem Handy. Sie sehen Ihren Entwurf, bevor Sie sich entscheiden.</p>
   </div>
   <div class="hcards" id="hcards">
