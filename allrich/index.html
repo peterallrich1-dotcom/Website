@@ -450,6 +450,13 @@ img,canvas{display:block;max-width:100%}
 .ba .tag{position:absolute;top:14px;padding:6px 12px;border-radius:999px;font:600 12px/1 var(--f-b);letter-spacing:.06em;text-transform:uppercase;background:rgba(10,10,11,.7);color:#fff;backdrop-filter:blur(6px);pointer-events:none}
 .ba .tag.l{left:14px}.ba .tag.r{right:14px;background:rgba(61,123,255,.85)}
 @media (max-width:700px){.ba{aspect-ratio:4/3}}
+
+/* Vorher/Nachher oben (05.12.2026) */
+.hba{max-width:1080px;margin:clamp(30px,5vw,50px) auto 0;padding:0 var(--gut)}
+.hba .ba{box-shadow:0 60px 120px -40px rgba(0,0,0,.9),0 0 80px -20px rgba(61,123,255,.35)}
+.ba video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.hba .hint{margin:14px 0 0;text-align:center;color:var(--mute);font-size:14px}
+#arbeiten .show{padding:0;margin-top:clamp(30px,4vw,48px)}
 </style>
 <script>if(Date.now()>=Date.parse('2026-12-31T23:00:00Z'))document.documentElement.classList.add('promo-off');</script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "26d7010577e84ed5a8bb366f4ad75dd1"}'></script><!-- End Cloudflare Web Analytics -->
@@ -480,12 +487,15 @@ img,canvas{display:block;max-width:100%}
     <h1><span class="hkick">Webdesign aus Potsdam · für ganz Deutschland</span>Websites, die <em>bleiben.</em></h1>
     <p class="hlead">Eigenes Design, ein Film beim Scrollen, perfekt auf dem Handy. Sie sehen Ihren Entwurf, bevor Sie sich entscheiden.</p>
   </div>
-  <div class="show" id="show">
-    <div class="stabs" role="tablist" aria-label="Beispielseiten"><button type="button" class="stab" role="tab" data-href="/velaro/" aria-selected="true"><i aria-hidden="true"></i>Immobilien</button><button type="button" class="stab" role="tab" data-href="/ardena/" aria-selected="false"><i aria-hidden="true"></i>Architektur</button><button type="button" class="stab" role="tab" data-href="/autovermietung/" aria-selected="false"><i aria-hidden="true"></i>Autovermietung</button><button type="button" class="stab" role="tab" data-href="/holm-hain/" aria-selected="false"><i aria-hidden="true"></i>Handwerk</button><button type="button" class="stab" role="tab" data-href="/cafe/" aria-selected="false"><i aria-hidden="true"></i>Café</button><button type="button" class="stab" role="tab" data-href="/jet/" aria-selected="false"><i aria-hidden="true"></i>Premium</button></div>
-    <div class="stage"><div class="tilt">
-      <div class="browser"><div class="bbar"><b></b><b></b><b></b><span>allrich-webdesign.com/velaro/</span><a class="slive" id="slive" href="/velaro/">Live ansehen <span aria-hidden="true">→</span></a></div><div class="scr"><img src="/allrich/showcase/velaro-d.webp" alt="Immobilien" width="1280" height="800" fetchpriority="high" class="on"><img data-src="/allrich/showcase/ardena-d.webp" alt="Architektur" width="1280" height="800"><img data-src="/allrich/showcase/autovermietung-d.webp" alt="Autovermietung" width="1280" height="800"><img data-src="/allrich/showcase/holm-hain-d.webp" alt="Handwerk" width="1280" height="800"><img data-src="/allrich/showcase/cafe-d.webp" alt="Café" width="1280" height="800"><img data-src="/allrich/showcase/jet-d.webp" alt="Premium" width="1280" height="800"></div></div>
-      <div class="phone" aria-hidden="true"><div class="scr"><img src="/allrich/showcase/velaro-m.webp" alt="Immobilien" width="390" height="844" class="on"><img data-src="/allrich/showcase/ardena-m.webp" alt="Architektur" width="390" height="844"><img data-src="/allrich/showcase/autovermietung-m.webp" alt="Autovermietung" width="390" height="844"><img data-src="/allrich/showcase/holm-hain-m.webp" alt="Handwerk" width="390" height="844"><img data-src="/allrich/showcase/cafe-m.webp" alt="Café" width="390" height="844"><img data-src="/allrich/showcase/jet-m.webp" alt="Premium" width="390" height="844"></div></div>
-    </div></div>
+  <div class="hba">
+    <div class="ba" id="ba">
+      <video autoplay muted loop playsinline preload="auto" poster="/allrich/showcase/velaro-film.webp" aria-label="Velaro"><source src="/allrich/showcase/velaro-film.mp4" type="video/mp4"></video>
+      <div class="old"><img src="/allrich/showcase/vorher.webp" alt="Gute Website" width="1280" height="800" fetchpriority="high"></div>
+      <span class="tag l">Gute Website</span><span class="tag r">Mit Allrich</span>
+      <span class="line"></span><span class="knob" aria-hidden="true">⇆</span>
+      <input type="range" min="0" max="100" value="50" aria-label="Vergleich: gute Website und Allrich-Website">
+    </div>
+    <p class="hint">Regler ziehen: links eine solide Makler-Website, rechts Velaro, gebaut von mir.</p>
   </div><!--/hcards-->
   <div class="wrap hbtns"><a class="btn blue" href="#kontakt">Kostenlosen Entwurf anfragen <span class="arr">→</span></a><a class="hlink" href="#arbeiten">Alle Beispiele</a></div>
 </section>
@@ -499,21 +509,6 @@ img,canvas{display:block;max-width:100%}
   </div>
 </section>
 
-<section class="sec vn" id="vorher-nachher" aria-label="Vorher / Nachher">
-  <div class="wrap">
-    <div class="intro">
-      <div class="rv"><p class="kicker">Vorher / Nachher</p><h2 class="h h2">Ziehen Sie <em>den Regler.</em></h2></div>
-      <p class="lead2 rv">Links eine typische Firmen-Website, wie es sie tausendfach gibt. Rechts eine Seite, wie ich sie baue. Der Unterschied entscheidet, ob ein Kunde anruft oder weiterklickt.</p>
-    </div>
-    <div class="ba rv" id="ba">
-      <img src="/allrich/showcase/velaro-d.webp" alt="So baue ich" width="1280" height="800" loading="lazy">
-      <div class="old"><img src="/allrich/showcase/vorher.webp" alt="Typisch heute" width="1280" height="800" loading="lazy"></div>
-      <span class="tag l">Typisch heute</span><span class="tag r">So baue ich</span>
-      <span class="line"></span><span class="knob" aria-hidden="true">⇆</span>
-      <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher vergleichen">
-    </div>
-  </div>
-</section>
 
 <section class="sec" id="arbeiten">
   <div class="wrap">
@@ -521,43 +516,13 @@ img,canvas{display:block;max-width:100%}
       <div class="rv"><p class="kicker">Arbeiten</p><h2 class="h h2">So fühlt sich<br>das <em>an.</em></h2></div>
       <p class="lead2 rv">Sechs Konzeptseiten aus verschiedenen Branchen. Öffnen Sie sie am besten auf dem Handy und scrollen Sie langsam.</p>
     </div>
-    <div class="bento">
-      <a class="tile big rv" href="../ardena/" target="_blank" rel="noopener">
-        <img src="img-ardena.jpg" alt="Moderne Villa mit Pool, Zypressen und Trockenmauer im Hang" loading="lazy">
-        <span class="tag">Architektur &amp; Bau · Scroll-Film</span>
-        <div class="info"><div><h3>Ardena</h3><p>Beim Scrollen entsteht ein Haus, vom leeren Grundstück bis zur Schlüsselübergabe. Mit Bautagebuch zum Ziehen, Klickpunkten im Haus und Kostenrechner.</p></div><span class="go" aria-hidden="true">→</span></div>
-      </a>
-      <a class="tile rv" href="../velaro/" target="_blank" rel="noopener">
-        <img src="img-velaro.jpg" alt="Blick in eine moderne Villa mit offener Treppe" loading="lazy">
-        <span class="tag">Immobilien · Scroll-Film</span>
-        <div class="info"><div><h3>Velaro Private Estates</h3><p>Beim Scrollen fliegt man wie eine Drohne durch eine Villa am Meer.</p></div><span class="go" aria-hidden="true">→</span></div>
-      </a>
-      <a class="tile rv" href="../cafe/" target="_blank" rel="noopener">
-        <img src="img-milla.jpg" alt="Iced Latte mit Milch, die sich im Glas verteilt" loading="lazy">
-        <span class="tag">Gastronomie · Scroll-Film</span>
-        <div class="info"><div><h3>Milla Kaffeebar</h3><p>Ein Iced Latte entsteht Schicht für Schicht.</p></div><span class="go" aria-hidden="true">→</span></div>
-      </a>
-      <a class="tile big rv" href="../holm-hain/" target="_blank" rel="noopener">
-        <img src="img-holm.jpg" alt="Tischlerei mit großer Glaswand am Waldrand zur blauen Stunde, drinnen warmes Licht" loading="lazy">
-        <span class="tag">Tischlerei · Scroll-Film</span><span class="new">Neu</span>
-        <div class="info"><div><h3>Holm &amp; Hain</h3><p>Beim Scrollen fliegt man durch die Glaswand in die Werkstatt. Mit Tür-Konfigurator, Projekt-Planer und einem Holz-Labor zum Selberölen.</p></div><span class="go" aria-hidden="true">→</span></div>
-      </a>
-      <a class="tile rv" href="../jet/" target="_blank" rel="noopener">
-        <img src="img-jet.jpg" alt="Privatjet über den Wolken bei Sonnenuntergang" loading="lazy">
-        <span class="tag">Private Aviation · Video-Film</span>
-        <div class="info"><div><h3>Aurelis Aviation</h3><p>Ein Jet über den Wolken, eine Kabine zum Antippen und eine Weltkarte mit über 100 Routen.</p></div><span class="go" aria-hidden="true">→</span></div>
-      </a>
-      <a class="tile rv" href="../autovermietung/" target="_blank" rel="noopener">
-        <img src="img-noctis.jpg" alt="Hypercar bei Nacht auf einem Highway in Dubai" loading="lazy">
-        <span class="tag">Autovermietung · Video-Film</span>
-        <div class="info"><div><h3>Noctis Car Rental</h3><p>Nachtfahrt durch Dubai, eine Flotte zum Auswählen und ein Preisrechner.</p></div><span class="go" aria-hidden="true">→</span></div>
-      </a>
-      <a class="tile next rv" href="#kontakt">
-        <span class="tag" style="position:static;align-self:flex-start">Als Nächstes</span>
-        <div class="info" style="position:static"><div><h3>Ihre Branche</h3><p>Schicken Sie mir Ihre Website-Adresse. Sie erhalten einen kostenlosen Entwurf mit Ihren Inhalten.</p></div><span class="go" aria-hidden="true">→</span></div>
-      </a>
-    </div>
-    <p class="note rv">Holm &amp; Hain, Ardena, Velaro, Milla, Aurelis und Noctis sind Beispielmarken zur Veranschaulichung.</p>
+    <div class="show" id="show">
+    <div class="stabs" role="tablist" aria-label="Beispielseiten"><button type="button" class="stab" role="tab" data-href="/velaro/" aria-selected="true"><i aria-hidden="true"></i>Immobilien</button><button type="button" class="stab" role="tab" data-href="/ardena/" aria-selected="false"><i aria-hidden="true"></i>Architektur</button><button type="button" class="stab" role="tab" data-href="/autovermietung/" aria-selected="false"><i aria-hidden="true"></i>Autovermietung</button><button type="button" class="stab" role="tab" data-href="/holm-hain/" aria-selected="false"><i aria-hidden="true"></i>Handwerk</button><button type="button" class="stab" role="tab" data-href="/cafe/" aria-selected="false"><i aria-hidden="true"></i>Café</button><button type="button" class="stab" role="tab" data-href="/jet/" aria-selected="false"><i aria-hidden="true"></i>Premium</button></div>
+    <div class="stage"><div class="tilt">
+      <div class="browser"><div class="bbar"><b></b><b></b><b></b><span>allrich-webdesign.com/velaro/</span><a class="slive" id="slive" href="/velaro/">Live ansehen <span aria-hidden="true">→</span></a></div><div class="scr"><img src="/allrich/showcase/velaro-d.webp" alt="Immobilien" width="1280" height="800" fetchpriority="high" class="on"><img data-src="/allrich/showcase/ardena-d.webp" alt="Architektur" width="1280" height="800"><img data-src="/allrich/showcase/autovermietung-d.webp" alt="Autovermietung" width="1280" height="800"><img data-src="/allrich/showcase/holm-hain-d.webp" alt="Handwerk" width="1280" height="800"><img data-src="/allrich/showcase/cafe-d.webp" alt="Café" width="1280" height="800"><img data-src="/allrich/showcase/jet-d.webp" alt="Premium" width="1280" height="800"></div></div>
+      <div class="phone" aria-hidden="true"><div class="scr"><img src="/allrich/showcase/velaro-m.webp" alt="Immobilien" width="390" height="844" class="on"><img data-src="/allrich/showcase/ardena-m.webp" alt="Architektur" width="390" height="844"><img data-src="/allrich/showcase/autovermietung-m.webp" alt="Autovermietung" width="390" height="844"><img data-src="/allrich/showcase/holm-hain-m.webp" alt="Handwerk" width="390" height="844"><img data-src="/allrich/showcase/cafe-m.webp" alt="Café" width="390" height="844"><img data-src="/allrich/showcase/jet-m.webp" alt="Premium" width="390" height="844"></div></div>
+    </div></div>
+  </div><!--/show-->
   </div>
 </section>
 
