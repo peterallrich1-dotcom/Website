@@ -383,7 +383,7 @@ img,canvas{display:block;max-width:100%}
 
 /* Hero mit Karten (ersetzt den Scroll-Film, 05.12.2026) */
 .hero.hero2{height:auto;padding:clamp(110px,15vh,150px) 0 clamp(50px,7vw,80px);background:radial-gradient(120% 70% at 50% 0%,#14203d 0%,#0a0a0b 62%);overflow:hidden}
-.hero2 .hkick{font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#9fbcff;margin:0 0 14px;text-align:center}
+.hero2 .hkick{display:block;font-family:var(--f-b);line-height:1.5;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#9fbcff;margin:0 0 14px;text-align:center}
 .hero2 h1{font-family:var(--f-b);font-weight:600;font-size:clamp(36px,6vw,76px);line-height:1.03;letter-spacing:-.035em;text-align:center;margin:0 auto 18px;max-width:14ch}
 .hero2 h1 em{font-style:normal;color:var(--blue)}
 .hero2 .hlead{max-width:46ch;margin:0 auto;text-align:center;color:#b9bdc6;font-size:clamp(16px,1.4vw,19px);line-height:1.55}
@@ -410,18 +410,13 @@ img,canvas{display:block;max-width:100%}
 .prices.one{grid-template-columns:1fr;max-width:680px;margin-left:auto;margin-right:auto}
 .prices.one .amt small{margin-left:8px}
 
-/* Laufband (05.12.2026) */
-.hcards{display:block;overflow:hidden;padding:10px 0 30px;margin-left:0;margin-right:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.htrack{display:flex;gap:18px;width:max-content;animation:hrun 70s linear infinite}
-.hcards:hover .htrack,.hcards.hold .htrack{animation-play-state:paused}
-@keyframes hrun{to{transform:translateX(calc(-50% - 9px))}}
-.hcards .hcard,.hcards .hcard:nth-child(n){flex:0 0 clamp(220px,26vw,330px);transform:none;position:static}
-.hcards .hcard:nth-child(odd){transform:rotate(-1.5deg)}
-.hcards .hcard:nth-child(even){transform:rotate(1.5deg) translateY(10px)}
-.hcards .hcard:hover{transform:translateY(-6px) rotate(0)}
-.hcard.svc .vis{aspect-ratio:4/3;display:flex;align-items:flex-end;padding:20px;background:radial-gradient(120% 120% at 100% 0%,#3d7bff 0%,#1d3fa8 45%,#0f1a3a 100%);font-family:var(--f-h);font-size:clamp(40px,4vw,56px);line-height:.95;text-transform:uppercase;color:#fff;letter-spacing:.01em}
-.hcard.svc:nth-of-type(4n) .vis{background:radial-gradient(120% 120% at 0% 0%,#7d5cff 0%,#3a2a8f 50%,#141029 100%)}
-@media (prefers-reduced-motion:reduce){.htrack{animation:none}.hcards{overflow-x:auto}}
+/* Raster (05.12.2026, ersetzt Laufband) */
+.hcards.grid6{display:grid;grid-auto-flow:column;grid-auto-columns:min(74vw,300px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gut);padding:6px var(--gut) 14px;margin:clamp(30px,5vw,50px) 0 0;-webkit-mask-image:none;mask-image:none;scrollbar-width:none}
+.hcards.grid6::-webkit-scrollbar{display:none}
+.hcards.grid6 .hcard{transform:none!important;scroll-snap-align:start;flex:none}
+.hcards.grid6 .hcard img{aspect-ratio:16/10}
+.hcards.grid6 .hcard:hover{transform:translateY(-4px)!important}
+@media (min-width:900px){.hcards.grid6{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);grid-auto-columns:auto;max-width:1080px;margin-left:auto;margin-right:auto;overflow:visible;padding:6px var(--gut) 10px;gap:18px}}
 </style>
 <script>if(Date.now()>=Date.parse('2026-12-31T23:00:00Z'))document.documentElement.classList.add('promo-off');</script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "26d7010577e84ed5a8bb366f4ad75dd1"}'></script><!-- End Cloudflare Web Analytics -->
@@ -449,35 +444,16 @@ img,canvas{display:block;max-width:100%}
 <main id="top">
 <section class="hero hero2" id="hero" aria-label="Einleitung">
   <div class="wrap">
-    <p class="hkick">Webdesign aus Potsdam · für ganz Deutschland</p>
-    <h1>Websites, die <em>bleiben.</em></h1>
+    <h1><span class="hkick">Webdesign aus Potsdam · für ganz Deutschland</span>Websites, die <em>bleiben.</em></h1>
     <p class="hlead">Eigenes Design, ein Film beim Scrollen, perfekt auf dem Handy. Sie sehen Ihren Entwurf, bevor Sie sich entscheiden.</p>
   </div>
-  <div class="hcards" id="hcards">
-    <div class="htrack">
-      <a class="hcard" href="/velaro/"><img src="/allrich/img-velaro.jpg" alt="Immobilienmakler" width="800" height="600"><span><b>Immobilienmakler</b><i>Durch die Villa fliegen.</i></span></a>
-      <a class="hcard svc" href="#preis"><span class="vis" aria-hidden="true">KI-Chat</span><span><b>Ihr KI-Assistent</b><i>Beantwortet Kundenfragen rund um die Uhr.</i></span></a>
-      <a class="hcard" href="/ardena/"><img src="/allrich/img-ardena.jpg" alt="Architektur &amp; Bau" width="800" height="600"><span><b>Architektur &amp; Bau</b><i>Ein Haus entsteht beim Scrollen.</i></span></a>
-      <a class="hcard" href="/holm-hain/"><img src="/allrich/img-holm.jpg" alt="Handwerk" width="800" height="600"><span><b>Handwerk</b><i>Die Werkstatt im Film.</i></span></a>
-      <a class="hcard svc" href="#preis"><span class="vis" aria-hidden="true">Google</span><span><b>Google-Check</b><i>Damit Kunden Sie finden.</i></span></a>
-      <a class="hcard" href="/autovermietung/"><img src="/allrich/img-noctis.jpg" alt="Autovermietung" width="800" height="600" loading="lazy"><span><b>Autovermietung</b><i>Die Flotte im Rampenlicht.</i></span></a>
-      <a class="hcard" href="/cafe/"><img src="/allrich/img-milla.jpg" alt="Café &amp; Gastronomie" width="800" height="600" loading="lazy"><span><b>Café &amp; Gastronomie</b><i>Lust auf den ersten Besuch.</i></span></a>
-      <a class="hcard svc" href="#preis"><span class="vis" aria-hidden="true">Selbst ändern</span><span><b>Eigene Verwaltung</b><i>Angebote und Fotos am Handy pflegen.</i></span></a>
-      <a class="hcard" href="/jet/"><img src="/allrich/img-jet.jpg" alt="Premium-Service" width="800" height="600" loading="lazy"><span><b>Premium-Service</b><i>Luxus, der sofort wirkt.</i></span></a>
-      <a class="hcard svc" href="#preis"><span class="vis" aria-hidden="true">Pflege</span><span><b>Hosting &amp; Pflege</b><i>Ich kümmere mich nach dem Start.</i></span></a>
-      <span style="display:contents" aria-hidden="true">
-      <a class="hcard" href="/velaro/" tabindex="-1"><img src="/allrich/img-velaro.jpg" alt="" width="800" height="600" loading="lazy"><span><b>Immobilienmakler</b><i>Durch die Villa fliegen.</i></span></a>
-      <a class="hcard svc" href="#preis" tabindex="-1"><span class="vis" aria-hidden="true">KI-Chat</span><span><b>Ihr KI-Assistent</b><i>Beantwortet Kundenfragen rund um die Uhr.</i></span></a>
-      <a class="hcard" href="/ardena/" tabindex="-1"><img src="/allrich/img-ardena.jpg" alt="" width="800" height="600" loading="lazy"><span><b>Architektur &amp; Bau</b><i>Ein Haus entsteht beim Scrollen.</i></span></a>
-      <a class="hcard" href="/holm-hain/" tabindex="-1"><img src="/allrich/img-holm.jpg" alt="" width="800" height="600" loading="lazy"><span><b>Handwerk</b><i>Die Werkstatt im Film.</i></span></a>
-      <a class="hcard svc" href="#preis" tabindex="-1"><span class="vis" aria-hidden="true">Google</span><span><b>Google-Check</b><i>Damit Kunden Sie finden.</i></span></a>
-      <a class="hcard" href="/autovermietung/" tabindex="-1"><img src="/allrich/img-noctis.jpg" alt="" width="800" height="600" loading="lazy"><span><b>Autovermietung</b><i>Die Flotte im Rampenlicht.</i></span></a>
-      <a class="hcard" href="/cafe/" tabindex="-1"><img src="/allrich/img-milla.jpg" alt="" width="800" height="600" loading="lazy"><span><b>Café &amp; Gastronomie</b><i>Lust auf den ersten Besuch.</i></span></a>
-      <a class="hcard svc" href="#preis" tabindex="-1"><span class="vis" aria-hidden="true">Selbst ändern</span><span><b>Eigene Verwaltung</b><i>Angebote und Fotos am Handy pflegen.</i></span></a>
-      <a class="hcard" href="/jet/" tabindex="-1"><img src="/allrich/img-jet.jpg" alt="" width="800" height="600" loading="lazy"><span><b>Premium-Service</b><i>Luxus, der sofort wirkt.</i></span></a>
-      <a class="hcard svc" href="#preis" tabindex="-1"><span class="vis" aria-hidden="true">Pflege</span><span><b>Hosting &amp; Pflege</b><i>Ich kümmere mich nach dem Start.</i></span></a>
-      </span>
-    </div>
+  <div class="hcards grid6" id="hcards">
+    <a class="hcard" href="/velaro/"><img src="/allrich/img-velaro.jpg" alt="Immobilienmakler" width="800" height="500"><span><b>Immobilienmakler</b><i>Durch die Villa fliegen.</i></span></a>
+    <a class="hcard" href="/ardena/"><img src="/allrich/img-ardena.jpg" alt="Architektur &amp; Bau" width="800" height="500"><span><b>Architektur &amp; Bau</b><i>Ein Haus entsteht beim Scrollen.</i></span></a>
+    <a class="hcard" href="/autovermietung/"><img src="/allrich/img-noctis.jpg" alt="Autovermietung" width="800" height="500"><span><b>Autovermietung</b><i>Die Flotte im Rampenlicht.</i></span></a>
+    <a class="hcard" href="/holm-hain/"><img src="/allrich/img-holm.jpg" alt="Handwerk" width="800" height="500" loading="lazy"><span><b>Handwerk</b><i>Die Werkstatt im Film.</i></span></a>
+    <a class="hcard" href="/cafe/"><img src="/allrich/img-milla.jpg" alt="Café &amp; Gastronomie" width="800" height="500" loading="lazy"><span><b>Café &amp; Gastronomie</b><i>Lust auf den ersten Besuch.</i></span></a>
+    <a class="hcard" href="/jet/"><img src="/allrich/img-jet.jpg" alt="Premium-Service" width="800" height="500" loading="lazy"><span><b>Premium-Service</b><i>Luxus, der sofort wirkt.</i></span></a>
   </div><!--/hcards-->
   <div class="wrap hbtns"><a class="btn blue" href="#kontakt">Kostenlosen Entwurf anfragen <span class="arr">→</span></a><a class="hlink" href="#arbeiten">Alle Beispiele</a></div>
 </section>
@@ -890,6 +866,5 @@ document.addEventListener("pointerdown", e => {
 <scr_ipt src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></scr_ipt>
 -->
 <script>(function(){var h=document.getElementById('host');if(!h)return;h.querySelectorAll('[data-bill]').forEach(function(b){b.addEventListener('click',function(){var y=b.dataset.bill==='y';h.classList.toggle('is-y',y);h.querySelectorAll('[data-bill]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))})})})})();</script>
-<script>(function(){var h=document.getElementById('hcards');if(!h)return;var t;h.addEventListener('touchstart',function(){h.classList.add('hold');clearTimeout(t)},{passive:true});h.addEventListener('touchend',function(){t=setTimeout(function(){h.classList.remove('hold')},2500)},{passive:true});})();</script>
 </body>
 </html>
