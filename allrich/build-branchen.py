@@ -113,7 +113,7 @@ PAGES = [
         "demo": ("/velaro/", "/allrich/img-velaro.jpg", "Beispielseite Velaro", "Velaro ist eine von mir gebaute Beispielseite für einen Luxusmakler: Drohnenflug durch eine Villa beim Scrollen, Exposé mit Etagen-Grundrissen, Wertrechner und Kontaktformular."),
         "faq": [
             ("Brauche ich eigene Videos?", "Nein. Der Film kann aus Ihren Objektfotos oder als KI-Film entstehen. Haben Sie Drohnenaufnahmen, nutze ich die."),
-            ("Kann ich Objekte selbst einpflegen?", "Ja, auf Wunsch mit einer eigenen Verwaltung (390 € einmalig, mit Jahres-Hosting). Alternativ übernehme ich das im Rahmen der Pflege."),
+            ("Kann ich Objekte selbst einpflegen?", "Ja, auf Wunsch mit einer eigenen Verwaltung. Alternativ übernehme ich das im Rahmen der Pflege."),
             ("Funktioniert das neben ImmoScout?", "Ja. Die Portale bringen Anfragen zu einzelnen Objekten, Ihre Website überzeugt Eigentümer, Ihnen den Auftrag zu geben."),
             ("Wie lange dauert es?", "Den Entwurf sehen Sie meist innerhalb weniger Tage. Die fertige Seite hängt davon ab, wie schnell Texte und Bilder da sind."),
         ],
@@ -143,8 +143,8 @@ PAGES = [
         "faq": [
             ("Kann ich meine Renderings verwenden?", "Ja, gerade die eignen sich gut. Aus Visualisierungen und Baustellenfotos entsteht der Film."),
             ("Passt das zu einem kleinen Büro?", "Ja. Viele Kunden sind Ein- bis Fünf-Personen-Büros. Der Umfang richtet sich nach Ihren Projekten, nicht nach Ihrer Größe."),
-            ("Wer schreibt die Texte?", "Im Paket Premium schreibe ich alle Texte. Bei Start formuliere ich aus Ihren Stichpunkten."),
-            ("Was kostet die Pflege danach?", "Optional 49 € im Monat oder 490 € im Jahr, mit Hosting, Domain, SSL und bis zu einer Stunde Änderungen pro Monat."),
+            ("Wer schreibt die Texte?", "Auf Wunsch schreibe ich alle Texte. Sonst formuliere ich aus Ihren Stichpunkten."),
+            ("Was passiert nach dem Livegang?", "Auf Wunsch übernehme ich Hosting, Domain, SSL und kleine Änderungen jeden Monat. Den Preis dafür sehen Sie im Angebot."),
         ],
     },
     {
@@ -164,7 +164,7 @@ PAGES = [
         "get": [
             "Scroll-Film oben mit Ihren Fahrzeugen, aus Ihren Fotos oder als KI-Film",
             "Bestand mit Filtern, Sortierung, Merkliste und Detailansicht mit Galerie",
-            "Eigene Verwaltung: Fahrzeuge, Fotos und Preise selbst pflegen (390 € einmalig, mit Jahres-Hosting)",
+            "Eigene Verwaltung: Fahrzeuge, Fotos und Preise selbst pflegen",
             "Für Vermieter: Fahrzeugflotte, Preise pro Tag, Anfrage per Formular oder WhatsApp",
             "Ankauf und Kommission mit eigenem Formular",
         ],
@@ -173,7 +173,7 @@ PAGES = [
             ("Kann ich den Bestand selbst ändern?", "Ja, mit der eigenen Verwaltung pflegen Sie Fahrzeuge, Fotos und Preise selbst, auch vom Handy."),
             ("Wird mein mobile.de-Bestand übernommen?", "Ich übernehme Ihren aktuellen Bestand beim Start. Eine automatische Kopplung ist auf Anfrage möglich."),
             ("Eignet sich das auch für Oldtimer?", "Ja. Gerade bei Oldtimern und Youngtimern zählen Geschichte und Details, dafür gibt es Detailseiten mit Galerie und Daten."),
-            ("Was kostet das?", "Start 990 €, Premium 1.490 € (bis 31.12.2026: 1.390 €). Die Verwaltung kommt mit 390 € einmalig dazu."),
+            ("Was kostet das?", "Ab 990 € einmalig. Den genauen Festpreis erhalten Sie nach einer kurzen Anfrage schriftlich."),
         ],
     },
     {
@@ -201,9 +201,9 @@ PAGES = [
         "demo2": ("/holm-hain/", "Tischlerei ansehen"),
         "faq": [
             ("Ich habe kaum Fotos. Geht das trotzdem?", "Ja. Der Film kann als KI-Film entstehen, deutlich als Beispiel gekennzeichnet, bis Sie eigene Bilder haben."),
-            ("Muss ich mich um Technik kümmern?", "Nein. Hosting, Domain, SSL, Updates und kleine Änderungen übernehme ich auf Wunsch für 49 € im Monat."),
+            ("Muss ich mich um Technik kümmern?", "Nein. Hosting, Domain, SSL, Updates und kleine Änderungen übernehme ich auf Wunsch."),
             ("Bekomme ich Impressum und Datenschutz?", "Die Seiten sind im Paket enthalten. Die rechtlichen Angaben kommen von Ihnen, ich setze sie ein."),
-            ("Was kostet es?", "Start 990 € einmalig, Premium 1.490 € (bis 31.12.2026: 1.390 €). Den Entwurf sehen Sie vorher kostenlos."),
+            ("Was kostet es?", "Ab 990 € einmalig, der genaue Festpreis kommt nach kurzer Anfrage schriftlich. Den Entwurf sehen Sie vorher kostenlos."),
         ],
     },
 ]
@@ -287,13 +287,10 @@ def cta_block(h="Kostenloser <em>Entwurf</em>", text=None):
 def price_block():
     return """<section class="sec light"><div class="wrap">
 <p class="kicker">Preis</p>
-<h2 class="h">Fest&shy;preis, <em>vorher</em> klar</h2>
-<div class="price">
-<div class="card"><h3>Start</h3><div class="p">990 €</div><p>Komplette Website mit Scroll-Film aus Ihrem Material, eigenem Design, Handy-Optimierung, Kontaktformular, Impressum, Datenschutz und Google-Grundoptimierung.</p></div>
-<div class="card b"><h3>Premium</h3><div class="p">1.390 €</div><p>Statt 1.490 €, nur bis 31.12.2026. Alles aus Start, dazu bis zu drei Filme, eigene Projektseiten, interaktive Extras, Texte aus einer Hand und Google-Profil.</p></div>
-<div class="card"><h3>Hosting &amp; Pflege</h3><div class="p">49 €</div><p>Pro Monat, optional (oder 490 € im Jahr). Hosting, Domain, SSL, Updates, Backups und bis zu 1 Stunde Änderungen pro Monat.</p></div>
+<h2 class="h">Fest&shy;preis <em>nach Anfrage</em></h2>
+<div class="price" style="max-width:640px">
+<div class="card b"><h3>Komplette Website</h3><div class="p">ab 990 €</div><p>Einmalig. Der genaue Preis hängt vom Umfang ab. Nach einer kurzen Anfrage erhalten Sie ein schriftliches Angebot zum Festpreis, ohne versteckte Kosten. Hosting und Pflege sind optional.</p></div>
 </div>
-<p class="mute" style="margin-top:22px">Kleinunternehmer, keine Umsatzsteuer. Das genaue Angebot erhalten Sie vorab schriftlich.</p>
 </div></section>
 """
 
@@ -333,8 +330,7 @@ def build_page(p):
                 "provider": {"@type": "ProfessionalService", "name": "Allrich Webdesign",
                              "url": SITE + "/", "telephone": TEL},
                 "offers": [
-                    {"@type": "Offer", "name": "Start", "price": "990", "priceCurrency": "EUR"},
-                    {"@type": "Offer", "name": "Premium", "price": "1490", "priceCurrency": "EUR"},
+                    {"@type": "Offer", "name": "Website ab 990 €", "price": "990", "priceCurrency": "EUR"},
                 ],
             },
             {
@@ -405,7 +401,7 @@ def build_partner():
     faq = [
         ("Brauche ich einen Vertrag oder ein Gewerbe?", "Nein. Eine kurze Nachricht genügt. Ob Sie die Provision versteuern müssen, klären Sie bitte mit Ihrem Steuerberater."),
         ("Wann bekomme ich das Geld?", "Innerhalb von 7 Tagen, nachdem der Kunde die Website vollständig bezahlt hat, per Überweisung oder PayPal."),
-        ("Wie hoch ist die Provision genau?", "10 % vom Preis der Website: 99 € bei Start (990 €), 139 € bei Premium (1.390 €), 149 € bei Premium zum regulären Preis. Größere Projekte entsprechend."),
+        ("Wie hoch ist die Provision genau?", "10 % vom Auftragswert der Website. Bei einem Auftrag über 990 € sind das 99 €, bei größeren Projekten entsprechend mehr."),
         ("Was, wenn der Betrieb nichts kauft?", "Dann entstehen Ihnen keine Kosten und dem Betrieb auch nicht. Der Entwurf ist kostenlos."),
         ("Wie lange gilt meine Empfehlung?", "Kauft der Betrieb innerhalb von 6 Monaten nach Ihrer Empfehlung, erhalten Sie die Provision."),
     ]
@@ -450,7 +446,7 @@ def build_partner():
 <p class="kicker">So funktioniert es</p>
 <h2 class="h">Drei <em>Schritte</em></h2>
 <div class="grid">{stepc}</div>
-<p class="mute" style="margin-top:24px">Beispiel: Ein Malerbetrieb bucht das Paket Start für 990 €. Sie erhalten 99 €. Bei Premium (1.390 €) sind es 139 €.</p>
+<p class="mute" style="margin-top:24px">Beispiel: Ein Malerbetrieb beauftragt eine Website für 990 €. Sie erhalten 99 €.</p>
 </div></section>
 <section class="sec"><div class="wrap">
 <p class="kicker">Für wen</p>
