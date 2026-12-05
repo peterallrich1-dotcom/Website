@@ -27,7 +27,7 @@
 <meta name="twitter:description" content="Websites mit Scroll-Film: eigenes Design, top auf dem Handy, bei Google gut zu finden. Dazu KI-Assistent und Hosting. Kostenloser Entwurf, ab 990 €.">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"ProfessionalService","@id":"https://allrich-webdesign.com/#business","name":"Allrich Webdesign","alternateName":"Peter Allrich Webdesign","url":"https://allrich-webdesign.com/","image":"https://allrich-webdesign.com/allrich/og-image.jpg","logo":"https://allrich-webdesign.com/allrich/logo-512.png","description":"Webdesign aus Potsdam: Websites mit Scroll-Film für Immobilienmakler, Architekten und Unternehmen aller Branchen.","telephone":"+49 171 2269877","email":"peter.allrich1@gmail.com","priceRange":"ab 990 €","address":{"@type":"PostalAddress","streetAddress":"Am Föhrenhang 65","postalCode":"14476","addressLocality":"Potsdam","addressRegion":"Brandenburg","addressCountry":"DE"},"areaServed":[{"@type":"Country","name":"Deutschland"},{"@type":"Country","name":"Österreich"}],"founder":{"@id":"https://allrich-webdesign.com/#peter"},"knowsAbout":["Webdesign","Scroll-Film","Websites für Handwerker","Websites für Gastronomie","Websites für Immobilienmakler","Websites für Architekten","Google-Unternehmensprofil"]},
+{"@type":"ProfessionalService","@id":"https://allrich-webdesign.com/#business","sameAs":["https://www.linkedin.com/in/peter-allrich-020496454/"],"name":"Allrich Webdesign","alternateName":"Peter Allrich Webdesign","url":"https://allrich-webdesign.com/","image":"https://allrich-webdesign.com/allrich/og-image.jpg","logo":"https://allrich-webdesign.com/allrich/logo-512.png","description":"Webdesign aus Potsdam: Websites mit Scroll-Film für Immobilienmakler, Architekten und Unternehmen aller Branchen.","telephone":"+49 171 2269877","email":"peter.allrich1@gmail.com","priceRange":"ab 990 €","address":{"@type":"PostalAddress","streetAddress":"Am Föhrenhang 65","postalCode":"14476","addressLocality":"Potsdam","addressRegion":"Brandenburg","addressCountry":"DE"},"areaServed":[{"@type":"Country","name":"Deutschland"},{"@type":"Country","name":"Österreich"}],"founder":{"@id":"https://allrich-webdesign.com/#peter"},"knowsAbout":["Webdesign","Scroll-Film","Websites für Handwerker","Websites für Gastronomie","Websites für Immobilienmakler","Websites für Architekten","Google-Unternehmensprofil"]},
 {"@type":"Person","@id":"https://allrich-webdesign.com/#peter","name":"Peter Allrich","jobTitle":"Webdesigner","url":"https://allrich-webdesign.com/","worksFor":{"@id":"https://allrich-webdesign.com/#business"},"address":{"@type":"PostalAddress","addressLocality":"Potsdam","addressCountry":"DE"}},
 {"@type":"WebSite","@id":"https://allrich-webdesign.com/#website","url":"https://allrich-webdesign.com/","name":"ALLRICH","alternateName":["ALLRICH Webdesign","allrich-webdesign.com"],"inLanguage":"de","publisher":{"@id":"https://allrich-webdesign.com/#business"}}
 ]}
@@ -416,6 +416,40 @@ img,canvas{display:block;max-width:100%}
 .hcards.grid6 .hcard img{aspect-ratio:16/10}
 .hcards.grid6 .hcard:hover{transform:translateY(-4px)!important}
 @media (min-width:900px){.hcards.grid6{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);grid-auto-columns:auto;max-width:1080px;margin-left:auto;margin-right:auto;overflow:visible;padding:6px var(--gut) 10px;gap:18px}}
+
+/* Showcase (05.12.2026) */
+.show{max-width:1080px;margin:clamp(30px,5vw,50px) auto 0;padding:0 var(--gut)}
+.stabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:22px}
+.stab{position:relative;overflow:hidden;border:1px solid var(--line);background:rgba(255,255,255,.03);color:#c9ccd3;font:600 13.5px/1 var(--f-b);padding:11px 16px;border-radius:999px;cursor:pointer;transition:color .25s,border-color .25s,background .25s}
+.stab:hover{color:#fff;border-color:rgba(245,244,241,.3)}
+.stab[aria-selected=true]{color:#fff;border-color:rgba(61,123,255,.7);background:rgba(61,123,255,.14)}
+.stab i{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--blue);transform:scaleX(0);transform-origin:left}
+.stage{position:relative;perspective:1600px}
+.tilt{position:relative;transform-style:preserve-3d;will-change:transform;transition:transform .2s ease-out}
+.browser{border-radius:14px;overflow:hidden;background:#0f1013;border:1px solid rgba(255,255,255,.1);box-shadow:0 60px 120px -40px rgba(0,0,0,.9),0 0 0 1px rgba(0,0,0,.4),0 0 80px -20px rgba(61,123,255,.35)}
+.bbar{display:flex;align-items:center;gap:7px;height:34px;padding:0 14px;background:#17181c;border-bottom:1px solid rgba(255,255,255,.06)}
+.bbar b{width:10px;height:10px;border-radius:50%;background:#3a3c42}
+.bbar>span{margin-left:12px;flex:1;max-width:340px;height:20px;border-radius:6px;background:#0f1013;color:#8b9099;font:500 11.5px/20px var(--f-b);padding:0 10px;overflow:hidden;white-space:nowrap}
+.scr{position:relative;aspect-ratio:16/10;background:#0b0c0e}
+.scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.035);transition:opacity .8s ease,transform 5.5s ease-out}
+.scr img.on{opacity:1;transform:scale(1)}
+.phone{position:absolute;right:-3%;bottom:-9%;width:21%;border-radius:30px;padding:7px;background:#1a1b1f;border:1px solid rgba(255,255,255,.12);box-shadow:0 40px 80px -20px rgba(0,0,0,.85);transform:translateZ(60px)}
+.phone .scr{aspect-ratio:390/844;border-radius:23px;overflow:hidden}
+.bbar .slive{margin-left:auto;color:#fff;font:600 12px/1 var(--f-b);text-decoration:none;padding:6px 11px;border-radius:999px;background:var(--blue);white-space:nowrap}
+.bbar .slive span{display:inline;margin:0;background:none;padding:0;max-width:none;height:auto;color:inherit;font:inherit}
+.bbar .slive:hover{background:var(--blue-d)}
+@media (max-width:700px){.phone{display:none}.stabs{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;margin:0 calc(var(--gut)*-1) 16px;padding:0 var(--gut)}.stabs::-webkit-scrollbar{display:none}.stab{flex:none}.bbar{height:26px}.bbar>span{display:none}}
+/* Vorher/Nachher */
+.vn .intro{margin-bottom:clamp(30px,4vw,48px)}
+.ba{position:relative;aspect-ratio:16/10;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 40px 90px -40px rgba(0,0,0,.9);--p:50%;user-select:none;touch-action:pan-y}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba .old{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.ba .line{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 18px rgba(61,123,255,.9);pointer-events:none}
+.ba .knob{position:absolute;top:50%;left:var(--p);width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:#fff;color:#0a0a0b;display:flex;align-items:center;justify-content:center;font:700 15px/1 var(--f-b);box-shadow:0 8px 30px rgba(0,0,0,.5);pointer-events:none}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba .tag{position:absolute;top:14px;padding:6px 12px;border-radius:999px;font:600 12px/1 var(--f-b);letter-spacing:.06em;text-transform:uppercase;background:rgba(10,10,11,.7);color:#fff;backdrop-filter:blur(6px);pointer-events:none}
+.ba .tag.l{left:14px}.ba .tag.r{right:14px;background:rgba(61,123,255,.85)}
+@media (max-width:700px){.ba{aspect-ratio:4/3}}
 </style>
 <script>if(Date.now()>=Date.parse('2026-12-31T23:00:00Z'))document.documentElement.classList.add('promo-off');</script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "26d7010577e84ed5a8bb366f4ad75dd1"}'></script><!-- End Cloudflare Web Analytics -->
@@ -446,13 +480,12 @@ img,canvas{display:block;max-width:100%}
     <h1><span class="hkick">Webdesign aus Potsdam · für ganz Deutschland</span>Websites, die <em>bleiben.</em></h1>
     <p class="hlead">Eigenes Design, ein Film beim Scrollen, perfekt auf dem Handy. Sie sehen Ihren Entwurf, bevor Sie sich entscheiden.</p>
   </div>
-  <div class="hcards grid6" id="hcards">
-    <a class="hcard" href="/velaro/"><img src="/allrich/img-velaro.jpg" alt="Immobilienmakler" width="800" height="500"><span><b>Immobilienmakler</b><i>Durch die Villa fliegen.</i></span></a>
-    <a class="hcard" href="/ardena/"><img src="/allrich/img-ardena.jpg" alt="Architektur &amp; Bau" width="800" height="500"><span><b>Architektur &amp; Bau</b><i>Ein Haus entsteht beim Scrollen.</i></span></a>
-    <a class="hcard" href="/autovermietung/"><img src="/allrich/img-noctis.jpg" alt="Autovermietung" width="800" height="500"><span><b>Autovermietung</b><i>Die Flotte im Rampenlicht.</i></span></a>
-    <a class="hcard" href="/holm-hain/"><img src="/allrich/img-holm.jpg" alt="Handwerk" width="800" height="500" loading="lazy"><span><b>Handwerk</b><i>Die Werkstatt im Film.</i></span></a>
-    <a class="hcard" href="/cafe/"><img src="/allrich/img-milla.jpg" alt="Café &amp; Gastronomie" width="800" height="500" loading="lazy"><span><b>Café &amp; Gastronomie</b><i>Lust auf den ersten Besuch.</i></span></a>
-    <a class="hcard" href="/jet/"><img src="/allrich/img-jet.jpg" alt="Premium-Service" width="800" height="500" loading="lazy"><span><b>Premium-Service</b><i>Luxus, der sofort wirkt.</i></span></a>
+  <div class="show" id="show">
+    <div class="stabs" role="tablist" aria-label="Beispielseiten"><button type="button" class="stab" role="tab" data-href="/velaro/" aria-selected="true"><i aria-hidden="true"></i>Immobilien</button><button type="button" class="stab" role="tab" data-href="/ardena/" aria-selected="false"><i aria-hidden="true"></i>Architektur</button><button type="button" class="stab" role="tab" data-href="/autovermietung/" aria-selected="false"><i aria-hidden="true"></i>Autovermietung</button><button type="button" class="stab" role="tab" data-href="/holm-hain/" aria-selected="false"><i aria-hidden="true"></i>Handwerk</button><button type="button" class="stab" role="tab" data-href="/cafe/" aria-selected="false"><i aria-hidden="true"></i>Café</button><button type="button" class="stab" role="tab" data-href="/jet/" aria-selected="false"><i aria-hidden="true"></i>Premium</button></div>
+    <div class="stage"><div class="tilt">
+      <div class="browser"><div class="bbar"><b></b><b></b><b></b><span>allrich-webdesign.com/velaro/</span><a class="slive" id="slive" href="/velaro/">Live ansehen <span aria-hidden="true">→</span></a></div><div class="scr"><img src="/allrich/showcase/velaro-d.webp" alt="Immobilien" width="1280" height="800" fetchpriority="high" class="on"><img data-src="/allrich/showcase/ardena-d.webp" alt="Architektur" width="1280" height="800"><img data-src="/allrich/showcase/autovermietung-d.webp" alt="Autovermietung" width="1280" height="800"><img data-src="/allrich/showcase/holm-hain-d.webp" alt="Handwerk" width="1280" height="800"><img data-src="/allrich/showcase/cafe-d.webp" alt="Café" width="1280" height="800"><img data-src="/allrich/showcase/jet-d.webp" alt="Premium" width="1280" height="800"></div></div>
+      <div class="phone" aria-hidden="true"><div class="scr"><img src="/allrich/showcase/velaro-m.webp" alt="Immobilien" width="390" height="844" class="on"><img data-src="/allrich/showcase/ardena-m.webp" alt="Architektur" width="390" height="844"><img data-src="/allrich/showcase/autovermietung-m.webp" alt="Autovermietung" width="390" height="844"><img data-src="/allrich/showcase/holm-hain-m.webp" alt="Handwerk" width="390" height="844"><img data-src="/allrich/showcase/cafe-m.webp" alt="Café" width="390" height="844"><img data-src="/allrich/showcase/jet-m.webp" alt="Premium" width="390" height="844"></div></div>
+    </div></div>
   </div><!--/hcards-->
   <div class="wrap hbtns"><a class="btn blue" href="#kontakt">Kostenlosen Entwurf anfragen <span class="arr">→</span></a><a class="hlink" href="#arbeiten">Alle Beispiele</a></div>
 </section>
@@ -463,6 +496,22 @@ img,canvas{display:block;max-width:100%}
     <div><b>ab 990 €</b><span>für die komplette Website, einmalig</span></div>
     <div><b>1 Kontakt</b><span>von der ersten Idee bis zum Livegang</span></div>
     <div><b>Jede Branche</b><span>vom Makler bis zum Café</span></div>
+  </div>
+</section>
+
+<section class="sec vn" id="vorher-nachher" aria-label="Vorher / Nachher">
+  <div class="wrap">
+    <div class="intro">
+      <div class="rv"><p class="kicker">Vorher / Nachher</p><h2 class="h h2">Ziehen Sie <em>den Regler.</em></h2></div>
+      <p class="lead2 rv">Links eine typische Firmen-Website, wie es sie tausendfach gibt. Rechts eine Seite, wie ich sie baue. Der Unterschied entscheidet, ob ein Kunde anruft oder weiterklickt.</p>
+    </div>
+    <div class="ba rv" id="ba">
+      <img src="/allrich/showcase/velaro-d.webp" alt="So baue ich" width="1280" height="800" loading="lazy">
+      <div class="old"><img src="/allrich/showcase/vorher.webp" alt="Typisch heute" width="1280" height="800" loading="lazy"></div>
+      <span class="tag l">Typisch heute</span><span class="tag r">So baue ich</span>
+      <span class="line"></span><span class="knob" aria-hidden="true">⇆</span>
+      <input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher vergleichen">
+    </div>
   </div>
 </section>
 
@@ -865,5 +914,37 @@ document.addEventListener("pointerdown", e => {
 <scr_ipt src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></scr_ipt>
 -->
 <script>(function(){var h=document.getElementById('host');if(!h)return;h.querySelectorAll('[data-bill]').forEach(function(b){b.addEventListener('click',function(){var y=b.dataset.bill==='y';h.classList.toggle('is-y',y);h.querySelectorAll('[data-bill]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))})})})})();</script>
+<script>/* Showcase + Vorher/Nachher (05.12.2026) */
+(function(){
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var show=document.getElementById('show');
+if(show){
+  var tabs=[].slice.call(show.querySelectorAll('.stab')),D=[].slice.call(show.querySelectorAll('.browser img')),M=[].slice.call(show.querySelectorAll('.phone img')),url=show.querySelector('.bbar>span'),live=document.getElementById('slive'),tilt=show.querySelector('.tilt');
+  var i=0,t0=performance.now(),DUR=5200,paused=false,started=false;
+  function load(im){if(im&&im.dataset.src){im.src=im.dataset.src;im.removeAttribute('data-src');}}
+  function go(n){i=(n+tabs.length)%tabs.length;t0=performance.now();
+    tabs.forEach(function(b,k){b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1;b.firstElementChild.style.transform='scaleX(0)';});
+    [D,M].forEach(function(L){L.forEach(function(im,k){if(k===i||k===(i+1)%L.length)load(im);im.classList.toggle('on',k===i);});});
+    url.textContent='allrich-webdesign.com'+tabs[i].dataset.href;live.href=tabs[i].dataset.href;}
+  tabs.forEach(function(b,k){b.addEventListener('click',function(){go(k);});
+    b.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){go(i+1);tabs[i].focus();}if(e.key==='ArrowLeft'){go(i-1);tabs[i].focus();}});});
+  show.addEventListener('mouseenter',function(){paused=true;});show.addEventListener('mouseleave',function(){paused=false;t0=performance.now()-pp;});
+  var pp=0;
+  function tick(now){var e=now-t0;if(paused){pp=e;}else if(!RM){var f=Math.min(1,e/DUR);tabs[i].firstElementChild.style.transform='scaleX('+f+')';if(f>=1)go(i+1);}
+    requestAnimationFrame(tick);}
+  addEventListener('load',function(){[D,M].forEach(function(L){L.forEach(load);});});
+  go(0);requestAnimationFrame(tick);
+  if(!RM&&matchMedia('(pointer:fine)').matches){var st=show.querySelector('.stage');
+    st.addEventListener('mousemove',function(e){var r=st.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;tilt.style.transform='rotateY('+(x*7)+'deg) rotateX('+(-y*5)+'deg)';});
+    st.addEventListener('mouseleave',function(){tilt.style.transform='';});}
+}
+var ba=document.getElementById('ba');
+if(ba){var r=ba.querySelector('input'),set=function(v){ba.style.setProperty('--p',v+'%');};
+  r.addEventListener('input',function(){set(r.value);});
+  if(!RM&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();var s=performance.now();
+    (function a(n){var k=Math.min(1,(n-s)/1800),v=50-Math.sin(k*Math.PI*2)*18;set(v);r.value=v;if(k<1)requestAnimationFrame(a);})(s);}},{threshold:.5});io.observe(ba);}
+}
+})();
+</script>
 </body>
 </html>
