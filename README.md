@@ -19,3 +19,6 @@ GitHub Pages baut diesen Branch mit **Jekyll** (keine `.nojekyll` mehr). `_confi
 
 ## Branchenseiten und Partnerprogramm (05.12.2026)
 Indexierbare Landingpages (in `sitemap.xml`, im Footer der Startseite verlinkt): `/website-immobilienmakler/`, `/website-architekten/`, `/website-autohaus/`, `/website-handwerker/`, dazu `/partner/` (10 % Provision vom Auftragswert, Auszahlung 7 Tage nach Zahlung des Kunden, Empfehlung gilt 6 Monate). Erzeugt mit `python3 allrich/build-branchen.py`, Inhalte nur dort ändern. Nach Änderungen am Footer von `allrich/index.html` immer `python3 allrich/build-root.py` laufen lassen.
+
+## Startseite ohne Scroll-Film, Preise nur „ab 990 €“ (05.12.2026)
+Der Hero oben (DE + EN) zeigt statt des Scroll-Films (lud auf dem Handy oft nicht) drei Karten mit Velaro, Ardena und Noctis. Umbau per `allrich/umbau-hero-preise.py` (einmalig, schon angewendet). Preisbereich: keine Paket-Tabelle mehr, nur „ab 990 €“ und Festpreis nach Anfrage; auch Extras und Branchenseiten ohne Einzelpreise. Die Filmdateien in `allrich/film/` werden von der Startseite nicht mehr geladen.
